@@ -4709,7 +4709,7 @@ async function fbLoad() {
   if (FB) return FB;
   const [app, auth, fs] = await Promise.all(["app", "auth", "firestore"].map(m => import(`${FB_CDN}firebase-${m}.js`)));
   const a = app.initializeApp(FB_CONFIG);
-  FB = { auth, fs, A: auth.getAuth(a), D: fs.getFirestore(a) };
+  FB = { auth, fs, A: auth.getAuth(a), D: fs.getFirestore(a, "default") };
   return FB;
 }
 const progressDoc = () => FB.fs.doc(FB.D, "progress", syncUser.uid);
