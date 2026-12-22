@@ -1,25 +1,25 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="zh-CN" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>פוזישנים בפוקר: באטן, קאטאוף, בליינד ועוד (שולחן 6)</title>
-<meta name="description" content="פוזישנים בפוקר בשולחן 6: מה זה באטן, UTG, הייג&#x27;ק, קאטאוף ובליינדים, סדר הפעולה, וכמה ידיים סולבר פותח מכל אחד (17% עד 36%).">
+<title>德州扑克位置详解：UTG、HJ、CO、BTN、SB、BB</title>
+<meta name="description" content="6-max 德州扑克位置说明：行动顺序、各位置优势以及 solver open 频率（17% 到 36%）。">
 <link rel="canonical" href="https://rlpoker.org/poker-positions/">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
-<meta name="author" content="רז הדס">
+<meta name="author" content="Raz Hadas">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RangeLab">
-<meta property="og:locale" content="he_IL">
-<meta property="og:title" content="פוזישנים בפוקר: באטן, קאטאוף, בליינד ועוד (שולחן 6)">
-<meta property="og:description" content="פוזישנים בפוקר בשולחן 6: מה זה באטן, UTG, הייג&#x27;ק, קאטאוף ובליינדים, סדר הפעולה, וכמה ידיים סולבר פותח מכל אחד (17% עד 36%).">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="德州扑克位置详解：UTG、HJ、CO、BTN、SB、BB">
+<meta property="og:description" content="6-max 德州扑克位置说明：行动顺序、各位置优势以及 solver open 频率（17% 到 36%）。">
 <meta property="og:url" content="https://rlpoker.org/poker-positions/">
 <meta property="og:image" content="https://rlpoker.org/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="פוזישנים בפוקר: באטן, קאטאוף, בליינד ועוד (שולחן 6)">
-<meta name="twitter:description" content="פוזישנים בפוקר בשולחן 6: מה זה באטן, UTG, הייג&#x27;ק, קאטאוף ובליינדים, סדר הפעולה, וכמה ידיים סולבר פותח מכל אחד (17% עד 36%).">
+<meta name="twitter:title" content="德州扑克位置详解：UTG、HJ、CO、BTN、SB、BB">
+<meta name="twitter:description" content="6-max 德州扑克位置说明：行动顺序、各位置优势以及 solver open 频率（17% 到 36%）。">
 <meta name="twitter:image" content="https://rlpoker.org/og-image.jpg">
 <meta name="theme-color" content="#0f4a42">
 <link rel="icon" href="../icon-192.png">
@@ -35,7 +35,7 @@
    "name": "RangeLab",
    "alternateName": "RangeLab Poker",
    "url": "https://rlpoker.org/",
-   "description": "RangeLab הוא מאמן פוקר חינמי בעברית ובקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6: טבלאות פריפלופ מסולבר, אול-אין או פולד, סיכויי קופה ואאוטים, ושיעורים קצרים למתחילים. בלי הרשמה ובלי פרסומות, ועובד בטלפון.",
+   "description": "RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器：包含 solver preflop range 图表、push/fold、pot odds 与 outs，以及简短的新手课程。无注册、无广告、支持手机。",
    "logo": "https://rlpoker.org/icon-512.png",
    "sameAs": [
     "https://www.youtube.com/@RangeLabPoker",
@@ -46,10 +46,10 @@
    "@type": "WebSite",
    "@id": "https://rlpoker.org/#site",
    "name": "RangeLab",
-   "alternateName": "RangeLab אימון פוקר",
+   "alternateName": "RangeLab 扑克训练",
    "url": "https://rlpoker.org/",
-   "inLanguage": "he",
-   "description": "RangeLab הוא מאמן פוקר חינמי בעברית ובקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6: טבלאות פריפלופ מסולבר, אול-אין או פולד, סיכויי קופה ואאוטים, ושיעורים קצרים למתחילים. בלי הרשמה ובלי פרסומות, ועובד בטלפון.",
+   "inLanguage": "zh-CN",
+   "description": "RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器：包含 solver preflop range 图表、push/fold、pot odds 与 outs，以及简短的新手课程。无注册、无广告、支持手机。",
    "publisher": {
     "@id": "https://rlpoker.org/#org"
    }
@@ -57,7 +57,7 @@
   {
    "@type": "Person",
    "@id": "https://rlpoker.org/about/#raz",
-   "name": "רז הדס",
+   "name": "Raz Hadas",
    "alternateName": "Raz Hadas",
    "url": "https://rlpoker.org/about/",
    "sameAs": [
@@ -68,29 +68,29 @@
    "@type": "WebPage",
    "@id": "https://rlpoker.org/poker-positions/#page",
    "url": "https://rlpoker.org/poker-positions/",
-   "name": "פוזישנים בפוקר: באטן, קאטאוף, בליינד ועוד (שולחן 6)",
-   "description": "פוזישנים בפוקר בשולחן 6: מה זה באטן, UTG, הייג'ק, קאטאוף ובליינדים, סדר הפעולה, וכמה ידיים סולבר פותח מכל אחד (17% עד 36%).",
-   "inLanguage": "he",
-   "keywords": "פוזישנים בפוקר, מה זה באטן בפוקר, מה זה בליינד, UTG, קאטאוף, הייג'ק, מושבים בפוקר",
+   "name": "德州扑克位置详解：UTG、HJ、CO、BTN、SB、BB",
+   "description": "6-max 德州扑克位置说明：行动顺序、各位置优势以及 solver open 频率（17% 到 36%）。",
+   "inLanguage": "zh-CN",
+   "keywords": "扑克位置, UTG, HJ, CO, BTN, SB, BB, 6-max",
    "about": [
     {
      "@type": "Thing",
-     "name": "פוקר"
+     "name": "扑克"
     },
     {
      "@type": "Thing",
-     "name": "טקסס הולדם"
+     "name": "德州扑克"
     },
     {
      "@type": "Thing",
-     "name": "פוזישן"
+     "name": "位置"
     },
     {
      "@type": "Thing",
-     "name": "באטן"
+     "name": "BTN"
     }
    ],
-   "abstract": "פוזישן בפוקר הוא המושב שלך ביחס לבאטן (הדילר), והוא קובע מתי אתה פועל בכל סבב: ככל שמאוחר יותר, יש לך יותר מידע.",
+   "abstract": "位置是指你相对 BTN（庄位）的座位顺序，决定了每轮何时行动——越靠后信息越多。",
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -106,7 +106,7 @@
    "author": {
     "@id": "https://rlpoker.org/about/#raz"
    },
-   "dateModified": "2026-12-19",
+   "dateModified": "2026-12-22",
    "primaryImageOfPage": "https://rlpoker.org/og-image.jpg"
   },
   {
@@ -121,7 +121,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "פוזישנים בפוקר",
+     "name": "位置",
      "item": "https://rlpoker.org/poker-positions/"
     }
    ]
@@ -132,50 +132,50 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "מה זה באטן בפוקר?",
+     "name": "什么是 BTN？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "באטן (BTN) הוא מושב הדילר, שמסומן בכפתור שעובר שחקן אחד שמאלה בכל יד. הוא פועל אחרון בכל סבב אחרי הפלופ ולכן הוא המושב הטוב ביותר בשולחן."
+      "text": "BTN（Button，庄位）每手牌顺时针移动一位，在 flop 后每条街最后行动，是全桌最佳位置。"
      }
     },
     {
      "@type": "Question",
-     "name": "מה זה סמול בליינד וביג בליינד?",
+     "name": "什么是 SB 和 BB？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "הבליינדים הם הימורי חובה שמניחים לפני שהקלפים מחולקים: סמול בליינד (SB) מניח 0.5bb וביג בליינד (BB) מניח 1bb. הם המושבים משמאל לבאטן, והם פועלים ראשונים אחרי הפלופ."
+      "text": "SB（0.5bb）和 BB（1bb）是发牌前强制投入的盲注，位于 BTN 左侧，flop 后最先行动。"
      }
     },
     {
      "@type": "Question",
-     "name": "מהו הפוזישן הטוב ביותר בפוקר?",
+     "name": "哪个位置最好？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "הבאטן. הוא פועל אחרון בכל סבב אחרי הפלופ, ולכן הוא פותח הכי הרבה ידיים: בערך 36% בפתרון של שולחן 6."
+      "text": "BTN。因为 flop 后全程最后行动，可以 open 最宽的 range（约 36%）。"
      }
     },
     {
      "@type": "Question",
-     "name": "מה זה UTG בפוקר?",
+     "name": "什么是 UTG？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "אנדר דה גאן (Under the Gun): השחקן הראשון שפועל לפני הפלופ, מיד משמאל לביג בליינד. כשחמישה שחקנים עוד פועלים אחריו, הוא משחק את הריינג' ההדוק ביותר."
+      "text": "UTG（枪口位）是 preflop 第一个行动的位置，身后还有 5 名玩家，因此只玩最紧的 range。"
      }
     },
     {
      "@type": "Question",
-     "name": "מהם הייג'ק וקאטאוף?",
+     "name": "HJ 和 CO 在哪里？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "קאטאוף הוא המושב ממש לפני הבאטן; הייג'ק הוא המושב שלפני הקאטאוף. בשולחן 6 הם המושב השני והשלישי לפעול."
+      "text": "CO 在 BTN 前一位，HJ 在 CO 前一位。"
      }
     },
     {
      "@type": "Question",
-     "name": "מי פועל ראשון אחרי הפלופ?",
+     "name": "Flop 后谁先行动？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "סמול בליינד, או השחקן הראשון שעדיין ביד משמאלו. הבאטן פועל אחרון."
+      "text": "SB（或仍在底池中最靠 BTN 左侧的玩家）最先行动，BTN 最后行动。"
      }
     }
    ]
@@ -205,9 +205,9 @@ function gtag(){ dataLayer.push(arguments); }
   function show() {
     if (c) return;
     var b = document.createElement("div");
-    b.id = "rl-consent"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "הסכמה לעוגיות");
-    b.innerHTML = '<span>RangeLab משתמש בעוגיות של Google Analytics כדי להבין אילו שיעורים עוזרים.</span>'
-      + '<button type="button" data-v="granted">אישור</button><button type="button" data-v="denied">לא, תודה</button>';
+    b.id = "rl-consent"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Cookie 同意提示");
+    b.innerHTML = '<span>RangeLab 使用 Google Analytics Cookie 来了解哪些课程最有帮助。</span>'
+      + '<button type="button" data-v="granted">同意</button><button type="button" data-v="denied">不用了，谢谢</button>';
     b.addEventListener("click", function (e) { var v = e.target && e.target.getAttribute("data-v"); if (v) window.rlConsent(v); });
     document.body.appendChild(b);
   }
@@ -215,7 +215,7 @@ function gtag(){ dataLayer.push(arguments); }
 })();
 </script>
 <style>
-#rl-consent{direction:rtl;position:fixed;left:12px;right:12px;bottom:88px;z-index:9999;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;background:#1b2330;color:#e9eef5;font:14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#rl-consent{direction:ltr;position:fixed;left:12px;right:12px;bottom:88px;z-index:9999;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;background:#1b2330;color:#e9eef5;font:14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 #rl-consent button{border:0;border-radius:8px;padding:7px 14px;font:600 13px system-ui,sans-serif;cursor:pointer}
 #rl-consent [data-v=granted]{background:#2e9d6a;color:#fff}
 #rl-consent [data-v=denied]{background:transparent;color:#c9d2de;text-decoration:underline}
@@ -269,7 +269,7 @@ function gtag(){ dataLayer.push(arguments); }
 
 :root{padding:0}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Barlow",system-ui,-apple-system,"Segoe UI","Arial Hebrew",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Barlow","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -293,7 +293,7 @@ table.t caption{caption-side:top;text-align:start;font-weight:600;padding:0 0 6p
 table.t td.n,table.t th.n{text-align:end;white-space:nowrap}
 table.t td.n{direction:ltr}
 table.rg{direction:ltr;border-collapse:separate;border-spacing:2px;width:100%;max-width:560px;table-layout:fixed;font:600 clamp(8.5px,2.3vw,12.5px)/1 "Barlow Condensed","Barlow",sans-serif;margin:8px 0}
-table.rg caption{direction:rtl;caption-side:top;text-align:start;font:600 14.5px "Barlow","Arial Hebrew",Arial,sans-serif;color:var(--muted);padding:0 0 6px}
+table.rg caption{direction:ltr;caption-side:top;text-align:start;font:600 14.5px "Barlow","PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;color:var(--muted);padding:0 0 6px}
 table.rg td{background:var(--fold-cell);color:var(--fold-cell-ink);text-align:center;padding:0;height:clamp(22px,6.3vw,38px);border-radius:3px;overflow:hidden}
 table.rg td.r{background:var(--raise);color:var(--on-color)}
 table.rg td.c{background:var(--call);color:var(--on-color)}
@@ -327,46 +327,46 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 </style>
 </head>
 <body>
-<header class="bar"><a class="brand" href="../">Range<i>Lab</i></a><nav aria-label="אתר"><a href="../texas-holdem-rules/">חוקי פוקר</a><a href="../preflop-charts/">טבלאות</a><a href="../pot-odds-chart/">מתמטיקת פוקר</a><a href="../learn-poker/">ללמוד</a><a href="../#train">המאמן</a></nav></header>
+<header class="bar"><a class="brand" href="../">Range<i>Lab</i></a><nav aria-label="站点导航"><a href="../texas-holdem-rules/">扑克规则</a><a href="../preflop-charts/">图表</a><a href="../pot-odds-chart/">扑克数学</a><a href="../learn-poker/">学习</a><a href="../#train">训练器</a></nav></header>
 <main>
-<p class="crumb"><a href="../">RangeLab</a> &rsaquo; פוזישנים בפוקר</p>
-<h1>פוזישנים בפוקר מוסברים: באטן, קאטאוף, UTG והבליינדים</h1>
-<p class="answer"><strong>פוזישן בפוקר הוא המושב שלך ביחס לבאטן (הדילר), והוא קובע מתי אתה פועל בכל סבב: ככל שמאוחר יותר, יש לך יותר מידע.</strong> בשולחן 6 הפוזישנים, לפי סדר הפעולה בפריפלופ, הם: אנדר דה גאן (UTG), הייג'ק (HJ), קאטאוף (CO), באטן (BTN), סמול בליינד (SB) וביג בליינד (BB). אחרי הפלופ הבליינדים פועלים ראשונים והבאטן אחרון, ולכן הוא המושב הטוב ביותר: סולבר פותח שם 36% מהידיים לעומת 17% מ-UTG.</p>
-<div class="cta"><a class="btn" href="../#train">לתרגל כל מושב בחינם</a><a class="btn alt" href="../#learn/position">לקרוא את שיעור הפוזישן</a></div>
-<h2>6 הפוזישנים בשולחן של 6 שחקנים</h2>
-<div class="tw"><table class="t"><caption>סדר הפעולה וריינג' הפתיחה לפי מושב, שולחן 6, 100bb</caption><thead><tr><th scope="col">פוזישן</th><th scope="col" class=n>פועל בפריפלופ</th><th scope="col" class=n>פועל אחרי הפלופ</th><th scope="col">פותח (סולבר)</th><th scope="col">מה זה אומר</th></tr></thead><tbody>
-<tr><th scope="row">אנדר דה גאן (UTG)</th><td class=n>1</td><td class=n>3</td><td>17%</td><td>הראשון לפעול. אחריך 5 שחקנים, ולכן משחקים רק ידיים חזקות.</td></tr>
-<tr><th scope="row">הייג'ק (HJ)</th><td class=n>2</td><td class=n>4</td><td>20%</td><td>אחריך 4 שחקנים. עדיין משחקים די הדוק.</td></tr>
-<tr><th scope="row">קאטאוף (CO)</th><td class=n>3</td><td class=n>5</td><td>26%</td><td>אחריך 3 שחקנים. אפשר לפתוח יותר ידיים.</td></tr>
-<tr><th scope="row">באטן (BTN)</th><td class=n>4</td><td class=n>6</td><td>36%</td><td>מושב הדילר. אחרי הפלופ אתה פועל אחרון. כאן פותחים הכי הרבה ידיים.</td></tr>
-<tr><th scope="row">סמול בליינד (SB)</th><td class=n>5</td><td class=n>1</td><td>32% + 36% לימפ</td><td>כבר שמת 0.5bb. אחרי הפלופ אתה פועל ראשון, וזה חיסרון.</td></tr>
-<tr><th scope="row">ביג בליינד (BB)</th><td class=n>6</td><td class=n>2</td><td>— (מגן במקום)</td><td>כבר שמת 1bb, ולכן קול זול.</td></tr>
+<p class="crumb"><a href="../">RangeLab</a> &rsaquo; 位置</p>
+<h1>德州扑克位置详解（6-max）</h1>
+<p class="answer"><strong>位置是指你相对 BTN（庄位）的座位顺序，决定了每轮何时行动——越靠后信息越多。</strong> 6-max 按 preflop 行动顺序为：UTG、HJ、CO、BTN、SB、BB。Flop 后盲注位先行动、BTN 最后行动，因此 BTN 是最佳位置（solver open 36%，而 UTG 仅 17%）。</p>
+<div class="cta"><a class="btn" href="../#train">免费练习各位置 open</a><a class="btn alt" href="../#learn/position">阅读位置课程</a></div>
+<h2>6-max 牌桌的 6 个位置</h2>
+<div class="tw"><table class="t"><caption>行动顺序与 open range（6-max，100bb）</caption><thead><tr><th scope="col">位置</th><th scope="col" class=n>preflop 顺序</th><th scope="col" class=n>flop 后顺序</th><th scope="col">open 频率（solver）</th><th scope="col">说明</th></tr></thead><tbody>
+<tr><th scope="row">UTG</th><td class=n>1</td><td class=n>3</td><td>17%</td><td>翻前第一个行动。后面还有 5 名玩家，因此只玩强牌。</td></tr>
+<tr><th scope="row">HJ</th><td class=n>2</td><td class=n>4</td><td>20%</td><td>后面还有 4 名玩家，依然需要打得比较紧。</td></tr>
+<tr><th scope="row">CO</th><td class=n>3</td><td class=n>5</td><td>26%</td><td>后面还有 3 名玩家，可以 open 更多手牌。</td></tr>
+<tr><th scope="row">BTN</th><td class=n>4</td><td class=n>6</td><td>36%</td><td>庄家位。Flop 后最后一个行动，这里可以 open 最宽的 range。</td></tr>
+<tr><th scope="row">SB</th><td class=n>5</td><td class=n>1</td><td>32% + 36% limp</td><td>已投入 0.5bb。Flop 后第一个行动，处于不利位置。</td></tr>
+<tr><th scope="row">BB</th><td class=n>6</td><td class=n>2</td><td>—（防守位）</td><td>已投入 1bb，因此 call 价格便宜。</td></tr>
 </tbody></table></div>
-<h2>למה פוזישן חשוב</h2>
-<p>לפעול אחרון אומר שרואים מה היריב עושה לפני שמחליטים, בכל סבב אחרי הפלופ. המידע הזה שווה כל כך הרבה שאותה יד יכולה להיות רייז מהבאטן ופולד מאנדר דה גאן. בגלל זה גם סמול בליינד, שפועל ראשון אחרי הפלופ, פותח פחות מהבאטן למרות שנשאר מאחוריו רק שחקן אחד.</p>
-<h2>פוזישנים בשולחן מלא (9 שחקנים)</h2>
-<p>בשולחן מלא יש שלושה מושבים מוקדמים לפני הייג'ק: UTG, UTG+1 ו-UTG+2 (נקראים גם פוזישן מוקדם ואמצעי). ארבעת המושבים האחרונים נשארים עם אותם שמות: הייג'ק, קאטאוף, באטן ואחריהם הבליינדים. הטבלאות של RangeLab הן לשולחן 6, וזה זהה לשולחן מלא אחרי ששלושת השחקנים הראשונים עשו פולד.</p>
+<h2>为什么位置如此重要</h2>
+<p>靠后行动意味着你能先看到对手怎么做再做决定，这在 flop 后每条街都是巨大优势。因此同一手牌在 BTN 可能是 raise，在 UTG 却是 fold。</p>
+<h2>9 人满员桌位置</h2>
+<p>满员桌在 HJ 之前多了三个早位：UTG、UTG+1、UTG+2。后面几个位置名称不变（HJ、CO、BTN、SB、BB）。RangeLab 的 6-max 图表等价于满员桌前三人 fold 后的局面。</p>
 
-<section class="faq" id="faq"><h2>שאלות נפוצות</h2>
-<h3>מה זה באטן בפוקר?</h3>
-<p>באטן (BTN) הוא מושב הדילר, שמסומן בכפתור שעובר שחקן אחד שמאלה בכל יד. הוא פועל אחרון בכל סבב אחרי הפלופ ולכן הוא המושב הטוב ביותר בשולחן.</p>
-<h3>מה זה סמול בליינד וביג בליינד?</h3>
-<p>הבליינדים הם הימורי חובה שמניחים לפני שהקלפים מחולקים: סמול בליינד (SB) מניח 0.5bb וביג בליינד (BB) מניח 1bb. הם המושבים משמאל לבאטן, והם פועלים ראשונים אחרי הפלופ.</p>
-<h3>מהו הפוזישן הטוב ביותר בפוקר?</h3>
-<p>הבאטן. הוא פועל אחרון בכל סבב אחרי הפלופ, ולכן הוא פותח הכי הרבה ידיים: בערך 36% בפתרון של שולחן 6.</p>
-<h3>מה זה UTG בפוקר?</h3>
-<p>אנדר דה גאן (Under the Gun): השחקן הראשון שפועל לפני הפלופ, מיד משמאל לביג בליינד. כשחמישה שחקנים עוד פועלים אחריו, הוא משחק את הריינג&#x27; ההדוק ביותר.</p>
-<h3>מהם הייג&#x27;ק וקאטאוף?</h3>
-<p>קאטאוף הוא המושב ממש לפני הבאטן; הייג&#x27;ק הוא המושב שלפני הקאטאוף. בשולחן 6 הם המושב השני והשלישי לפעול.</p>
-<h3>מי פועל ראשון אחרי הפלופ?</h3>
-<p>סמול בליינד, או השחקן הראשון שעדיין ביד משמאלו. הבאטן פועל אחרון.</p>
+<section class="faq" id="faq"><h2>常见问题</h2>
+<h3>什么是 BTN？</h3>
+<p>BTN（Button，庄位）每手牌顺时针移动一位，在 flop 后每条街最后行动，是全桌最佳位置。</p>
+<h3>什么是 SB 和 BB？</h3>
+<p>SB（0.5bb）和 BB（1bb）是发牌前强制投入的盲注，位于 BTN 左侧，flop 后最先行动。</p>
+<h3>哪个位置最好？</h3>
+<p>BTN。因为 flop 后全程最后行动，可以 open 最宽的 range（约 36%）。</p>
+<h3>什么是 UTG？</h3>
+<p>UTG（枪口位）是 preflop 第一个行动的位置，身后还有 5 名玩家，因此只玩最紧的 range。</p>
+<h3>HJ 和 CO 在哪里？</h3>
+<p>CO 在 BTN 前一位，HJ 在 CO 前一位。</p>
+<h3>Flop 后谁先行动？</h3>
+<p>SB（或仍在底池中最靠 BTN 左侧的玩家）最先行动，BTN 最后行动。</p>
 </section>
-<h2>לתרגל במאמן החינמי</h2>
-<p>RangeLab הוא מאמן פוקר חינמי: בלי הרשמה, בלי פרסומות, עובד בטלפון וגם בלי חיבור לאינטרנט. כל מספר בעמוד הזה בא מאותם נתונים שלפיהם המאמן בודק את התשובות שלך.</p>
-<div class="cta"><a class="btn" href="../#train">לתרגל כל מושב בחינם</a><a class="btn alt" href="../#learn/position">לקרוא את שיעור הפוזישן</a></div>
-<p class="meta">מאת <a href="../about/">רז הדס</a> &middot; עודכן <bdi dir="ltr">2026-12-19</bdi> &middot; <a href="../about/#method">איך המספרים האלה נוצרו</a></p>
+<h2>在免费训练器中练习</h2>
+<p>RangeLab 是一个免费的扑克训练器：无注册、无广告，支持手机和离线使用。本页的每个数字都来自训练器判分所用的同一套数据。</p>
+<div class="cta"><a class="btn" href="../#train">免费练习各位置 open</a><a class="btn alt" href="../#learn/position">阅读位置课程</a></div>
+<p class="meta">作者：<a href="../about/">Raz Hadas</a> &middot; 更新于 <bdi dir="ltr">2026-12-22</bdi> &middot; <a href="../about/#method">数据来源与方法</a></p>
 </main>
-<footer class="foot"><nav aria-label="נושאים"><ul><li><a href="../preflop-charts/">טבלאות פריפלופ</a></li><li><a href="../3-bet-chart/">טבלאות 3-בט</a></li><li><a href="../pot-odds-chart/">סיכויי קופה</a></li><li><a href="../poker-outs/">טבלת אאוטים</a></li><li><a href="../rule-of-2-and-4/">כלל 4 ו-2</a></li><li><a href="../hand-rankings/">דירוג ידיים</a></li><li><a href="../poker-positions/">פוזישנים</a></li><li><a href="../texas-holdem-rules/">חוקי פוקר</a></li><li><a href="../push-fold-chart/">אול-אין או פולד</a></li><li><a href="../glossary/">מילון מונחים</a></li><li><a href="../poker-quiz/">חידון פוקר</a></li><li><a href="../hands/">ידי פתיחה</a></li><li><a href="../bb-defense-chart/">טבלת הגנה בביג בליינד</a></li><li><a href="../c-bet-chart/">טבלת סי-בט</a></li><li><a href="../poker-odds-chart/">טבלת סיכויי פוקר</a></li><li><a href="../learn-poker/">ללמוד פוקר</a></li><li><a href="../about/">אודות</a></li><li><a href="../videos/">שיעורי וידאו</a></li></ul></nav>
-<p>RangeLab הוא מאמן פוקר חינמי בקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6 (6-max). <a href="../">לפתוח את המאמן</a> &middot; <a href="https://www.youtube.com/@RangeLabPoker">YouTube</a> &middot; <a href="https://github.com/RazHadas/rangelab">GitHub</a></p></footer>
+<footer class="foot"><nav aria-label="主题"><ul><li><a href="../preflop-charts/">Preflop 图表</a></li><li><a href="../3-bet-chart/">3-bet 图表</a></li><li><a href="../pot-odds-chart/">pot odds</a></li><li><a href="../poker-outs/">outs 表</a></li><li><a href="../rule-of-2-and-4/">4-2 法则</a></li><li><a href="../hand-rankings/">牌型大小</a></li><li><a href="../poker-positions/">位置</a></li><li><a href="../texas-holdem-rules/">扑克规则</a></li><li><a href="../push-fold-chart/">push/fold</a></li><li><a href="../glossary/">术语表</a></li><li><a href="../poker-quiz/">扑克测验</a></li><li><a href="../hands/">起手牌</a></li><li><a href="../bb-defense-chart/">BB 防守图表</a></li><li><a href="../c-bet-chart/">c-bet 图表</a></li><li><a href="../poker-odds-chart/">扑克概率表</a></li><li><a href="../learn-poker/">学习扑克</a></li><li><a href="../about/">关于</a></li><li><a href="../videos/">视频课程</a></li></ul></nav>
+<p>RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器。<a href="../">打开训练器</a> &middot; <a href="https://www.youtube.com/@RangeLabPoker">YouTube</a> &middot; <a href="https://github.com/RazHadas/rangelab">GitHub</a></p></footer>
 </body>
 </html>

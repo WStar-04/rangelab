@@ -1,25 +1,25 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="zh-CN" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>טבלאות פריפלופ בפוקר: אילו ידיים לפתוח מכל מושב</title>
-<meta name="description" content="טבלאות פריפלופ חינמיות לשולחן 6 מסולבר ב-100bb: מה לפתוח מ-UTG (17%), HJ, CO, באטן (36%) וסמול בליינד, ברשתות 13x13 עם אחוזים מדויקים.">
+<title>Preflop 图表：各位置应该 open 哪些手牌（6-max）</title>
+<meta name="description" content="免费 6-max 100bb preflop solver 图表：UTG (17%)、HJ、CO、BTN (36%) 与 SB 的 13×13 open 网格及精确频率。">
 <link rel="canonical" href="https://rlpoker.org/preflop-charts/">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
-<meta name="author" content="רז הדס">
+<meta name="author" content="Raz Hadas">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RangeLab">
-<meta property="og:locale" content="he_IL">
-<meta property="og:title" content="טבלאות פריפלופ בפוקר: אילו ידיים לפתוח מכל מושב">
-<meta property="og:description" content="טבלאות פריפלופ חינמיות לשולחן 6 מסולבר ב-100bb: מה לפתוח מ-UTG (17%), HJ, CO, באטן (36%) וסמול בליינד, ברשתות 13x13 עם אחוזים מדויקים.">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="Preflop 图表：各位置应该 open 哪些手牌（6-max）">
+<meta property="og:description" content="免费 6-max 100bb preflop solver 图表：UTG (17%)、HJ、CO、BTN (36%) 与 SB 的 13×13 open 网格及精确频率。">
 <meta property="og:url" content="https://rlpoker.org/preflop-charts/">
 <meta property="og:image" content="https://rlpoker.org/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="טבלאות פריפלופ בפוקר: אילו ידיים לפתוח מכל מושב">
-<meta name="twitter:description" content="טבלאות פריפלופ חינמיות לשולחן 6 מסולבר ב-100bb: מה לפתוח מ-UTG (17%), HJ, CO, באטן (36%) וסמול בליינד, ברשתות 13x13 עם אחוזים מדויקים.">
+<meta name="twitter:title" content="Preflop 图表：各位置应该 open 哪些手牌（6-max）">
+<meta name="twitter:description" content="免费 6-max 100bb preflop solver 图表：UTG (17%)、HJ、CO、BTN (36%) 与 SB 的 13×13 open 网格及精确频率。">
 <meta name="twitter:image" content="https://rlpoker.org/og-image.jpg">
 <meta name="theme-color" content="#0f4a42">
 <link rel="icon" href="../icon-192.png">
@@ -35,7 +35,7 @@
    "name": "RangeLab",
    "alternateName": "RangeLab Poker",
    "url": "https://rlpoker.org/",
-   "description": "RangeLab הוא מאמן פוקר חינמי בעברית ובקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6: טבלאות פריפלופ מסולבר, אול-אין או פולד, סיכויי קופה ואאוטים, ושיעורים קצרים למתחילים. בלי הרשמה ובלי פרסומות, ועובד בטלפון.",
+   "description": "RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器：包含 solver preflop range 图表、push/fold、pot odds 与 outs，以及简短的新手课程。无注册、无广告、支持手机。",
    "logo": "https://rlpoker.org/icon-512.png",
    "sameAs": [
     "https://www.youtube.com/@RangeLabPoker",
@@ -46,10 +46,10 @@
    "@type": "WebSite",
    "@id": "https://rlpoker.org/#site",
    "name": "RangeLab",
-   "alternateName": "RangeLab אימון פוקר",
+   "alternateName": "RangeLab 扑克训练",
    "url": "https://rlpoker.org/",
-   "inLanguage": "he",
-   "description": "RangeLab הוא מאמן פוקר חינמי בעברית ובקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6: טבלאות פריפלופ מסולבר, אול-אין או פולד, סיכויי קופה ואאוטים, ושיעורים קצרים למתחילים. בלי הרשמה ובלי פרסומות, ועובד בטלפון.",
+   "inLanguage": "zh-CN",
+   "description": "RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器：包含 solver preflop range 图表、push/fold、pot odds 与 outs，以及简短的新手课程。无注册、无广告、支持手机。",
    "publisher": {
     "@id": "https://rlpoker.org/#org"
    }
@@ -57,7 +57,7 @@
   {
    "@type": "Person",
    "@id": "https://rlpoker.org/about/#raz",
-   "name": "רז הדס",
+   "name": "Raz Hadas",
    "alternateName": "Raz Hadas",
    "url": "https://rlpoker.org/about/",
    "sameAs": [
@@ -68,29 +68,29 @@
    "@type": "WebPage",
    "@id": "https://rlpoker.org/preflop-charts/#page",
    "url": "https://rlpoker.org/preflop-charts/",
-   "name": "טבלאות פריפלופ בפוקר: אילו ידיים לפתוח מכל מושב",
-   "description": "טבלאות פריפלופ חינמיות לשולחן 6 מסולבר ב-100bb: מה לפתוח מ-UTG (17%), HJ, CO, באטן (36%) וסמול בליינד, ברשתות 13x13 עם אחוזים מדויקים.",
-   "inLanguage": "he",
-   "keywords": "טבלת פריפלופ, טבלת ידיים בפוקר, אילו ידיים לשחק בפוקר, ריינג' פתיחה, פוזישנים",
+   "name": "Preflop 图表：各位置应该 open 哪些手牌（6-max）",
+   "description": "免费 6-max 100bb preflop solver 图表：UTG (17%)、HJ、CO、BTN (36%) 与 SB 的 13×13 open 网格及精确频率。",
+   "inLanguage": "zh-CN",
+   "keywords": "preflop 图表, 起手牌表, open range, 6-max, 扑克位置",
    "about": [
     {
      "@type": "Thing",
-     "name": "פוקר"
+     "name": "扑克"
     },
     {
      "@type": "Thing",
-     "name": "טקסס הולדם"
+     "name": "德州扑克"
     },
     {
      "@type": "Thing",
-     "name": "פריפלופ"
+     "name": "preflop"
     },
     {
      "@type": "Thing",
-     "name": "ריינג' פתיחה"
+     "name": "open range"
     }
    ],
-   "abstract": "טבלת פריפלופ היא רשת של 169 ידיים התחלתיות שמראה אילו מהן לפתוח ברייז מכל פוזישן.",
+   "abstract": "Preflop 图表是一张 169 手牌网格，展示从各个位置应该用哪些牌 open raise。",
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -106,7 +106,7 @@
    "author": {
     "@id": "https://rlpoker.org/about/#raz"
    },
-   "dateModified": "2026-12-19",
+   "dateModified": "2026-12-22",
    "primaryImageOfPage": "https://rlpoker.org/og-image.jpg"
   },
   {
@@ -121,7 +121,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "טבלאות פריפלופ",
+     "name": "Preflop 图表",
      "item": "https://rlpoker.org/preflop-charts/"
     }
    ]
@@ -132,42 +132,42 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "מה זה טבלת פריפלופ בפוקר?",
+     "name": "什么是 preflop 图表？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "טבלת פריפלופ מראה, למושב אחד ולמצב אחד, אילו מ-169 הידיים ההתחלתיות לעשות להן רייז, קול או פולד לפני הפלופ. היא מצוירת כרשת של 13 על 13: זוגות על האלכסון, ידיים סוטד מעליו, ידיים אופסוט מתחתיו."
+      "text": "Preflop 图表展示某个位置在特定场景下，169 种起手牌各自应该 raise、call 还是 fold。它以 13×13 网格呈现：对子在对角线上，同花在右上，杂色在左下。"
      }
     },
     {
      "@type": "Question",
-     "name": "אילו ידיים כדאי לפתוח בפוקר מכל פוזישן בשולחן 6?",
+     "name": "6-max 各位置应该 open 多少手牌？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "לפתוח בערך 17% מהידיים מ-UTG, 20% מהייג'ק, 26% מקאטאוף ו-36% מהבאטן, לפי פתרון של שולחן 6 עם 100bb. סמול בליינד עושה רייז ב-32% ולימפ ב-36%."
+      "text": "根据 6-max 100bb solver 解：UTG 约 17%，HJ 约 20%，CO 约 26%，BTN 约 36%；SB 约 32% raise 加 36% limp。"
      }
     },
     {
      "@type": "Question",
-     "name": "האם טבלאות הפריפלופ האלה הן GTO?",
+     "name": "这些图表是 GTO 吗？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "הן מגיעות מהרצה של סולבר GTOpen (שולחן 6, 100bb, פתיחה ל-2.5bb, 5% רייק עם תקרה של 3bb). הסולבר מעריך את הפלופ לפי אומדן של מימוש האקוויטי ולא פותר כל פלופ, ולכן מיקסים קרובים הם בקירוב. עם זאת, הריינג'ים הם פלט של סולבר ולא נבחרו ביד."
+      "text": "它们来自 GTOpen solver 计算（6-max，100bb，open 2.5bb，5% 抽水，封顶 3bb）。它通过翻后胜率实现率估计而非逐 flop 求解，因此边缘混合频次为近似值，但整体 range 是 solver 输出而非人工手写。"
      }
     },
     {
      "@type": "Question",
-     "name": "האם כדאי לעשות לימפ בפריפלופ?",
+     "name": "Preflop 应该 limp 吗？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "רק מסמול בליינד. בפתרון הזה אף מושב אחר לא עושה לימפ. סמול בליינד עושה לימפ בערך ב-36% מהידיים כי הוא פועל כמעט אחרון וכבר שם חצי ביג בליינד."
+      "text": "仅在 SB。本解中其他位置基本不 limp；SB 因为身后只剩 BB 且已投入 0.5bb，约 36% 的手牌选择 limp。"
      }
     },
     {
      "@type": "Question",
-     "name": "איך לשנן טבלאות פריפלופ?",
+     "name": "如何记住 preflop 图表？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "ללמוד מושב אחד בכל פעם, מתחילים מהבאטן ומ-UTG, ואז לתרגל ידיים בקצה של כל ריינג' עד שעונים בלי לחשוב. התרגילים החינמיים של RangeLab נותנים בעיקר ידיים גבוליות ובודקים כל תשובה מול הטבלה."
+      "text": "建议一次专注一个位置，从 BTN 和 UTG 开始，重点练习每个 range 的边缘手牌直到形成直觉。RangeLab 的训练器会优先抽考边缘手牌。"
      }
     }
    ]
@@ -197,9 +197,9 @@ function gtag(){ dataLayer.push(arguments); }
   function show() {
     if (c) return;
     var b = document.createElement("div");
-    b.id = "rl-consent"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "הסכמה לעוגיות");
-    b.innerHTML = '<span>RangeLab משתמש בעוגיות של Google Analytics כדי להבין אילו שיעורים עוזרים.</span>'
-      + '<button type="button" data-v="granted">אישור</button><button type="button" data-v="denied">לא, תודה</button>';
+    b.id = "rl-consent"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Cookie 同意提示");
+    b.innerHTML = '<span>RangeLab 使用 Google Analytics Cookie 来了解哪些课程最有帮助。</span>'
+      + '<button type="button" data-v="granted">同意</button><button type="button" data-v="denied">不用了，谢谢</button>';
     b.addEventListener("click", function (e) { var v = e.target && e.target.getAttribute("data-v"); if (v) window.rlConsent(v); });
     document.body.appendChild(b);
   }
@@ -207,7 +207,7 @@ function gtag(){ dataLayer.push(arguments); }
 })();
 </script>
 <style>
-#rl-consent{direction:rtl;position:fixed;left:12px;right:12px;bottom:88px;z-index:9999;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;background:#1b2330;color:#e9eef5;font:14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#rl-consent{direction:ltr;position:fixed;left:12px;right:12px;bottom:88px;z-index:9999;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;background:#1b2330;color:#e9eef5;font:14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 #rl-consent button{border:0;border-radius:8px;padding:7px 14px;font:600 13px system-ui,sans-serif;cursor:pointer}
 #rl-consent [data-v=granted]{background:#2e9d6a;color:#fff}
 #rl-consent [data-v=denied]{background:transparent;color:#c9d2de;text-decoration:underline}
@@ -261,7 +261,7 @@ function gtag(){ dataLayer.push(arguments); }
 
 :root{padding:0}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Barlow",system-ui,-apple-system,"Segoe UI","Arial Hebrew",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Barlow","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -285,7 +285,7 @@ table.t caption{caption-side:top;text-align:start;font-weight:600;padding:0 0 6p
 table.t td.n,table.t th.n{text-align:end;white-space:nowrap}
 table.t td.n{direction:ltr}
 table.rg{direction:ltr;border-collapse:separate;border-spacing:2px;width:100%;max-width:560px;table-layout:fixed;font:600 clamp(8.5px,2.3vw,12.5px)/1 "Barlow Condensed","Barlow",sans-serif;margin:8px 0}
-table.rg caption{direction:rtl;caption-side:top;text-align:start;font:600 14.5px "Barlow","Arial Hebrew",Arial,sans-serif;color:var(--muted);padding:0 0 6px}
+table.rg caption{direction:ltr;caption-side:top;text-align:start;font:600 14.5px "Barlow","PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;color:var(--muted);padding:0 0 6px}
 table.rg td{background:var(--fold-cell);color:var(--fold-cell-ink);text-align:center;padding:0;height:clamp(22px,6.3vw,38px);border-radius:3px;overflow:hidden}
 table.rg td.r{background:var(--raise);color:var(--on-color)}
 table.rg td.c{background:var(--call);color:var(--on-color)}
@@ -319,69 +319,69 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 </style>
 </head>
 <body>
-<header class="bar"><a class="brand" href="../">Range<i>Lab</i></a><nav aria-label="אתר"><a href="../texas-holdem-rules/">חוקי פוקר</a><a href="../preflop-charts/">טבלאות</a><a href="../pot-odds-chart/">מתמטיקת פוקר</a><a href="../learn-poker/">ללמוד</a><a href="../#train">המאמן</a></nav></header>
+<header class="bar"><a class="brand" href="../">Range<i>Lab</i></a><nav aria-label="站点导航"><a href="../texas-holdem-rules/">扑克规则</a><a href="../preflop-charts/">图表</a><a href="../pot-odds-chart/">扑克数学</a><a href="../learn-poker/">学习</a><a href="../#train">训练器</a></nav></header>
 <main>
-<p class="crumb"><a href="../">RangeLab</a> &rsaquo; טבלאות פריפלופ</p>
-<h1>טבלאות פריפלופ בפוקר: אילו ידיים לפתוח בכל פוזישן</h1>
-<p class="answer"><strong>טבלת פריפלופ היא רשת של 169 ידיים התחלתיות שמראה אילו מהן לפתוח ברייז מכל פוזישן.</strong> במשחקי קאש בשולחן 6 עם 100bb, ככל שמוקדם יותר תורך לפעול, כך פותחים פחות ידיים. סולבר פותח בערך 17% מהידיים מ-UTG, 20% מהייג'ק, 26% מקאטאוף ו-36% מהבאטן. סמול בליינד עושה רייז ב-32% ולימפ ב-36%. משאר המושבים לא עושים לימפ.</p>
-<div class="cta"><a class="btn" href="../#train">לתרגל את הריינג&#x27;ים בחינם</a><a class="btn alt" href="../#charts">לפתוח את הטבלאות האינטראקטיביות</a></div>
-<h2>ריינג' פתיחה לפי פוזישן (שולחן 6, 100bb)</h2>
-<div class="tw"><table class="t"><caption>איזה חלק מכל 1,326 צירופי הקלפים ההתחלתיים הסולבר פותח כשכולם לפניו עשו פולד</caption><thead><tr><th scope="col">מושב</th><th scope="col" class=n>רייז ראשון</th><th scope="col" class=n>לימפ</th><th scope="col">למה</th></tr></thead><tbody>
-<tr><th scope="row"><a href="utg/">אנדר דה גאן (UTG)</a></th><td class=n>16.6%</td><td class=n>0%</td><td>הראשון לפעול. אחריך 5 שחקנים, ולכן משחקים רק ידיים חזקות.</td></tr>
-<tr><th scope="row"><a href="hj/">הייג'ק (HJ)</a></th><td class=n>20.2%</td><td class=n>0%</td><td>אחריך 4 שחקנים. עדיין משחקים די הדוק.</td></tr>
-<tr><th scope="row"><a href="co/">קאטאוף (CO)</a></th><td class=n>25.7%</td><td class=n>0%</td><td>אחריך 3 שחקנים. אפשר לפתוח יותר ידיים.</td></tr>
-<tr><th scope="row"><a href="btn/">באטן (BTN)</a></th><td class=n>36.4%</td><td class=n>0%</td><td>מושב הדילר. אחרי הפלופ אתה פועל אחרון. כאן פותחים הכי הרבה ידיים.</td></tr>
-<tr><th scope="row"><a href="sb/">סמול בליינד (SB)</a></th><td class=n>32.1%</td><td class=n>35.5%</td><td>כבר שמת 0.5bb. אחרי הפלופ אתה פועל ראשון, וזה חיסרון.</td></tr>
+<p class="crumb"><a href="../">RangeLab</a> &rsaquo; Preflop 图表</p>
+<h1>Preflop 图表：各位置 open range（6-max，100bb）</h1>
+<p class="answer"><strong>Preflop 图表是一张 169 手牌网格，展示从各个位置应该用哪些牌 open raise。</strong> 在 6-max 100bb 现金局中，越靠前的位置 open 越紧。solver 在 UTG open 约 17%，HJ 约 20%，CO 约 26%，BTN 约 36%。SB 约 32% raise、36% limp，其他位置基本不 limp。</p>
+<div class="cta"><a class="btn" href="../#train">免费练习 preflop range</a><a class="btn alt" href="../#charts">打开互动图表</a></div>
+<h2>各位置 open range（6-max，100bb）</h2>
+<div class="tw"><table class="t"><caption>前面全 fold 时，solver 从 1,326 种起手牌组合中 open 的比例</caption><thead><tr><th scope="col">位置</th><th scope="col" class=n>open raise</th><th scope="col" class=n>limp</th><th scope="col">原因</th></tr></thead><tbody>
+<tr><th scope="row"><a href="utg/">UTG</a></th><td class=n>16.6%</td><td class=n>0%</td><td>翻前第一个行动。后面还有 5 名玩家，因此只玩强牌。</td></tr>
+<tr><th scope="row"><a href="hj/">HJ</a></th><td class=n>20.2%</td><td class=n>0%</td><td>后面还有 4 名玩家，依然需要打得比较紧。</td></tr>
+<tr><th scope="row"><a href="co/">CO</a></th><td class=n>25.7%</td><td class=n>0%</td><td>后面还有 3 名玩家，可以 open 更多手牌。</td></tr>
+<tr><th scope="row"><a href="btn/">BTN</a></th><td class=n>36.4%</td><td class=n>0%</td><td>庄家位。Flop 后最后一个行动，这里可以 open 最宽的 range。</td></tr>
+<tr><th scope="row"><a href="sb/">SB</a></th><td class=n>32.1%</td><td class=n>35.5%</td><td>已投入 0.5bb。Flop 后第一个行动，处于不利位置。</td></tr>
 </tbody></table></div>
-<p>מקור: פתרון פריפלופ של GTOpen לשולחן 6, 100bb, שהריץ RangeLab (פתיחה ל-2.5bb, לימפ מותר, 5% רייק עם תקרה של 3bb). מהלך שהסולבר משחק לפחות 15% מהזמן נחשב חלק מהמיקס. סמול בליינד הוא המושב היחיד שעושה לימפ: הוא עושה רייז ב-32% ולימפ ב-36%, כך שהוא משחק בסך הכול בערך 68% מהידיים.</p>
-<h2>איך קוראים טבלת פריפלופ</h2>
-<p>כל טבלה היא רשת של 13 על 13 עם 169 הידיים ההתחלתיות. זוגות ביד (פוקט פייר) יושבים על האלכסון, מ-AA עד 22. ידיים סוטד (s, שני הקלפים מאותה צורה) נמצאות מעל האלכסון, וידיים אופסוט (o) מתחתיו. תא צבעוני הוא יד שמשחקים; תא אפור הוא פולד. הרשת למטה היא של הבאטן. בעמוד של כל מושב יש רשת משלו וטבלה עם כל יד מעורבת ועם האחוזים המדויקים שלה.</p>
-<table class="rg"><caption>ריינג&#x27; פתיחה מבאטן (BTN), שולחן 6, 100bb, כולם עשו פולד לפניך</caption><tbody><tr><td class="r" title="AA: רייז 100%, פולד 0%">AA</td><td class="r" title="AKs: רייז 100%, פולד 0%">AKs</td><td class="r" title="AQs: רייז 100%, פולד 0%">AQs</td><td class="r" title="AJs: רייז 100%, פולד 0%">AJs</td><td class="r" title="ATs: רייז 100%, פולד 0%">ATs</td><td class="r" title="A9s: רייז 100%, פולד 0%">A9s</td><td class="r" title="A8s: רייז 100%, פולד 0%">A8s</td><td class="r" title="A7s: רייז 100%, פולד 0%">A7s</td><td class="r" title="A6s: רייז 100%, פולד 0%">A6s</td><td class="r" title="A5s: רייז 100%, פולד 0%">A5s</td><td class="r" title="A4s: רייז 100%, פולד 0%">A4s</td><td class="r" title="A3s: רייז 100%, פולד 0%">A3s</td><td class="r" title="A2s: רייז 100%, פולד 0%">A2s</td></tr>
-<tr><td class="r" title="AKo: רייז 100%, פולד 0%">AKo</td><td class="r" title="KK: רייז 100%, פולד 0%">KK</td><td class="r" title="KQs: רייז 100%, פולד 0%">KQs</td><td class="r" title="KJs: רייז 100%, פולד 0%">KJs</td><td class="r" title="KTs: רייז 100%, פולד 0%">KTs</td><td class="r" title="K9s: רייז 100%, פולד 0%">K9s</td><td class="r" title="K8s: רייז 100%, פולד 0%">K8s</td><td class="r" title="K7s: רייז 100%, פולד 0%">K7s</td><td class="r" title="K6s: רייז 100%, פולד 0%">K6s</td><td class="r" title="K5s: רייז 100%, פולד 0%">K5s</td><td class="r" title="K4s: רייז 100%, פולד 0%">K4s</td><td class="r" title="K3s: רייז 100%, פולד 0%">K3s</td><td class="r" title="K2s: רייז 100%, פולד 0%">K2s</td></tr>
-<tr><td class="r" title="AQo: רייז 100%, פולד 0%">AQo</td><td class="r" title="KQo: רייז 100%, פולד 0%">KQo</td><td class="r" title="QQ: רייז 100%, פולד 0%">QQ</td><td class="r" title="QJs: רייז 100%, פולד 0%">QJs</td><td class="r" title="QTs: רייז 100%, פולד 0%">QTs</td><td class="r" title="Q9s: רייז 100%, פולד 0%">Q9s</td><td class="r" title="Q8s: רייז 100%, פולד 0%">Q8s</td><td class="m" title="Q7s: רייז 34%, פולד 66%">Q7s</td><td class="r" title="Q6s: רייז 100%, פולד 0%">Q6s</td><td class="r" title="Q5s: רייז 100%, פולד 0%">Q5s</td><td title="Q4s: רייז 1%, פולד 99%">Q4s</td><td title="Q3s: רייז 2%, פולד 98%">Q3s</td><td title="Q2s: רייז 0%, פולד 100%">Q2s</td></tr>
-<tr><td class="r" title="AJo: רייז 100%, פולד 0%">AJo</td><td class="r" title="KJo: רייז 100%, פולד 0%">KJo</td><td class="r" title="QJo: רייז 100%, פולד 0%">QJo</td><td class="r" title="JJ: רייז 100%, פולד 0%">JJ</td><td class="r" title="JTs: רייז 100%, פולד 0%">JTs</td><td class="r" title="J9s: רייז 100%, פולד 0%">J9s</td><td class="r" title="J8s: רייז 100%, פולד 0%">J8s</td><td class="r" title="J7s: רייז 99%, פולד 1%">J7s</td><td title="J6s: רייז 0%, פולד 100%">J6s</td><td title="J5s: רייז 1%, פולד 99%">J5s</td><td title="J4s: רייז 0%, פולד 100%">J4s</td><td title="J3s: רייז 0%, פולד 100%">J3s</td><td title="J2s: רייז 0%, פולד 100%">J2s</td></tr>
-<tr><td class="r" title="ATo: רייז 100%, פולד 0%">ATo</td><td class="r" title="KTo: רייז 100%, פולד 0%">KTo</td><td class="r" title="QTo: רייז 100%, פולד 0%">QTo</td><td class="r" title="JTo: רייז 100%, פולד 0%">JTo</td><td class="r" title="TT: רייז 100%, פולד 0%">TT</td><td class="r" title="T9s: רייז 100%, פולד 0%">T9s</td><td class="r" title="T8s: רייז 100%, פולד 0%">T8s</td><td class="r" title="T7s: רייז 88%, פולד 12%">T7s</td><td title="T6s: רייז 0%, פולד 100%">T6s</td><td title="T5s: רייז 0%, פולד 100%">T5s</td><td title="T4s: רייז 0%, פולד 100%">T4s</td><td title="T3s: רייז 0%, פולד 100%">T3s</td><td title="T2s: רייז 0%, פולד 100%">T2s</td></tr>
-<tr><td class="r" title="A9o: רייז 100%, פולד 0%">A9o</td><td class="r" title="K9o: רייז 100%, פולד 0%">K9o</td><td class="m" title="Q9o: רייז 40%, פולד 60%">Q9o</td><td title="J9o: רייז 0%, פולד 100%">J9o</td><td title="T9o: רייז 0%, פולד 100%">T9o</td><td class="r" title="99: רייז 100%, פולד 0%">99</td><td class="r" title="98s: רייז 100%, פולד 0%">98s</td><td class="r" title="97s: רייז 99%, פולד 1%">97s</td><td title="96s: רייז 0%, פולד 100%">96s</td><td title="95s: רייז 0%, פולד 100%">95s</td><td title="94s: רייז 0%, פולד 100%">94s</td><td title="93s: רייז 0%, פולד 100%">93s</td><td title="92s: רייז 0%, פולד 100%">92s</td></tr>
-<tr><td class="r" title="A8o: רייז 100%, פולד 0%">A8o</td><td class="r" title="K8o: רייז 91%, פולד 9%">K8o</td><td title="Q8o: רייז 0%, פולד 100%">Q8o</td><td title="J8o: רייז 0%, פולד 100%">J8o</td><td title="T8o: רייז 0%, פולד 100%">T8o</td><td title="98o: רייז 0%, פולד 100%">98o</td><td class="r" title="88: רייז 100%, פולד 0%">88</td><td class="r" title="87s: רייז 100%, פולד 0%">87s</td><td title="86s: רייז 2%, פולד 98%">86s</td><td title="85s: רייז 0%, פולד 100%">85s</td><td title="84s: רייז 0%, פולד 100%">84s</td><td title="83s: רייז 0%, פולד 100%">83s</td><td title="82s: רייז 0%, פולד 100%">82s</td></tr>
-<tr><td class="r" title="A7o: רייז 100%, פולד 0%">A7o</td><td title="K7o: רייז 0%, פולד 100%">K7o</td><td title="Q7o: רייז 0%, פולד 100%">Q7o</td><td title="J7o: רייז 0%, פולד 100%">J7o</td><td title="T7o: רייז 0%, פולד 100%">T7o</td><td title="97o: רייז 0%, פולד 100%">97o</td><td title="87o: רייז 0%, פולד 100%">87o</td><td class="r" title="77: רייז 100%, פולד 0%">77</td><td class="r" title="76s: רייז 100%, פולד 0%">76s</td><td title="75s: רייז 0%, פולד 100%">75s</td><td title="74s: רייז 0%, פולד 100%">74s</td><td title="73s: רייז 0%, פולד 100%">73s</td><td title="72s: רייז 0%, פולד 100%">72s</td></tr>
-<tr><td class="r" title="A6o: רייז 100%, פולד 0%">A6o</td><td title="K6o: רייז 0%, פולד 100%">K6o</td><td title="Q6o: רייז 0%, פולד 100%">Q6o</td><td title="J6o: רייז 0%, פולד 100%">J6o</td><td title="T6o: רייז 0%, פולד 100%">T6o</td><td title="96o: רייז 0%, פולד 100%">96o</td><td title="86o: רייז 0%, פולד 100%">86o</td><td title="76o: רייז 0%, פולד 100%">76o</td><td class="r" title="66: רייז 100%, פולד 0%">66</td><td title="65s: רייז 1%, פולד 99%">65s</td><td title="64s: רייז 0%, פולד 100%">64s</td><td title="63s: רייז 0%, פולד 100%">63s</td><td title="62s: רייז 0%, פולד 100%">62s</td></tr>
-<tr><td class="r" title="A5o: רייז 100%, פולד 0%">A5o</td><td title="K5o: רייז 0%, פולד 100%">K5o</td><td title="Q5o: רייז 0%, פולד 100%">Q5o</td><td title="J5o: רייז 0%, פולד 100%">J5o</td><td title="T5o: רייז 0%, פולד 100%">T5o</td><td title="95o: רייז 0%, פולד 100%">95o</td><td title="85o: רייז 0%, פולד 100%">85o</td><td title="75o: רייז 0%, פולד 100%">75o</td><td title="65o: רייז 0%, פולד 100%">65o</td><td class="r" title="55: רייז 100%, פולד 0%">55</td><td title="54s: רייז 1%, פולד 99%">54s</td><td title="53s: רייז 0%, פולד 100%">53s</td><td title="52s: רייז 0%, פולד 100%">52s</td></tr>
-<tr><td class="r" title="A4o: רייז 100%, פולד 0%">A4o</td><td title="K4o: רייז 0%, פולד 100%">K4o</td><td title="Q4o: רייז 0%, פולד 100%">Q4o</td><td title="J4o: רייז 0%, פולד 100%">J4o</td><td title="T4o: רייז 0%, פולד 100%">T4o</td><td title="94o: רייז 0%, פולד 100%">94o</td><td title="84o: רייז 0%, פולד 100%">84o</td><td title="74o: רייז 0%, פולד 100%">74o</td><td title="64o: רייז 0%, פולד 100%">64o</td><td title="54o: רייז 0%, פולד 100%">54o</td><td class="r" title="44: רייז 100%, פולד 0%">44</td><td title="43s: רייז 0%, פולד 100%">43s</td><td title="42s: רייז 0%, פולד 100%">42s</td></tr>
-<tr><td class="r" title="A3o: רייז 100%, פולד 0%">A3o</td><td title="K3o: רייז 0%, פולד 100%">K3o</td><td title="Q3o: רייז 0%, פולד 100%">Q3o</td><td title="J3o: רייז 0%, פולד 100%">J3o</td><td title="T3o: רייז 0%, פולד 100%">T3o</td><td title="93o: רייז 0%, פולד 100%">93o</td><td title="83o: רייז 0%, פולד 100%">83o</td><td title="73o: רייז 0%, פולד 100%">73o</td><td title="63o: רייז 0%, פולד 100%">63o</td><td title="53o: רייז 0%, פולד 100%">53o</td><td title="43o: רייז 0%, פולד 100%">43o</td><td class="r" title="33: רייז 100%, פולד 0%">33</td><td title="32s: רייז 0%, פולד 100%">32s</td></tr>
-<tr><td class="r" title="A2o: רייז 99%, פולד 1%">A2o</td><td title="K2o: רייז 0%, פולד 100%">K2o</td><td title="Q2o: רייז 0%, פולד 100%">Q2o</td><td title="J2o: רייז 0%, פולד 100%">J2o</td><td title="T2o: רייז 0%, פולד 100%">T2o</td><td title="92o: רייז 0%, פולד 100%">92o</td><td title="82o: רייז 0%, פולד 100%">82o</td><td title="72o: רייז 0%, פולד 100%">72o</td><td title="62o: רייז 0%, פולד 100%">62o</td><td title="52o: רייז 0%, פולד 100%">52o</td><td title="42o: רייז 0%, פולד 100%">42o</td><td title="32o: רייז 0%, פולד 100%">32o</td><td class="r" title="22: רייז 100%, פולד 0%">22</td></tr></tbody></table>
-<ul class="legend"><li style="--k:var(--raise)">רייז</li><li style="--k:linear-gradient(135deg,var(--raise) 50%,var(--fold-cell) 50%)">מעורב (רייז או פולד)</li><li style="--k:var(--fold-cell)">פולד</li></ul>
-<h2 id="utg">ריינג' פתיחה מאנדר דה גאן (UTG)</h2>
-<p>פותחים בערך <b>17%</b> מהידיים. ידיים בקצה (רייז ב-15-85% מהזמן): <bdi dir="ltr">A6s, A2s, Q9s, KJo, A9o, 76s, 44, 33</bdi>. <a href="utg/">טבלת UTG המלאה עם כל האחוזים</a>.</p>
-<h2 id="hj">ריינג' פתיחה מהייג'ק (HJ)</h2>
-<p>פותחים בערך <b>20%</b> מהידיים. ידיים בקצה (רייז ב-15-85% מהזמן): <bdi dir="ltr">K8s, KTo, A8o</bdi>. <a href="hj/">טבלת HJ המלאה עם כל האחוזים</a>.</p>
-<h2 id="co">ריינג' פתיחה מקאטאוף (CO)</h2>
-<p>פותחים בערך <b>26%</b> מהידיים. ידיים בקצה (רייז ב-15-85% מהזמן): <bdi dir="ltr">K6s, K5s, Q8s, A7o</bdi>. <a href="co/">טבלת CO המלאה עם כל האחוזים</a>.</p>
-<h2 id="btn">ריינג' פתיחה מבאטן (BTN)</h2>
-<p>פותחים בערך <b>36%</b> מהידיים. ידיים בקצה (רייז ב-15-85% מהזמן): <bdi dir="ltr">Q7s, Q9o</bdi>. <a href="btn/">טבלת BTN המלאה עם כל האחוזים</a>.</p>
-<h2 id="sb">ריינג' פתיחה מסמול בליינד (SB)</h2>
-<p>פותחים בערך <b>32%</b> מהידיים. ידיים בקצה (רייז ב-15-85% מהזמן): <bdi dir="ltr">AA, AQs, AKo, KK, AQo, AJo, KJo, J7s, J6s, J5s, KTo, TT</bdi>. <a href="sb/">טבלת SB המלאה עם כל האחוזים</a>.</p>
-<p>עוד: <a href="rake-vs-no-rake/">איך רייק משנה את הריינג'ים האלה</a> &middot; <a href="../hands/">איך לשחק ידיים פופולריות</a> &middot; <a href="../about/#data">להוריד את הטבלאות (CSV/JSON)</a>.</p>
-<h2>אחרי הפתיחה: מול רייז</h2>
-<p>הטבלאות האלה הן לרייז הראשון בלבד. כשמישהו כבר פתח, צריך ריינג' הדוק יותר ושונה: ראו את <a href="../3-bet-chart/">טבלאות 3-בט וקול לכל מושב</a>. עם 20bb או פחות, השתמשו ב<a href="../push-fold-chart/">טבלאות אול-אין או פולד (push/fold)</a>.</p>
+<p>数据来源：RangeLab 运行的 GTOpen preflop 解（6-max，100bb，open 2.5bb，允许 limp，5% 抽水，封顶 3bb）。Solver 使用频率 ≥ 15% 的动作计为混合策略。 SB 是唯一会 limp 的位置：32% raise，36% limp，合计玩约 68% 的手牌。</p>
+<h2>如何阅读 preflop 图表</h2>
+<p>每张图表都是 13×13 的网格，包含全部 169 种起手牌。口袋对位于从 AA 到 22 的对角线上；同花（s）在右上三角，杂色（o）在左下三角。有颜色的格子表示会玩，灰色表示 fold。下图为 BTN 的图表；点击各位置可查看完整网格及混合手牌的精确百分比。</p>
+<table class="rg"><caption>BTN open range（6-max，100bb，前面全 fold）</caption><tbody><tr><td class="r" title="AA: raise 100%, fold 0%">AA</td><td class="r" title="AKs: raise 100%, fold 0%">AKs</td><td class="r" title="AQs: raise 100%, fold 0%">AQs</td><td class="r" title="AJs: raise 100%, fold 0%">AJs</td><td class="r" title="ATs: raise 100%, fold 0%">ATs</td><td class="r" title="A9s: raise 100%, fold 0%">A9s</td><td class="r" title="A8s: raise 100%, fold 0%">A8s</td><td class="r" title="A7s: raise 100%, fold 0%">A7s</td><td class="r" title="A6s: raise 100%, fold 0%">A6s</td><td class="r" title="A5s: raise 100%, fold 0%">A5s</td><td class="r" title="A4s: raise 100%, fold 0%">A4s</td><td class="r" title="A3s: raise 100%, fold 0%">A3s</td><td class="r" title="A2s: raise 100%, fold 0%">A2s</td></tr>
+<tr><td class="r" title="AKo: raise 100%, fold 0%">AKo</td><td class="r" title="KK: raise 100%, fold 0%">KK</td><td class="r" title="KQs: raise 100%, fold 0%">KQs</td><td class="r" title="KJs: raise 100%, fold 0%">KJs</td><td class="r" title="KTs: raise 100%, fold 0%">KTs</td><td class="r" title="K9s: raise 100%, fold 0%">K9s</td><td class="r" title="K8s: raise 100%, fold 0%">K8s</td><td class="r" title="K7s: raise 100%, fold 0%">K7s</td><td class="r" title="K6s: raise 100%, fold 0%">K6s</td><td class="r" title="K5s: raise 100%, fold 0%">K5s</td><td class="r" title="K4s: raise 100%, fold 0%">K4s</td><td class="r" title="K3s: raise 100%, fold 0%">K3s</td><td class="r" title="K2s: raise 100%, fold 0%">K2s</td></tr>
+<tr><td class="r" title="AQo: raise 100%, fold 0%">AQo</td><td class="r" title="KQo: raise 100%, fold 0%">KQo</td><td class="r" title="QQ: raise 100%, fold 0%">QQ</td><td class="r" title="QJs: raise 100%, fold 0%">QJs</td><td class="r" title="QTs: raise 100%, fold 0%">QTs</td><td class="r" title="Q9s: raise 100%, fold 0%">Q9s</td><td class="r" title="Q8s: raise 100%, fold 0%">Q8s</td><td class="m" title="Q7s: raise 34%, fold 66%">Q7s</td><td class="r" title="Q6s: raise 100%, fold 0%">Q6s</td><td class="r" title="Q5s: raise 100%, fold 0%">Q5s</td><td title="Q4s: raise 1%, fold 99%">Q4s</td><td title="Q3s: raise 2%, fold 98%">Q3s</td><td title="Q2s: raise 0%, fold 100%">Q2s</td></tr>
+<tr><td class="r" title="AJo: raise 100%, fold 0%">AJo</td><td class="r" title="KJo: raise 100%, fold 0%">KJo</td><td class="r" title="QJo: raise 100%, fold 0%">QJo</td><td class="r" title="JJ: raise 100%, fold 0%">JJ</td><td class="r" title="JTs: raise 100%, fold 0%">JTs</td><td class="r" title="J9s: raise 100%, fold 0%">J9s</td><td class="r" title="J8s: raise 100%, fold 0%">J8s</td><td class="r" title="J7s: raise 99%, fold 1%">J7s</td><td title="J6s: raise 0%, fold 100%">J6s</td><td title="J5s: raise 1%, fold 99%">J5s</td><td title="J4s: raise 0%, fold 100%">J4s</td><td title="J3s: raise 0%, fold 100%">J3s</td><td title="J2s: raise 0%, fold 100%">J2s</td></tr>
+<tr><td class="r" title="ATo: raise 100%, fold 0%">ATo</td><td class="r" title="KTo: raise 100%, fold 0%">KTo</td><td class="r" title="QTo: raise 100%, fold 0%">QTo</td><td class="r" title="JTo: raise 100%, fold 0%">JTo</td><td class="r" title="TT: raise 100%, fold 0%">TT</td><td class="r" title="T9s: raise 100%, fold 0%">T9s</td><td class="r" title="T8s: raise 100%, fold 0%">T8s</td><td class="r" title="T7s: raise 88%, fold 12%">T7s</td><td title="T6s: raise 0%, fold 100%">T6s</td><td title="T5s: raise 0%, fold 100%">T5s</td><td title="T4s: raise 0%, fold 100%">T4s</td><td title="T3s: raise 0%, fold 100%">T3s</td><td title="T2s: raise 0%, fold 100%">T2s</td></tr>
+<tr><td class="r" title="A9o: raise 100%, fold 0%">A9o</td><td class="r" title="K9o: raise 100%, fold 0%">K9o</td><td class="m" title="Q9o: raise 40%, fold 60%">Q9o</td><td title="J9o: raise 0%, fold 100%">J9o</td><td title="T9o: raise 0%, fold 100%">T9o</td><td class="r" title="99: raise 100%, fold 0%">99</td><td class="r" title="98s: raise 100%, fold 0%">98s</td><td class="r" title="97s: raise 99%, fold 1%">97s</td><td title="96s: raise 0%, fold 100%">96s</td><td title="95s: raise 0%, fold 100%">95s</td><td title="94s: raise 0%, fold 100%">94s</td><td title="93s: raise 0%, fold 100%">93s</td><td title="92s: raise 0%, fold 100%">92s</td></tr>
+<tr><td class="r" title="A8o: raise 100%, fold 0%">A8o</td><td class="r" title="K8o: raise 91%, fold 9%">K8o</td><td title="Q8o: raise 0%, fold 100%">Q8o</td><td title="J8o: raise 0%, fold 100%">J8o</td><td title="T8o: raise 0%, fold 100%">T8o</td><td title="98o: raise 0%, fold 100%">98o</td><td class="r" title="88: raise 100%, fold 0%">88</td><td class="r" title="87s: raise 100%, fold 0%">87s</td><td title="86s: raise 2%, fold 98%">86s</td><td title="85s: raise 0%, fold 100%">85s</td><td title="84s: raise 0%, fold 100%">84s</td><td title="83s: raise 0%, fold 100%">83s</td><td title="82s: raise 0%, fold 100%">82s</td></tr>
+<tr><td class="r" title="A7o: raise 100%, fold 0%">A7o</td><td title="K7o: raise 0%, fold 100%">K7o</td><td title="Q7o: raise 0%, fold 100%">Q7o</td><td title="J7o: raise 0%, fold 100%">J7o</td><td title="T7o: raise 0%, fold 100%">T7o</td><td title="97o: raise 0%, fold 100%">97o</td><td title="87o: raise 0%, fold 100%">87o</td><td class="r" title="77: raise 100%, fold 0%">77</td><td class="r" title="76s: raise 100%, fold 0%">76s</td><td title="75s: raise 0%, fold 100%">75s</td><td title="74s: raise 0%, fold 100%">74s</td><td title="73s: raise 0%, fold 100%">73s</td><td title="72s: raise 0%, fold 100%">72s</td></tr>
+<tr><td class="r" title="A6o: raise 100%, fold 0%">A6o</td><td title="K6o: raise 0%, fold 100%">K6o</td><td title="Q6o: raise 0%, fold 100%">Q6o</td><td title="J6o: raise 0%, fold 100%">J6o</td><td title="T6o: raise 0%, fold 100%">T6o</td><td title="96o: raise 0%, fold 100%">96o</td><td title="86o: raise 0%, fold 100%">86o</td><td title="76o: raise 0%, fold 100%">76o</td><td class="r" title="66: raise 100%, fold 0%">66</td><td title="65s: raise 1%, fold 99%">65s</td><td title="64s: raise 0%, fold 100%">64s</td><td title="63s: raise 0%, fold 100%">63s</td><td title="62s: raise 0%, fold 100%">62s</td></tr>
+<tr><td class="r" title="A5o: raise 100%, fold 0%">A5o</td><td title="K5o: raise 0%, fold 100%">K5o</td><td title="Q5o: raise 0%, fold 100%">Q5o</td><td title="J5o: raise 0%, fold 100%">J5o</td><td title="T5o: raise 0%, fold 100%">T5o</td><td title="95o: raise 0%, fold 100%">95o</td><td title="85o: raise 0%, fold 100%">85o</td><td title="75o: raise 0%, fold 100%">75o</td><td title="65o: raise 0%, fold 100%">65o</td><td class="r" title="55: raise 100%, fold 0%">55</td><td title="54s: raise 1%, fold 99%">54s</td><td title="53s: raise 0%, fold 100%">53s</td><td title="52s: raise 0%, fold 100%">52s</td></tr>
+<tr><td class="r" title="A4o: raise 100%, fold 0%">A4o</td><td title="K4o: raise 0%, fold 100%">K4o</td><td title="Q4o: raise 0%, fold 100%">Q4o</td><td title="J4o: raise 0%, fold 100%">J4o</td><td title="T4o: raise 0%, fold 100%">T4o</td><td title="94o: raise 0%, fold 100%">94o</td><td title="84o: raise 0%, fold 100%">84o</td><td title="74o: raise 0%, fold 100%">74o</td><td title="64o: raise 0%, fold 100%">64o</td><td title="54o: raise 0%, fold 100%">54o</td><td class="r" title="44: raise 100%, fold 0%">44</td><td title="43s: raise 0%, fold 100%">43s</td><td title="42s: raise 0%, fold 100%">42s</td></tr>
+<tr><td class="r" title="A3o: raise 100%, fold 0%">A3o</td><td title="K3o: raise 0%, fold 100%">K3o</td><td title="Q3o: raise 0%, fold 100%">Q3o</td><td title="J3o: raise 0%, fold 100%">J3o</td><td title="T3o: raise 0%, fold 100%">T3o</td><td title="93o: raise 0%, fold 100%">93o</td><td title="83o: raise 0%, fold 100%">83o</td><td title="73o: raise 0%, fold 100%">73o</td><td title="63o: raise 0%, fold 100%">63o</td><td title="53o: raise 0%, fold 100%">53o</td><td title="43o: raise 0%, fold 100%">43o</td><td class="r" title="33: raise 100%, fold 0%">33</td><td title="32s: raise 0%, fold 100%">32s</td></tr>
+<tr><td class="r" title="A2o: raise 99%, fold 1%">A2o</td><td title="K2o: raise 0%, fold 100%">K2o</td><td title="Q2o: raise 0%, fold 100%">Q2o</td><td title="J2o: raise 0%, fold 100%">J2o</td><td title="T2o: raise 0%, fold 100%">T2o</td><td title="92o: raise 0%, fold 100%">92o</td><td title="82o: raise 0%, fold 100%">82o</td><td title="72o: raise 0%, fold 100%">72o</td><td title="62o: raise 0%, fold 100%">62o</td><td title="52o: raise 0%, fold 100%">52o</td><td title="42o: raise 0%, fold 100%">42o</td><td title="32o: raise 0%, fold 100%">32o</td><td class="r" title="22: raise 100%, fold 0%">22</td></tr></tbody></table>
+<ul class="legend"><li style="--k:var(--raise)">raise</li><li style="--k:linear-gradient(135deg,var(--raise) 50%,var(--fold-cell) 50%)">混合（raise 或 fold）</li><li style="--k:var(--fold-cell)">fold</li></ul>
+<h2 id="utg">UTG open range</h2>
+<p>大约 open <b>17%</b> 的手牌。边缘手牌（15–85% 频率 raise）：<bdi dir="ltr">A6s, A2s, Q9s, KJo, A9o, 76s, 44, 33</bdi>。<a href="utg/">查看 UTG 完整图表及百分比</a>。</p>
+<h2 id="hj">HJ open range</h2>
+<p>大约 open <b>20%</b> 的手牌。边缘手牌（15–85% 频率 raise）：<bdi dir="ltr">K8s, KTo, A8o</bdi>。<a href="hj/">查看 HJ 完整图表及百分比</a>。</p>
+<h2 id="co">CO open range</h2>
+<p>大约 open <b>26%</b> 的手牌。边缘手牌（15–85% 频率 raise）：<bdi dir="ltr">K6s, K5s, Q8s, A7o</bdi>。<a href="co/">查看 CO 完整图表及百分比</a>。</p>
+<h2 id="btn">BTN open range</h2>
+<p>大约 open <b>36%</b> 的手牌。边缘手牌（15–85% 频率 raise）：<bdi dir="ltr">Q7s, Q9o</bdi>。<a href="btn/">查看 BTN 完整图表及百分比</a>。</p>
+<h2 id="sb">SB open range</h2>
+<p>大约 open <b>32%</b> 的手牌。边缘手牌（15–85% 频率 raise）：<bdi dir="ltr">AA, AQs, AKo, KK, AQo, AJo, KJo, J7s, J6s, J5s, KTo, TT</bdi>。<a href="sb/">查看 SB 完整图表及百分比</a>。</p>
+<p>更多：<a href="rake-vs-no-rake/">抽水如何改变 range</a> &middot; <a href="../hands/">常见起手牌怎么打</a> &middot; <a href="../about/#data">下载图表数据 (CSV/JSON)</a>。</p>
+<h2>Open 之后：面对 raise</h2>
+<p>本页图表仅适用于无人 open 时的首次加注。面对他人 open 请查看 <a href="../3-bet-chart/">各位置 3-bet 与 call 图表</a>；20bb 或更少请查看 <a href="../push-fold-chart/">push/fold 图表</a>。</p>
 
-<section class="faq" id="faq"><h2>שאלות נפוצות</h2>
-<h3>מה זה טבלת פריפלופ בפוקר?</h3>
-<p>טבלת פריפלופ מראה, למושב אחד ולמצב אחד, אילו מ-169 הידיים ההתחלתיות לעשות להן רייז, קול או פולד לפני הפלופ. היא מצוירת כרשת של 13 על 13: זוגות על האלכסון, ידיים סוטד מעליו, ידיים אופסוט מתחתיו.</p>
-<h3>אילו ידיים כדאי לפתוח בפוקר מכל פוזישן בשולחן 6?</h3>
-<p>לפתוח בערך 17% מהידיים מ-UTG, 20% מהייג&#x27;ק, 26% מקאטאוף ו-36% מהבאטן, לפי פתרון של שולחן 6 עם 100bb. סמול בליינד עושה רייז ב-32% ולימפ ב-36%.</p>
-<h3>האם טבלאות הפריפלופ האלה הן GTO?</h3>
-<p>הן מגיעות מהרצה של סולבר GTOpen (שולחן 6, 100bb, פתיחה ל-2.5bb, 5% רייק עם תקרה של 3bb). הסולבר מעריך את הפלופ לפי אומדן של מימוש האקוויטי ולא פותר כל פלופ, ולכן מיקסים קרובים הם בקירוב. עם זאת, הריינג&#x27;ים הם פלט של סולבר ולא נבחרו ביד.</p>
-<h3>האם כדאי לעשות לימפ בפריפלופ?</h3>
-<p>רק מסמול בליינד. בפתרון הזה אף מושב אחר לא עושה לימפ. סמול בליינד עושה לימפ בערך ב-36% מהידיים כי הוא פועל כמעט אחרון וכבר שם חצי ביג בליינד.</p>
-<h3>איך לשנן טבלאות פריפלופ?</h3>
-<p>ללמוד מושב אחד בכל פעם, מתחילים מהבאטן ומ-UTG, ואז לתרגל ידיים בקצה של כל ריינג&#x27; עד שעונים בלי לחשוב. התרגילים החינמיים של RangeLab נותנים בעיקר ידיים גבוליות ובודקים כל תשובה מול הטבלה.</p>
+<section class="faq" id="faq"><h2>常见问题</h2>
+<h3>什么是 preflop 图表？</h3>
+<p>Preflop 图表展示某个位置在特定场景下，169 种起手牌各自应该 raise、call 还是 fold。它以 13×13 网格呈现：对子在对角线上，同花在右上，杂色在左下。</p>
+<h3>6-max 各位置应该 open 多少手牌？</h3>
+<p>根据 6-max 100bb solver 解：UTG 约 17%，HJ 约 20%，CO 约 26%，BTN 约 36%；SB 约 32% raise 加 36% limp。</p>
+<h3>这些图表是 GTO 吗？</h3>
+<p>它们来自 GTOpen solver 计算（6-max，100bb，open 2.5bb，5% 抽水，封顶 3bb）。它通过翻后胜率实现率估计而非逐 flop 求解，因此边缘混合频次为近似值，但整体 range 是 solver 输出而非人工手写。</p>
+<h3>Preflop 应该 limp 吗？</h3>
+<p>仅在 SB。本解中其他位置基本不 limp；SB 因为身后只剩 BB 且已投入 0.5bb，约 36% 的手牌选择 limp。</p>
+<h3>如何记住 preflop 图表？</h3>
+<p>建议一次专注一个位置，从 BTN 和 UTG 开始，重点练习每个 range 的边缘手牌直到形成直觉。RangeLab 的训练器会优先抽考边缘手牌。</p>
 </section>
-<h2>לתרגל במאמן החינמי</h2>
-<p>RangeLab הוא מאמן פוקר חינמי: בלי הרשמה, בלי פרסומות, עובד בטלפון וגם בלי חיבור לאינטרנט. כל מספר בעמוד הזה בא מאותם נתונים שלפיהם המאמן בודק את התשובות שלך.</p>
-<div class="cta"><a class="btn" href="../#train">לתרגל את הריינג&#x27;ים בחינם</a><a class="btn alt" href="../#charts">לפתוח את הטבלאות האינטראקטיביות</a></div>
-<p class="meta">מאת <a href="../about/">רז הדס</a> &middot; עודכן <bdi dir="ltr">2026-12-19</bdi> &middot; <a href="../about/#method">איך המספרים האלה נוצרו</a></p>
+<h2>在免费训练器中练习</h2>
+<p>RangeLab 是一个免费的扑克训练器：无注册、无广告，支持手机和离线使用。本页的每个数字都来自训练器判分所用的同一套数据。</p>
+<div class="cta"><a class="btn" href="../#train">免费练习 preflop range</a><a class="btn alt" href="../#charts">打开互动图表</a></div>
+<p class="meta">作者：<a href="../about/">Raz Hadas</a> &middot; 更新于 <bdi dir="ltr">2026-12-22</bdi> &middot; <a href="../about/#method">数据来源与方法</a></p>
 </main>
-<footer class="foot"><nav aria-label="נושאים"><ul><li><a href="../preflop-charts/">טבלאות פריפלופ</a></li><li><a href="../3-bet-chart/">טבלאות 3-בט</a></li><li><a href="../pot-odds-chart/">סיכויי קופה</a></li><li><a href="../poker-outs/">טבלת אאוטים</a></li><li><a href="../rule-of-2-and-4/">כלל 4 ו-2</a></li><li><a href="../hand-rankings/">דירוג ידיים</a></li><li><a href="../poker-positions/">פוזישנים</a></li><li><a href="../texas-holdem-rules/">חוקי פוקר</a></li><li><a href="../push-fold-chart/">אול-אין או פולד</a></li><li><a href="../glossary/">מילון מונחים</a></li><li><a href="../poker-quiz/">חידון פוקר</a></li><li><a href="../hands/">ידי פתיחה</a></li><li><a href="../bb-defense-chart/">טבלת הגנה בביג בליינד</a></li><li><a href="../c-bet-chart/">טבלת סי-בט</a></li><li><a href="../poker-odds-chart/">טבלת סיכויי פוקר</a></li><li><a href="../learn-poker/">ללמוד פוקר</a></li><li><a href="../about/">אודות</a></li><li><a href="../videos/">שיעורי וידאו</a></li></ul></nav>
-<p>RangeLab הוא מאמן פוקר חינמי בקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6 (6-max). <a href="../">לפתוח את המאמן</a> &middot; <a href="https://www.youtube.com/@RangeLabPoker">YouTube</a> &middot; <a href="https://github.com/RazHadas/rangelab">GitHub</a></p></footer>
+<footer class="foot"><nav aria-label="主题"><ul><li><a href="../preflop-charts/">Preflop 图表</a></li><li><a href="../3-bet-chart/">3-bet 图表</a></li><li><a href="../pot-odds-chart/">pot odds</a></li><li><a href="../poker-outs/">outs 表</a></li><li><a href="../rule-of-2-and-4/">4-2 法则</a></li><li><a href="../hand-rankings/">牌型大小</a></li><li><a href="../poker-positions/">位置</a></li><li><a href="../texas-holdem-rules/">扑克规则</a></li><li><a href="../push-fold-chart/">push/fold</a></li><li><a href="../glossary/">术语表</a></li><li><a href="../poker-quiz/">扑克测验</a></li><li><a href="../hands/">起手牌</a></li><li><a href="../bb-defense-chart/">BB 防守图表</a></li><li><a href="../c-bet-chart/">c-bet 图表</a></li><li><a href="../poker-odds-chart/">扑克概率表</a></li><li><a href="../learn-poker/">学习扑克</a></li><li><a href="../about/">关于</a></li><li><a href="../videos/">视频课程</a></li></ul></nav>
+<p>RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器。<a href="../">打开训练器</a> &middot; <a href="https://www.youtube.com/@RangeLabPoker">YouTube</a> &middot; <a href="https://github.com/RazHadas/rangelab">GitHub</a></p></footer>
 </body>
 </html>

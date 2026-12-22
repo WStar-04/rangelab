@@ -120,7 +120,7 @@ async function syncSignOut() {
 }
 async function syncDelete() {   // remove the cloud copy and the account; this device keeps its save
   if (!syncUser) return;
-  if (!confirm("למחוק את ההתקדמות השמורה בענן ואת חשבון RangeLab שלך? ההתקדמות במכשיר הזה תישאר.")) return;
+  if (!confirm("确定要删除云端保存的进度以及你的 RangeLab 账号吗？当前设备上的进度会保留。")) return;
   try {
     await FB.fs.deleteDoc(progressDoc());
     await syncUser.delete().catch(async e => {
@@ -136,39 +136,39 @@ function syncSet(state, code) { syncState = state; syncCode = code || ""; syncRe
 var syncCode = "";
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 function syncErrHtml() {
-  return syncState === "error" ? `<small class="syncerr">ההתחברות לא הצליחה${syncCode ? ` (${esc(syncCode)})` : ""}. נסו שוב, או אפשרו חלונות קופצים באתר הזה.</small>` : "";
+  return syncState === "error" ? `<small class="syncerr">登录失败${syncCode ? ` (${esc(syncCode)})` : ""}。请重试，或允许此站点的弹出窗口。</small>` : "";
 }
 function syncInBtn() {
-  return `<button class="primary" data-sync="in"${syncState === "signing" ? " disabled" : ""}>${syncState === "signing" ? "מתחבר…" : "התחברות עם Google"}</button>`;
+  return `<button class="primary" data-sync="in"${syncState === "signing" ? " disabled" : ""}>${syncState === "signing" ? "正在登录…" : "使用 Google 登录"}</button>`;
 }
 function syncStatus() {
-  return { saving: "שומר…", ok: "נשמר בחשבון שלך", error: "לא הצלחנו להגיע לשרת. ההתקדמות שלך שמורה כאן ותישמר בהמשך.", offline: "אין חיבור" }[syncState] || "מחובר";
+  return { saving: "正在保存…", ok: "已保存到你的账号", error: "无法连接服务器。你的进度已保存在本地，稍后会同步。", offline: "离线" }[syncState] || "已登录";
 }
 function syncRender() {
   const sub = document.querySelector('[data-view="stats"] .sub');
-  if (sub) sub.textContent = syncUser ? "נשמר במכשיר הזה ובחשבון שלך." : "נשמר במכשיר הזה.";
+  if (sub) sub.textContent = syncUser ? "保存在当前设备和你的账号中。" : "保存在当前设备上。";
   const box = document.getElementById("syncCard");
   if (box) box.innerHTML = !syncUser
-    ? `<div><b>לשמור את ההתקדמות בכל המכשירים</b><small>אופציונלי. מתחברים עם Google, והטלפון והמחשב חולקים שמירה אחת.
-      אנחנו שומרים רק את ההתקדמות, מקושרת לחשבון Google שלך. <a href="privacy/">פרטיות</a></small></div>${syncInBtn()}${syncErrHtml()}`
-    : `<div><b>${syncStatus()}</b><small>מחובר בתור ${esc(syncUser.email || "חשבון Google")}</small></div>
-    <div class="syncbtns"><button class="chip" data-sync="out">התנתקות</button><button class="chip" data-sync="del">מחיקת החשבון שלי</button></div>`;
+    ? `<div><b>在所有设备间同步进度</b><small>可选。使用 Google 登录，手机和电脑共享同一份进度。
+      我们只保存与你的 Google 账号关联的进度数据。<a href="privacy/">隐私政策</a></small></div>${syncInBtn()}${syncErrHtml()}`
+    : `<div><b>${syncStatus()}</b><small>已登录：${esc(syncUser.email || "Google 账号")}</small></div>
+    <div class="syncbtns"><button class="chip" data-sync="out">退出登录</button><button class="chip" data-sync="del">删除我的账号</button></div>`;
   acctRender();
 }
 function acctRender() {
   const btn = document.getElementById("acctBtn"), menu = document.getElementById("acctMenu"); if (!btn || !menu) return;
-  const u = syncUser, name = u ? (u.displayName || u.email || "חשבון Google") : "";
+  const u = syncUser, name = u ? (u.displayName || u.email || "Google 账号") : "";
   btn.classList.toggle("in", !!u);
-  btn.setAttribute("aria-label", u ? `חשבון: מחובר בתור ${name}` : "חשבון: לא מחובר");
+  btn.setAttribute("aria-label", u ? `账号：已登录为 ${name}` : "账号：未登录");
   const pic = u && u.photoURL ? `<img src="${esc(u.photoURL)}" alt="" referrerpolicy="no-referrer">` : "";
   const ini = u ? `<span class="ini">${esc((name.trim()[0] || "?").toUpperCase())}</span>` : "";
   const html = u ? (pic || ini) : `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>`;
   if (btn.dataset.k !== html) { btn.innerHTML = html; btn.dataset.k = html; }
   const img = btn.querySelector("img"); if (img) img.onerror = () => { btn.innerHTML = ini; btn.dataset.k = ini; };
   menu.innerHTML = u
-    ? `<b>${esc(u.displayName || "מחובר")}</b><small>${esc(u.email || "")}</small><small>${syncStatus()}</small>
-      <div class="syncbtns"><button class="chip" data-sync="out">התנתקות</button></div>`
-    : `<b>לא מחובר</b><small>ההתקדמות שלך נשמרת במכשיר הזה. התחברו עם Google כדי לשמור אותה בכל המכשירים.</small>${syncInBtn()}${syncErrHtml()}`;
+    ? `<b>${esc(u.displayName || "已登录")}</b><small>${esc(u.email || "")}</small><small>${syncStatus()}</small>
+      <div class="syncbtns"><button class="chip" data-sync="out">退出登录</button></div>`
+    : `<b>未登录</b><small>你的进度保存在当前设备上。使用 Google 登录即可在所有设备间同步。</small>${syncInBtn()}${syncErrHtml()}`;
 }
 function acctOpen(open) {
   const btn = document.getElementById("acctBtn"), menu = document.getElementById("acctMenu"); if (!btn || !menu) return;

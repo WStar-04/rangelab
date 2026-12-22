@@ -11,13 +11,13 @@ function setRake(r) {
 }
 const limpsFrom = pos => !!RFI_FREQ[pos] && ALL_KEYS.some(k => RFI_FREQ[pos][k][1] >= PRE_MIX);
 // the spot in words, no numbers (the bars show the shares; handWhy says why for this hand)
-const seatWho = pos => `השחקן ב-${pos}`;
+const seatWho = pos => `${pos} 玩家`;
 const vsContext = id => { const sp = VS[id], who = seatWho(sp.opener);
   if (VS_REASON[id]) return VS_REASON[id];
-  if (sp.re4) return `עשית 3-בט, ו${who} ענה ב-4-בט. עכשיו רק ידיים חזקות מאוד ממשיכות.`;
-  if (sp.re) return `פתחת, ו${who} עשה רי-רייז. שומרים את הידיים הכי חזקות ואת אלה שמשחקות טוב אחרי הפלופ, ומקפלים את השאר.`;
-  return sp.hero === "BB" ? `${who} פתח. בביג בליינד כבר יש לך 1bb בקופה ואתה סוגר את הפעולה, ולכן מגנים על הרבה ידיים.`
-    : `${who} פתח. מאחוריך יש עוד שחקנים שיכולים לעשות רייז, ולכן קול נדיר: רוב הידיים עושות רי-רייז או פולד.`; };
+  if (sp.re4) return `你 3-bet 了，${who} 4-bet 回击。现在只有非常强的牌能继续。`;
+  if (sp.re) return `你 open 后，${who} re-raise 了。保留最强的牌和 flop 后可玩性好的牌，其余 fold。`;
+  return sp.hero === "BB" ? `${who} open 了。在 BB 你已经投入 1bb 且关闭行动，因此防守很多手牌。`
+    : `${who} open 了。你后面还有玩家可能 raise，因此很少 call：大多数牌选择 3-bet 或 fold。`; };
 // spot texts for facing-a-raise spots without a hand-written explanation
 const vsReason = id => VS_REASON[id] || (() => { const sp = VS[id], st = vsStats(id);
   const who = seatWho(sp.opener);
@@ -26,15 +26,15 @@ const vsReason = id => VS_REASON[id] || (() => { const sp = VS[id], st = vsStats
     let o = 0, five = 0, call = 0;
     ALL_KEYS.forEach(k => { const w = combosOf(k) * ((b3[k] || [0])[0]) / 100, f = VS_FREQ[id][k]; o += w; five += w * f[0] / 100; call += w * f[1] / 100; });
     const pc = x => Math.round(o ? x / o * 100 : 0);
-    return `${who} פתח ל-${sp.openTo}bb, עשית 3-בט ל-${sp.heroTo}bb, והוא עשה 4-בט ל-${sp.facing}bb. מבין הידיים שעשית איתן 3-בט כאן, משחק מושלם עושה 5-בט בערך ב-${pc(five)}% וקול בערך ב-${pc(call)}%; את השאר מקפלים.`;
+    return `${who} open 到 ${sp.openTo}bb，你 3-bet 到 ${sp.heroTo}bb，他 4-bet 到 ${sp.facing}bb。在你这里用来 3-bet 的手牌中，完美策略大约 ${pc(five)}% 做 5-bet，${pc(call)}% 做 call，其余 fold。`;
   }
   if (sp.re) {                                          // shares of the hands the opener actually opened
     let o = 0, four = 0, call = 0;
     ALL_KEYS.forEach(k => { const w = combosOf(k) * ((RFI_FREQ[sp.hero] || {})[k] || [100])[0] / 100, f = VS_FREQ[id][k]; o += w; four += w * f[0] / 100; call += w * f[1] / 100; });
     const pc = x => Math.round(o ? x / o * 100 : 0);
-    return `פתחת ל-${sp.openTo}bb, ו${who} עשה 3-בט ל-${sp.facing}bb. מבין הידיים שאתה פותח כאן, משחק מושלם עושה 4-בט בערך ב-${pc(four)}% וקול בערך ב-${pc(call)}%; את השאר מקפלים.`;
+    return `你 open 到 ${sp.openTo}bb，${who} 3-bet 到 ${sp.facing}bb。在你这里会 open 的手牌中，完美策略大约 ${pc(four)}% 做 4-bet，${pc(call)}% 做 call，其余 fold。`;
   }
-  return `${who} פתח. אתה מגן על בערך ${Math.round(st.defend)}% מהידיים: 3-בט בערך ב-${Math.round(st.three)}%, קול בערך ב-${Math.round(st.call)}%.`; })();
+  return `${who} open 了。你防守约 ${Math.round(st.defend)}% 的手牌：3-bet 约 ${Math.round(st.three)}%，call 约 ${Math.round(st.call)}%。`; })();
 
 // ===== Short-stack data (heads-up Nash, SB vs BB, no antes) =====
 const PF_STACKS = [5, 8, 10, 12, 15, 20];
@@ -42,11 +42,11 @@ const PF_CLOSE = 0.08; // bb; closer than this, both plays count as fine
 const pfEV = (role, st, key) => NASH[st][role][ALL_KEYS.indexOf(key)];
 // where a borderline hand stops being borderline: "65o is right on the edge at 8bb: a clear fold at 12bb or more."
 function pfEdge(role, st, key) {
-  const act = role === "push" ? "אול-אין" : "קול", evs = PF_STACKS.map(x => [x, pfEV(role, x, key)]);
+  const act = role === "push" ? "all-in" : "call", evs = PF_STACKS.map(x => [x, pfEV(role, x, key)]);
   const yes = evs.filter(([, e]) => e >= PF_CLOSE).map(([x]) => x), no = evs.filter(([, e]) => e <= -PF_CLOSE).map(([x]) => x), parts = []; // same line as grading: within PF_CLOSE is "either"
-  if (yes.length) parts.push(`${act} ברור ב-${Math.max(...yes)}bb או פחות`);
-  if (no.length) parts.push(`פולד ברור ב-${Math.min(...no)}bb ומעלה`);
-  return `${key} ממש על הגבול ב-${st}bb` + (parts.length ? `: ${parts.join(", ")}.` : ".");
+  if (yes.length) parts.push(`${Math.max(...yes)}bb 或更少时明确 ${act}`);
+  if (no.length) parts.push(`${Math.min(...no)}bb 或更多时明确 fold`);
+  return `${key} 在 ${st}bb 恰好处于临界点` + (parts.length ? `：${parts.join("，")}。` : "。");
 }
 function pfPct(role, st) { let c = 0; ALL_KEYS.forEach(k => { if (pfEV(role, st, k) > 0) c += combosOf(k); }); return c / 1326 * 100; }
 function samplePf(roles, stacks) {
@@ -162,30 +162,30 @@ const termLabel = id => { const g = GLOSSARY.find(x => x[2] === id); return g ? 
 const T = (id, label) => `<button class="term" data-t="${id}">${label || termLabel(id)}</button>`;
 
 // ===== Plain words =====
-const RANK_NAME = { A: "אס", K: "מלך", Q: "מלכה", J: "נסיך", T: "עשר", 9: "תשע", 8: "שמונה", 7: "שבע", 6: "שש", 5: "חמש", 4: "ארבע", 3: "שלוש", 2: "שתיים" };
-const RANK_PLURAL = { A: "אסים", K: "מלכים", Q: "מלכות", J: "נסיכים", T: "עשיריות", 9: "תשיעיות", 8: "שמיניות", 7: "שביעיות", 6: "שישיות", 5: "חמישיות", 4: "רביעיות", 3: "שלישיות", 2: "שניות" };
+const RANK_NAME = { A: "A", K: "K", Q: "Q", J: "J", T: "10", 9: "9", 8: "8", 7: "7", 6: "6", 5: "5", 4: "4", 3: "3", 2: "2" };
+const RANK_PLURAL = { A: "A", K: "K", Q: "Q", J: "J", T: "10", 9: "9", 8: "8", 7: "7", 6: "6", 5: "5", 4: "4", 3: "3", 2: "2" };
 function handWords(key) {
-  if (key.length === 2) return `זוג ${RANK_PLURAL[key[0]]}`;
-  return `${RANK_NAME[key[0]]} ו${RANK_NAME[key[1]]}, ${key[2] === "s" ? "סוטד (אותו צבע)" : "אופסוט (צבעים שונים)"}`;
+  if (key.length === 2) return `口袋对 ${key}`;
+  return `${RANK_NAME[key[0]]} 和 ${RANK_NAME[key[1]]}，${key[2] === "s" ? "同花（suited）" : "杂色（offsuit）"}`;
 }
-const SEAT_NAME = { UTG: "אנדר דה גאן (UTG)", HJ: "הייג'ק (HJ)", CO: "קאטאוף (CO)", BTN: "באטן (BTN)", SB: "סמול בליינד (SB)", BB: "ביג בליינד (BB)" };
+const SEAT_NAME = { UTG: "枪口位 (UTG)", HJ: "劫持位 (HJ)", CO: "关煞位 (CO)", BTN: "庄位 (BTN)", SB: "小盲位 (SB)", BB: "大盲位 (BB)" };
 const SEAT_TIP = {
-  UTG: "הראשון לפעול. אחריך 5 שחקנים, ולכן משחקים רק ידיים חזקות.",
-  HJ: "אחריך 4 שחקנים. עדיין משחקים די הדוק.",
-  CO: "אחריך 3 שחקנים. אפשר לפתוח יותר ידיים.",
-  BTN: "מושב הדילר. אחרי הפלופ אתה פועל אחרון. כאן פותחים הכי הרבה ידיים.",
-  SB: "כבר שמת 0.5bb. אחרי הפלופ אתה פועל ראשון, וזה חיסרון.",
-  BB: "כבר שמת 1bb, ולכן קול זול."
+  UTG: "翻前第一个行动。后面还有 5 名玩家，因此只玩强牌。",
+  HJ: "后面还有 4 名玩家，依然需要打得比较紧。",
+  CO: "后面还有 3 名玩家，可以 open 更多手牌。",
+  BTN: "庄家位。Flop 后最后一个行动，这里可以 open 最宽的 range。",
+  SB: "已投入 0.5bb。Flop 后第一个行动，处于不利位置。",
+  BB: "已投入 1bb，因此 call 价格便宜。"
 };
 const VS_REASON = {
-  BTN_vs_UTG: "UTG משחק רק ידיים חזקות, והבליינדים עדיין יכולים לעשות סקוויז מאחוריך. משחק מושלם כמעט אף פעם לא עושה קול כאן: הוא עושה רי-רייז עם הידיים הכי חזקות ועם כמה בלופים, ומקפל את השאר.",
-  BTN_vs_CO: "קול היה נותן לבליינדים לעשות סקוויז, ורי-רייז לרוב לוקח את הקופה מיד. לכן משחק מושלם כמעט אף פעם לא עושה קול כאן: הוא עושה רי-רייז או פולד.",
-  SB_vs_BTN: "אחרי הפלופ תפעל ראשון, והביג בליינד עדיין יכול לעשות רייז מאחוריך. לכן משחק מושלם ברוב המקרים עושה רי-רייז או פולד, ועושה קול רק עם חלק מהידיים.",
-  BB_vs_UTG: "קול זול, אבל UTG משחק רק ידיים חזקות. מגנים רק עם ידיים טובות.",
-  BB_vs_BTN: "קול עולה רק 1.5bb נוספים, והבאטן עושה רייז עם הרבה ידיים חלשות. לכן מגנים על הרבה ידיים."
+  BTN_vs_UTG: "UTG 只玩强牌，而且盲注位在你后面还能 squeeze。完美策略几乎从不在这里 call：最强牌和少量诈唬做 3-bet，其余 fold。",
+  BTN_vs_CO: "call 会给盲注位 squeeze 的机会，而 3-bet 常常能直接收下底池。因此完美策略几乎不 call：要么 3-bet，要么 fold。",
+  SB_vs_BTN: "Flop 后你要先行动，而且 BB 在后面还能再 raise。因此完美策略大多数时候选择 3-bet 或 fold，只 call 一小部分手牌。",
+  BB_vs_UTG: "虽然 call 便宜，但 UTG 只玩强牌，只用不错的牌防守。",
+  BB_vs_BTN: "call 只需要再补 1.5bb，而且 BTN 会 open 很多弱牌，因此防守很宽的 range。"
 };
-const spotLabel = id => id.endsWith("_4B") ? `${VS[id] ? VS[id].hero : id.split("_")[0]} מול 4-בט של ${VS[id] ? VS[id].opener : ""}` : id.endsWith("_3B") ? `${VS[id] ? VS[id].hero : id.split("_")[0]} מול 3-בט של ${VS[id] ? VS[id].opener : ""}` : id.replace("_vs_", " מול ");
-const reName = id => VS[id] && VS[id].re4 ? "5-בט" : VS[id] && VS[id].re ? "4-בט" : "3-בט";   // the re-raise in a facing-a-raise spot
+const spotLabel = id => id.endsWith("_4B") ? `${VS[id] ? VS[id].hero : id.split("_")[0]} 面对 ${VS[id] ? VS[id].opener : ""} 4-bet` : id.endsWith("_3B") ? `${VS[id] ? VS[id].hero : id.split("_")[0]} 面对 ${VS[id] ? VS[id].opener : ""} 3-bet` : id.replace("_vs_", " vs ");
+const reName = id => VS[id] && VS[id].re4 ? "5-bet" : VS[id] && VS[id].re ? "4-bet" : "3-bet";   // the re-raise in a facing-a-raise spot
 const isRe = id => !!(VS[id] && VS[id].re);
 const isRe4 = id => !!(VS[id] && VS[id].re4);
 const openIds = () => VS_SPOTS.filter(x => !x.re && !x.re4).map(x => x.id), reIds = () => VS_SPOTS.filter(x => x.re).map(x => x.id), re4Ids = () => VS_SPOTS.filter(x => x.re4).map(x => x.id);
@@ -193,92 +193,92 @@ const openIds = () => VS_SPOTS.filter(x => !x.re && !x.re4).map(x => x.id), reId
 // ===== Word list =====
 // [heading shown, definition, English key]: the key is what data-t buttons (T("call")) and openGlossary() look up
 const GLOSSARY = [
-  ["מושבים", null],
-  ["UTG", "UTG הוא אנדר דה גאן (Under the Gun): המושב הראשון שפועל לפני הפלופ, מיד אחרי הביג בליינד. כאן משחקים הכי הדוק.", "UTG"],
-  ["HJ", "הייג'ק (Hijack, HJ) הוא המושב השני בתור לפעול לפני הפלופ, ממש לפני הקאטאוף.", "HJ"],
-  ["CO", "קאטאוף (Cutoff, CO) הוא המושב ממש לפני הבאטן.", "CO"],
-  ["BTN", "באטן (Button, BTN) הוא מושב הדילר, ופועל אחרון אחרי הפלופ. זה המושב הכי טוב בשולחן.", "BTN"],
-  ["SB", "סמול בליינד (Small Blind, SB) הוא הימור חובה קטן: השחקן שמשמאל לבאטן מניח 0.5bb לפני שהקלפים מחולקים. הוא פועל ראשון אחרי הפלופ.", "SB"],
-  ["BB", "ביג בליינד (Big Blind, BB) הוא הימור חובה גדול: השחקן השני משמאל לבאטן מניח 1bb לפני שהקלפים מחולקים. הוא פועל אחרון לפני הפלופ.", "BB"],
-  ["בליינד (blind)", "בליינד הוא הימור חובה שמניחים שני השחקנים שמשמאל לבאטן לפני שהקלפים מחולקים: סמול בליינד (0.5bb) וביג בליינד (1bb). הבליינדים יוצרים קופה שיש על מה להילחם עליה.", "blind"],
-  ["יסודות", null],
-  ["bb", "bb הוא ביג בליינד, יחידת המידה להימורים ולסטאקים. במשחק של $1/$2, 1bb הוא $2.", "bb"],
-  ["100bb", "100bb הוא סטאק של 100 ביג בליינדים: לכל שחקן יש 100 ביג בליינדים בצ'יפים. סטאק ההתחלה הרגיל באונליין.", "100bb"],
-  ["סטאק (stack)", "סטאק הוא כמות הצ'יפים שנשארה לשחקן מולו. “89bb מאחור” אומר ש-89bb עדיין אצלו ועוד לא בקופה.", "stack"],
-  ["סבב (street)", "סבב (street) הוא סבב הימורים אחד. ארבעת הסבבים: פריפלופ, פלופ, טרן וריבר.", "street"],
-  ["קופה (pot)", "הקופה היא כל הצ'יפים שהשחקנים הימרו בסבב הנוכחי ובסבבים הקודמים. מי שמנצח את היד לוקח אותה.", "pot"],
-  ["פלופ (flop)", "הפלופ הוא שלושת הקלפים המשותפים הראשונים שנחשפים על השולחן, אחרי סבב ההימורים הראשון (פריפלופ). אחריו מתחיל סבב הימורים שני.", "flop"],
-  ["טרן (turn)", "הטרן הוא הקלף המשותף הרביעי, שנחשף אחרי סבב ההימורים בפלופ. אחריו יש סבב הימורים נוסף.", "turn"],
-  ["ריבר (river)", "הריבר הוא הקלף המשותף החמישי והאחרון, שנחשף אחרי סבב ההימורים בטרן. אחריו יש סבב הימורים אחרון ואז שואודאון.", "river"],
-  ["בורד (board)", "הבורד הוא הקלפים המשותפים שחשופים על השולחן, עד חמישה. כל השחקנים משתמשים בהם יחד עם שני הקלפים הסגורים שלהם.", "board"],
-  ["שולחן 6 (6-max)", "שולחן 6 (6-max) הוא שולחן פוקר עם עד שישה שחקנים, בניגוד לשולחן מלא של תשעה.", "6-max"],
-  ["פריפלופ (preflop)", "פריפלופ הוא סבב ההימורים הראשון, לפני שיש קלפים על השולחן. אחריו באים הפלופ (3 קלפים), הטרן (קלף אחד) והריבר (קלף אחד).", "preflop"],
-  ["פתיחה (open)", "פתיחה (open) היא הרייז הראשון לפני הפלופ, כשכולם לפניך עשו פולד.", "open"],
-  ["קול (call)", "קול (call) הוא לשלם את אותו סכום כמו ההימור, בלי להעלות. אפשר גם לומר “להשוות”.", "call"],
-  ["פולד (fold)", "פולד (fold) הוא לוותר על היד ולצאת ממנה. מפסידים רק את מה ששמת כבר בקופה.", "fold"],
-  ["צ'ק (check)", "צ'ק הוא לעבור את התור בלי להמר ובלי לשלם. אפשר לעשות צ'ק רק כשאף אחד עוד לא הימר בסבב הנוכחי.", "check"],
-  ["בט (bet)", "בט, או הימור, הוא להניח צ'יפים לקופה כשעוד אף אחד לא הימר בסבב הנוכחי. מי שאחריך יכול לעשות קול, רייז או פולד.", "bet"],
-  ["רייז (raise)", "רייז הוא להעלות הימור שכבר קיים: משלמים אותו ומוסיפים עוד. הרייז הראשון לפני הפלופ נקרא פתיחה (open).", "raise"],
-  ["3-בט (3-bet)", "3-בט הוא רי-רייז לפני הפלופ, אחרי שמישהו כבר עשה רייז. הבליינדים הם ההימור הראשון, הפתיחה השנייה והרי-רייז השלישי.", "3-bet"],
-  ["4-בט (4-bet)", "4-בט הוא רייז אחרי 3-בט: הרייז הרביעי לפני הפלופ.", "4-bet"],
-  ["סוגר את הפעולה (closes the action)", "לסגור את הפעולה הוא לפעול אחרון בסבב הימורים, כך שאף אחד לא יכול להעלות אחריך. הביג בליינד סוגר את הפעולה לפני הפלופ.", "closes the action"],
-  ["שואודאון (showdown)", "שואודאון הוא סוף היד: השחקנים שנשארו מראים קלפים, והיד הכי טובה לוקחת את הקופה.", "showdown"],
-  ["רייק (rake)", "רייק הוא העמלה שהקזינו או האתר לוקחים מכל קופה. כאן 5% מהקופה, עד 3bb.", "rake"],
-  ["לימפ (limp)", "לימפ הוא לעשות רק קול על הביג בליינד כשאף אחד לא העלה, במקום לעשות רייז. שחקנים טובים כמעט אף פעם לא עושים את זה.", "limp"],
-  ["סקוויז (squeeze)", "סקוויז הוא 3-בט אחרי ששחקן אחד פתח ועוד אחד עשה קול. השניים שלפניך נלחצים: מי שעשה קול בדרך כלל לא יכול להמשיך.", "squeeze"],
-  ["פוזישן (position)", "פוזישן הוא המקום שלך בשולחן ביחס לבאטן, כלומר מתי אתה פועל. לפעול אחרי היריב (בפוזישן) אומר שאתה רואה מה הוא עושה לפני שאתה מחליט, וזה יתרון גדול.", "position"],
-  ["אול-אין (all-in)", "אול-אין הוא להמר את כל הצ'יפים שיש לך. באנגלית נקרא גם push או shove.", "all-in"],
-  ["אול-אין או פולד (push/fold)", "אול-אין או פולד (push/fold) היא אסטרטגיה לסטאק קצר, בערך 20bb או פחות: המהלך הכי טוב הוא לרוב אול-אין או פולד, בלי שום דבר באמצע.", "push/fold"],
-  ["נאש (Nash)", "נאש (Nash) הוא זוג אסטרטגיות שבהן אף שחקן לא יכול להרוויח יותר אם ישנה את המשחק שלו. טבלאות הסטאק הקצר כאן הן טבלאות נאש מדויקות.", "Nash"],
-  ["EV", "EV (תוחלת, expected value) הוא כמה מהלך מרוויח או מפסיד בממוצע, ב-bb. הסיכוי כפול הסכום, לכל תוצאה, ומחברים הכול. קול שמרוויח 24bb ב-36% מהמקרים ומפסיד 8bb בשאר שווה <span dir=\"ltr\">EV = 0.36 × 24 − 0.64 × 8 = +3.5bb</span>.", "EV"],
-  ["שמות ידיים", null],
-  ["סוטד (suited)", "סוטד הוא שני קלפים מאותה צורה (אותו צבע), ומסומן ב-s. AKs הוא אס ומלך מאותה צורה.", "suited"],
-  ["אופסוט (offsuit)", "אופסוט הוא שני קלפים מצורות שונות (צבעים שונים), ומסומן ב-o. AKo הוא אס ומלך מצורות שונות.", "offsuit"],
-  ["T", "T הוא הסימון של עשר (10) בשמות ידיים, כדי שהם יישארו קצרים.", "T"],
-  ["מחוברים סוטד (suited connectors)", "מחוברים סוטד (suited connectors) הם שני קלפים מאותה צורה שהדרגות שלהם צמודות, כמו 76s או 98s. הם יכולים להגיע לסטרייט ולפלאש.", "suited connectors"],
-  ["נשלטת (dominated)", "יד נשלטת (dominated) היא יד שיד טובה יותר חולקת איתה אחד מהקלפים, כמו AJ מול AK. אתה פוגע באותו אס, אבל היד השנייה עדיין מנצחת.", "dominated"],
-  ["קיקר (kicker)", "קיקר הוא הקלף הגבוה ביותר שלך שלא בזוג, והוא מכריע כששני שחקנים מחזיקים באותה יד. עם <span dir=\"ltr\">K♦Q♦</span> על <span dir=\"ltr\">K♠7♥2♦</span> יש לך טופ פייר עם קיקר של מלכה.", "kicker"],
-  ["זוג ביד (pocket pair)", "זוג ביד, או פוקט פייר, הוא שני קלפי היד שלך באותה דרגה, כמו 77 או KK. יש לו 6 קומבינציות.", "pocket pair"],
-  ["פלאש / צבע (flush)", "פלאש, בעברית צבע, הוא חמישה קלפים מאותה צורה, לא ברצף. הוא מנצח סטרייט (רצף) ומפסיד לפול האוס.", "flush"],
-  ["סטרייט / רצף (straight)", "סטרייט, בעברית רצף, הוא חמישה קלפים ברצף של דרגות, מצורות שונות. A-2-3-4-5 הוא הסטרייט הנמוך ביותר, ו-T-J-Q-K-A הגבוה ביותר.", "straight"],
-  ["פול האוס (full house)", "פול האוס הוא שלישייה ועוד זוג, למשל K-K-K-4-4. הוא מנצח פלאש (צבע) ומפסיד לקארה.", "full house"],
-  ["קארה / פור אוף א קיינד (four of a kind)", "קארה, או פור אוף א קיינד (בעברית גם רביעייה), הוא ארבעה קלפים מאותה דרגה. רק סטרייט פלאש מנצח אותו.", "four of a kind"],
-  ["שלישייה (three of a kind)", "שלישייה, או טריפס (three of a kind), היא שלושה קלפים מאותה דרגה. כשהיא נוצרת מזוג ביד היא נקראת סט.", "three of a kind"],
-  ["שני זוגות / זוגיים (two pair)", "שני זוגות, או זוגיים, הם שני זוגות שונים באותה יד, למשל J-J-5-5. הם מנצחים זוג אחד ומפסידים לשלישייה.", "two pair"],
-  ["סטרייט פלאש ורויאל פלאש (straight flush)", "סטרייט פלאש הוא חמישה קלפים ברצף מאותה צורה, והיד השנייה בחוזקה. רויאל פלאש הוא הסטרייט פלאש הגבוה ביותר, T-J-Q-K-A מאותה צורה.", "straight flush"],
-  ["קומבינציות (combos)", "קומבינציות (combos) הן כמה זוגות קלפים מדויקים שיוצרים יד. לזוג ביד יש 6, ליד מאותו צבע 4, וליד מצבעים שונים 12.", "combos"],
-  ["אסטרטגיה", null],
-  ["GTO", "GTO (Game Theory Optimal) היא דרך משחק שאף יריב לא יכול לנצח לאורך זמן, שחושבה בעזרת סולבר. ב-RangeLab קוראים לזה משחק מושלם.", "GTO"],
-  ["סולבר (solver)", "סולבר הוא תוכנת מחשב ששיחקה מצב בפוקר נגד עצמה מיליוני פעמים, עד שאף צד לא יכול להרוויח יותר אם ישנה את המשחק שלו. התוצאה היא אסטרטגיית GTO. כל תשובה ב-RangeLab באה מסולבר.", "solver"],
-  ["ריינג' (range)", "ריינג' (range) הוא כל הידיים ששחקן יכול להחזיק במצב מסוים, לפי מה שעשה עד עכשיו. רייז מהבאטן אומר בערך 4 ידיים מכל 10: AA, KQo, 76s, A5s וכן הלאה. אתה משחק נגד כל הרשימה, לא נגד יד אחת.", "range"],
-  ["מעורב (mixed)", "מעורב (mixed) הוא יד שהסולבר משחק בשתי דרכים, למשל רייז ב-65% ופולד ב-35%. שתי הדרכים מרוויחות בערך אותו דבר, ולכן שתיהן נחשבות נכונות.", "mixed"],
-  ["חישובים", null],
-  ["אקוויטי (equity)", "אקוויטי הוא הסיכוי שלך לנצח אם כל הקלפים היו מחולקים עכשיו, בלי עוד הימורים. ל-AKo מול 22 יש בערך 47%.", "equity"],
-  ["סיכויים עתידיים (implied odds)", "סיכויים עתידיים הם צ'יפים נוספים שאתה מצפה לקחת בסבבים הבאים כשאתה פוגע. הם יכולים להפוך קול למשתלם גם כשסיכויי הקופה לבדם לא מספיקים.", "implied odds"],
-  ["סיכויי קופה (pot odds)", "סיכויי קופה (pot odds) הם באיזה אחוז מהמקרים חייבים לנצח כדי שקול ישתלם: הקול שלך ÷ הקופה אחרי הקול. קול של 5 לתוך קופה שנהיית 20 דורש 25%.", "pot odds"],
-  ["אאוטים (outs)", "אאוטים הם הקלפים שנשארו בחפיסה ויהפכו את היד שלך לטובה ביותר. לפלאש דרו (ארבעה קלפים לצבע) יש 9 אאוטים.", "outs"],
-  ["כלל 4 ו-2 (rule of 4 and 2)", "כלל 4 ו-2 הוא חישוב מהיר של הסיכוי לפגוע: אאוטים × 2 לקלף אחד שיבוא, אאוטים × 4 לשני קלפים (רק כשבטוח שתראה את שניהם, למשל מול אול-אין).", "rule of 4 and 2"],
-  ["אחרי הפלופ", null],
-  ["סי-בט (c-bet)", "סי-בט (continuation bet, הימור המשך) הוא הימור על הפלופ של השחקן שעשה רייז לפני הפלופ.", "c-bet"],
-  ["מרקם הפלופ (flop texture)", "מרקם הפלופ הוא איך שלושת קלפי הפלופ נראים ביחד. יבש: לא מחוברים, צבעים שונים (<span dir=\"ltr\">K♠7♦2♣</span>). רטוב: מחוברים או מאותו צבע, עם הרבה דרו (<span dir=\"ltr\">9♥8♥6♣</span>).", "flop texture"],
-  ["טופ פייר (top pair)", "טופ פייר הוא מצב שבו אחד הקלפים שלך עושה זוג עם הקלף הגבוה ביותר בבורד.", "top pair"],
-  ["אוברקארד (overcard)", "אוברקארד הוא קלף ביד שלך שגבוה מכל קלפי הבורד, כמו A או Q על בורד J-7-2.", "overcard"],
-  ["סט (set)", "סט הוא שלישייה שנוצרת מזוג ביד, כמו <span dir=\"ltr\">7♠7♦</span> על בורד עם 7. הוא נקרא גם שלישייה (three of a kind), אבל סט מוסתר ולכן חזק במיוחד.", "set"],
-  ["אוברפייר (overpair)", "אוברפייר הוא זוג ביד שגבוה מכל קלפי הבורד, כמו QQ על <span dir=\"ltr\">J♠7♦2♣</span>.", "overpair"],
-  ["דרו (draw)", "דרו הוא יד שעדיין לא חזקה אבל יכולה להפוך לחזקה בקלף הבא, כמו ארבעה קלפים לפלאש (צבע) או לסטרייט (רצף).", "draw"],
-  ["גאטשוט (gutshot)", "גאטשוט הוא דרו לסטרייט (רצף) שצריך קלף אחד באמצע, כמו 9-8-6-5 שצריך 7. 4 אאוטים.", "gutshot"],
-  ["אופן-אנדד (open-ended)", "אופן-אנדד הוא דרו לסטרייט (רצף) שפתוח בשני הקצוות, כמו 9-8-7-6 שצריך T או 5. 8 אאוטים.", "open-ended"],
-  ["בקדור (backdoor draw)", "בקדור הוא דרו שצריך גם את הטרן וגם את הריבר, כמו שלושה קלפים לפלאש על הפלופ. חלש לבד, אבל מוסיף ליד.", "backdoor draw"],
-  ["צ'ק-רייז (check-raise)", "צ'ק-רייז הוא לעשות צ'ק, ואז רייז אחרי שהיריב מהמר. זה מראה כוח: יד חזקה או דרו גדול.", "check-raise"],
-  ["דונק בט (donk bet)", "דונק בט הוא הימור של שחקן בלי פוזישן על הפלופ, לתוך השחקן שעשה רייז לפני הפלופ, במקום לעשות צ'ק. הוא נחשב מהלך חריג.", "donk bet"],
-  ["ואליו בט (value bet)", "ואליו בט (value bet) הוא הימור עם יד חזקה שרוצה שידיים חלשות יותר יעשו קול. למשל טופ פייר שמהמר לתוך זוגות חלשים יותר.", "value bet"],
-  ["בלוף (bluff)", "בלוף הוא הימור או רייז עם יד חלשה, כדי לגרום ליריב עם יד טובה יותר לעשות פולד. לבלף זה לייצג יד חזקה שאין לך.", "bluff"],
-  ["סמי-בלוף (semi-bluff)", "סמי-בלוף הוא בלוף עם דרו. אם היריב מקפל, אתה לוקח את הקופה עכשיו; אם הוא עושה קול, אתה עדיין יכול לפגוע, כמו הימור עם פלאש דרו.", "semi-bluff"],
-  ["פולריזד (polarized)", "פולריזד הוא ריינג' הימורים שמורכב מידיים חזקות מאוד ומבלופים, כשהידיים הבינוניות עושות צ'ק. הימורים גדולים באים בדרך כלל מריינג' כזה.", "polarized"],
-  ["הגנה מינימלית (minimum defense)", "הגנה מינימלית היא כמה מהריינג' שלך חייב להמשיך לשחק כדי שהיריב לא ירוויח מבלוף בכל יד. מול חצי קופה, בערך 67%; מול קופה שלמה, 50%.", "minimum defense"],
-  ["סלואו פליי (slowplay)", "סלואו פליי הוא לשחק יד חזקה בחולשה, עם צ'ק או קול, כדי לתת ליריב להתקרב או לבלף. בדרך כלל פחות משתלם מהימור.", "slowplay"],
-  ["קולינג סטיישן (calling station)", "קולינג סטיישן הוא שחקן שעושה יותר מדי קול ורק לעתים רחוקות מקפל. אל תבלף אותו; תהמר בגדול עם הידיים הטובות שלך.", "calling station"],
-  ["טילט (tilt)", "טילט הוא מצב של כעס או תסכול שבו שחקן מפסיק לשחק לפי ההיגיון ומקבל החלטות גרועות, בדרך כלל אחרי הפסד. הפתרון הוא הפסקה.", "tilt"],
+  ["位置", null],
+  ["UTG", "UTG（Under the Gun，枪口位）：Preflop 第一个行动的位置，紧挨着 BB。这里打得最紧。", "UTG"],
+  ["HJ", "HJ（Hijack，劫持位）：Preflop 第二个行动的位置，就在 CO 前面。", "HJ"],
+  ["CO", "CO（Cutoff，关煞位）：BTN 前面的一个位置。", "CO"],
+  ["BTN", "BTN（Button，庄位）：Flop 后最后一个行动，整张牌桌最好的位置。", "BTN"],
+  ["SB", "SB（Small Blind，小盲位）：强制下注 0.5bb 的位置，在 BTN 左侧，Flop 后第一个行动。", "SB"],
+  ["BB", "BB（Big Blind，大盲位）：强制下注 1bb 的位置，在 SB 左侧，Preflop 最后一个行动。", "BB"],
+  ["盲注 (blind)", "发牌前 BTN 左侧两名玩家强制投入的筹码：SB（0.5bb）和 BB（1bb），用于形成底池。", "blind"],
+  ["基础", null],
+  ["bb", "bb（big blind，大盲）是筹码与下注的计量单位。在 $1/$2 游戏中，1bb = $2。", "bb"],
+  ["100bb", "100bb 表示筹码深度为 100 个大盲，是线上现金局的标准起始筹码。", "100bb"],
+  ["筹码量 (stack)", "玩家当前剩余的筹码。“后手 89bb”表示你还有 89bb 未投入底池。", "stack"],
+  ["街 (street)", "一轮下注。德州扑克共有四条街：preflop、flop、turn 和 river。", "street"],
+  ["底池 (pot)", "当前和之前各街所有玩家投入的筹码总和，赢下这手牌的玩家拿走底池。", "pot"],
+  ["flop", "第一轮下注（preflop）结束后翻出的前三张公共牌。", "flop"],
+  ["turn", "Flop 下注轮结束后翻出的第四张公共牌。", "turn"],
+  ["river", "Turn 下注轮结束后翻出的第五张也是最后一张公共牌，下注结束后摊牌。", "river"],
+  ["公共牌 (board)", "牌桌上翻出的公共牌，最多五张，所有玩家都可以用它们和自己的两张底牌组合。", "board"],
+  ["6-max", "最多 6 名玩家的德州扑克牌桌（相对于 9 人满员桌）。", "6-max"],
+  ["preflop", "翻前：在任何公共牌发出来之前的第一轮下注。", "preflop"],
+  ["open", "Open（开池）：前面所有人都 fold 后，preflop 的第一次加注。", "open"],
+  ["call", "Call（跟注）：投入与当前下注相同的筹码，不加注。", "call"],
+  ["fold", "Fold（弃牌）：放弃这手牌，只损失已经投入底池的筹码。", "fold"],
+  ["check", "Check（过牌）：在当前没人下注时把行动权交给下一位，不投入筹码。", "check"],
+  ["bet", "Bet（下注）：当前一轮还没人下注时率先把筹码投入底池。", "bet"],
+  ["raise", "Raise（加注）：在别人已经下注的基础上投入更多筹码。Preflop 第一次加注叫 open。", "raise"],
+  ["3-bet", "3-bet：preflop 有人 open 后的再加注（盲注算第 1 注，open 是第 2 注，再加注是 3-bet）。", "3-bet"],
+  ["4-bet", "4-bet：面对 3-bet 后的再加注，即 preflop 的第四次下注。", "4-bet"],
+  ["关闭行动 (closes the action)", "本轮最后一个行动，你行动后不会再有人加注。BB 在 preflop 关闭行动。", "closes the action"],
+  ["摊牌 (showdown)", "手牌最后阶段：仍在底池的玩家亮出底牌，牌力最大者赢得底池。", "showdown"],
+  ["抽水 (rake)", "赌场或平台从每个底池中抽取的手续费。这里默认 5%，封顶 3bb。", "rake"],
+  ["limp", "Limp（平跟）：无人加注时只补齐 BB 而不 raise。高手几乎很少使用。", "limp"],
+  ["squeeze", "Squeeze（挤压）：一人 open、一人 call 之后，你做 3-bet。前面的两人尤其是跟注者通常很难继续。", "squeeze"],
+  ["位置 (position)", "你相对 BTN 的座位顺序，决定行动先后。在对手之后行动（有利位置 IP）可以看到他的动作，优势很大。", "position"],
+  ["all-in", "All-in（全下）：投入你全部剩余筹码，也叫 push 或 shove。", "all-in"],
+  ["push/fold", "短筹码策略（约 20bb 或更少）：最佳选择通常是直接 all-in 或 fold，没有中间选项。", "push/fold"],
+  ["Nash", "Nash 均衡：一套策略组合，任何一方单方面改变打法都无法获得更高收益。这里的短筹码图表是精确 Nash 解。", "Nash"],
+  ["EV", "EV（期望值，expected value）：一个动作平均赢或输多少 bb。计算方式为每种结果的概率乘以收益后相加。例如 36% 赢 24bb、64% 输 8bb 的 call：<span dir=\"ltr\">EV = 0.36 × 24 − 0.64 × 8 = +3.5bb</span>。", "EV"],
+  ["牌型与起手牌", null],
+  ["suited", "两张底牌花色相同，用 s 标记，如 AKs。", "suited"],
+  ["offsuit", "两张底牌花色不同，用 o 标记，如 AKo。", "offsuit"],
+  ["T", "牌面 10 的简写符号，用来保持手牌记号简洁。", "T"],
+  ["同花连张 (suited connectors)", "花色相同且点数相邻的两张牌，如 76s、98s，容易击中顺子和同花。", "suited connectors"],
+  ["被压制 (dominated)", "你的牌与对手更强的牌共享一张点数，例如 AJ 对 AK。即使击中了 A，你依然落后。", "dominated"],
+  ["kicker", "踢脚牌：除了成对以外点数最大的单张牌，用于同牌型比较大小。例如 <span dir=\"ltr\">K♦Q♦</span> 在 <span dir=\"ltr\">K♠7♥2♦</span> 上是顶对带 Q kicker。", "kicker"],
+  ["口袋对 (pocket pair)", "两张底牌点数相同，如 77 或 KK。每个口袋对有 6 种组合。", "pocket pair"],
+  ["同花 (flush)", "五张同花色但点数不连续的牌。大于顺子，小于葫芦。", "flush"],
+  ["顺子 (straight)", "五张点数连续但花色不全相同的牌。最小 A-2-3-4-5，最大 T-J-Q-K-A。", "straight"],
+  ["葫芦 (full house)", "三条加一对，如 K-K-K-4-4。大于同花，小于四条。", "full house"],
+  ["四条 (four of a kind)", "四张相同点数的牌，只输给同花顺。", "four of a kind"],
+  ["三条 (three of a kind)", "三张相同点数的牌。如果是用口袋对在公共牌击中第三张，称为 set。", "three of a kind"],
+  ["两对 (two pair)", "两组不同的对子，如 J-J-5-5。大于一对，小于三条。", "two pair"],
+  ["同花顺与皇家同花顺 (straight flush)", "五张同花色且连续的牌，牌力第二大。最大的 T-J-Q-K-A 同花顺叫皇家同花顺。", "straight flush"],
+  ["组合 (combos)", "构成某类起手牌的具体花色组合数：口袋对 6 种，同花 4 种，杂色 12 种。", "combos"],
+  ["策略", null],
+  ["GTO", "GTO（博弈论最优）：通过 solver 计算出的理论最优策略，长期无人能剥削。在 RangeLab 中称为“完美策略”。", "GTO"],
+  ["solver", "Solver 是模拟扑克对局数百万次的计算机程序，直到双方都无法通过改变策略获利，从而得出 GTO 答案。", "solver"],
+  ["range", "Range（范围）：某玩家在当前场景下可能持有的所有手牌集合。例如 BTN open 约 40% 手牌：AA、KQo、76s、A5s 等。", "range"],
+  ["混合策略 (mixed)", "Solver 会按比例使用两种以上动作，如 65% raise 和 35% fold，两者 EV 几乎相等，因此都算正确。", "mixed"],
+  ["数学计算", null],
+  ["equity", "Equity（胜率）：假设不再下注、直接发完所有公共牌时你的获胜概率。AKo 对 22 约为 47%。", "equity"],
+  ["潜在赔率 (implied odds)", "当你击中听牌后，预期能在后续街从对手那里额外赢到的筹码。", "implied odds"],
+  ["pot odds", "Pot odds（底池赔率）：call 需要达到的最低胜率 = 你的 call ÷ call 后的总底池。投入 5 到总底池 20 需要 25%。", "pot odds"],
+  ["outs", "Outs（补牌）：牌堆里能让你反超成最佳牌的剩余张数。同花听牌有 9 张 outs。", "outs"],
+  ["4-2 法则 (rule of 4 and 2)", "快速估算中牌概率：剩 1 张牌时 outs × 2；剩 2 张牌且保证看到两张（如对手 all-in）时 outs × 4。", "rule of 4 and 2"],
+  ["Flop 后", null],
+  ["c-bet", "C-bet（持续下注）：preflop 的加注者在 flop 上的第一次下注。", "c-bet"],
+  ["牌面结构 (flop texture)", "Flop 三张牌的组合特点。干燥面：不连张、不同花（<span dir=\"ltr\">K♠7♦2♣</span>）。湿润面：连张或同花面，听牌多（<span dir=\"ltr\">9♥8♥6♣</span>）。", "flop texture"],
+  ["顶对 (top pair)", "一张底牌与公共牌最大的一张配对。", "top pair"],
+  ["高牌 (overcard)", "点数高于所有公共牌的底牌，如 J-7-2 牌面上的 A 或 Q。", "overcard"],
+  ["set", "Set（暗三条）：用口袋对在公共牌击中第三张，如 <span dir=\"ltr\">7♠7♦</span> 在带 7 的牌面。非常隐蔽。", "set"],
+  ["超对 (overpair)", "大于所有公共牌的口袋对，如 <span dir=\"ltr\">J♠7♦2♣</span> 上的 QQ。", "overpair"],
+  ["听牌 (draw)", "目前还不够强，但下一张牌可能成牌的手牌，如同花听牌或顺子听牌。", "draw"],
+  ["卡顺 (gutshot)", "需要中间某一点数才能成顺子的听牌，如 9-8-6-5 需要 7，共 4 张 outs。", "gutshot"],
+  ["两头顺 (open-ended)", "两头都能成顺子的听牌，如 9-8-7-6 需要 T 或 5，共 8 张 outs。", "open-ended"],
+  ["后门听牌 (backdoor draw)", "需要 turn 和 river 连续配合才能成牌的听牌，如 flop 上只有 3 张同花。", "backdoor draw"],
+  ["check-raise", "Check-raise（过牌加注）：先 check，等对手下注后再 raise，通常代表强牌或大听牌。", "check-raise"],
+  ["donk bet", "不利位置玩家在 flop 上抢先向 preflop 加注者下注，通常属于非常规打法。", "donk bet"],
+  ["价值下注 (value bet)", "拿强牌下注，希望更弱的牌来 call，例如顶对向下对子收价值。", "value bet"],
+  ["诈唬 (bluff)", "拿弱牌下注或 raise，试图逼迫对手弃掉更好的牌。", "bluff"],
+  ["半诈唬 (semi-bluff)", "带听牌的诈唬：对手 fold 直接赢底池，对手 call 还有机会中牌，如同花听牌下注。", "semi-bluff"],
+  ["两极化 (polarized)", "下注 range 主要由极强牌和诈唬组成，中等牌力大多 check。大注通常是两极化的。", "polarized"],
+  ["最小防守频率 (minimum defense)", "为了不让对手用任意两张牌诈唬盈利，你至少需要继续防守的比例。面对半池约 67%，满池 50%。", "minimum defense"],
+  ["慢打 (slowplay)", "用强牌示弱（check 或 call），诱使对手追牌或诈唬，通常不如直接下注盈利。", "slowplay"],
+  ["跟注站 (calling station)", "过度 call、很少 fold 的玩家。不要诈唬他，拿到强牌直接打大价值。", "calling station"],
+  ["上头 (tilt)", "因输牌或挫败而失去理智、做出糟糕决策的状态。最好的解决办法是休息。", "tilt"],
 ];
 function renderGlossary() {
   $("#glossList").innerHTML = GLOSSARY.map(([t, d, k]) => d === null ? `<h3>${t}</h3>`
@@ -303,13 +303,13 @@ const isVs = () => S.mode === "vs" || S.mode === "vs3" || S.mode === "vs4";
 const TIPK = { rfi: ["tips", "tipCount"], vs: ["vsTips", "vsTipCount"], pf: ["pfTips", "pfTipCount"], vs3: ["vsTips", "vsTipCount"], vs4: ["vsTips", "vsTipCount"], post: ["postTips", "postTipCount"], hand: ["postTips", "postTipCount"] };
 const tipsOn = () => S[TIPK[S.mode][0]];
 function renderTop() {
-  $("#scorePill").innerHTML = session.n ? `<b>${session.c}</b>/${session.n} נכון` : "0 ידיים";
+  $("#scorePill").innerHTML = session.n ? `<b>${session.c}</b>/${session.n} 正确` : "0 手";
   $("#tipsBtn").setAttribute("aria-pressed", tipsOn());
-  $("#drillName").textContent = spot && spot.daily ? "היד של היום" : ((window.DRILLS || []).find(d => d.id === S.mode) || { name: "" }).name;   // DRILLS is defined later in the script
+  $("#drillName").textContent = spot && spot.daily ? "每日一手" : ((window.DRILLS || []).find(d => d.id === S.mode) || { name: "" }).name;   // DRILLS is defined later in the script
   const pathLabel = window.PATH_READY && !(spot && spot.daily) ? pathDrillLabel() : "";   // path.js, later in the script
   if (pathLabel) $("#drillName").textContent = pathLabel;
   const chip = (group, val, label, on) => `<button class="chip ${on ? "on" : ""}" data-g="${group}" data-p="${val}" aria-pressed="${on}">${label}</button>`;
-  let h = `<span>תרגול:</span>`;
+  let h = `<span>练习：</span>`;
   if (S.mode === "hand") {
     // FH is set later in the script (hand.js); limped pots come with "SB vs BB", so they get no chip of their own
     const spots = FH && FH.index ? [...new Set(FH.index.map(x => x.s))].filter(sp => !/_LR?$/.test(sp)) : [];
@@ -318,14 +318,14 @@ function renderTop() {
     h += POST_KINDS_PRESENT.map(k => chip("postKinds", k, KIND_NAME[k], S.postKinds.includes(k))).join("");
     if (POST_SPOTS_PRESENT.length > 1) h += POST_SPOTS_PRESENT.map(sp => chip("postSpots", sp, (POST_SPOTS[sp] || { name: sp }).name, S.postSpots.includes(sp))).join("");
   } else if (S.mode === "pf") {
-    h += chip("pfRoles", "push", "SB אול-אין", S.pfRoles.includes("push")) + chip("pfRoles", "call", "BB קול", S.pfRoles.includes("call"));
+    h += chip("pfRoles", "push", "SB all-in", S.pfRoles.includes("push")) + chip("pfRoles", "call", "BB call", S.pfRoles.includes("call"));
     h += PF_STACKS.map(x => chip("pfStacks", x, x + "bb", S.pfStacks.includes(x))).join("");
   } else if (S.mode === "vs3") h += reIds().map(id => chip("vs3Spots", id, spotLabel(id), S.vs3Spots.includes(id))).join("");
   else if (S.mode === "vs4") h += re4Ids().map(id => chip("vs4Spots", id, spotLabel(id), S.vs4Spots.includes(id))).join("");
   else if (isVs()) h += openIds().map(id => chip("vsSpots", id, spotLabel(id), S.vsSpots.includes(id))).join("");
   else h += POSITIONS.map(p => chip("positions", p, p, S.positions.includes(p))).join("");
   if (PRE_SETS["0"] && PRE_SETS["5"] && ["rfi", "vs", "vs3"].includes(S.mode))
-    h += `<span>רייק:</span>` + chip("rake", "5", "רייק 5%", PRE_DATA === PRE_SETS["5"]) + chip("rake", "0", "בלי רייק", PRE_DATA === PRE_SETS["0"]);
+    h += `<span>抽水：</span>` + chip("rake", "5", "5% 抽水", PRE_DATA === PRE_SETS["5"]) + chip("rake", "0", "无抽水", PRE_DATA === PRE_SETS["0"]);
   $("#filter").innerHTML = h;
   renderDailyCard();
 }
@@ -362,7 +362,7 @@ function renderTable() {
     const isHero = i === hi, isOp = s === op;
     const re = spot.vs && (isRe(spot.vs) || isRe4(spot.vs)), re4 = spot.vs && isRe4(spot.vs), out = re ? !isHero && !isOp : i < hi;
     const state = isHero ? "hero" : isOp ? "opener" : out ? "folded" : "";
-    const label = isHero ? (re4 ? "עשית 3-בט" : re ? "עשית רייז" : "אתה") : isOp ? (spot.pf ? "אול-אין" : re4 ? "4-בט" : re ? "3-בט" : "רייז") : out ? "פולד" : "";
+    const label = isHero ? (re4 ? "你 3-bet 了" : re ? "你 raise 了" : "你") : isOp ? (spot.pf ? "all-in" : re4 ? "4-bet" : re ? "3-bet" : "raise") : out ? "fold" : "";
     html += `<div class="seat ${state}" style="left:${slot[0]}%;top:${slot[1]}%"><div class="disc"><b>${s}</b><small>${stack}bb</small></div><span class="st">${label}</span></div>`;
     let bet = isOp ? (spot.pf ? stack : re ? VS[spot.vs].facing : 2.5) : isHero && re ? (re4 ? VS[spot.vs].heroTo : VS[spot.vs].openTo) : s === "SB" ? 0.5 : s === "BB" ? 1 : 0;
     if (bet) {
@@ -372,7 +372,7 @@ function renderTable() {
     }
     if (s === "BTN") { html += dealerHTML(slot); }
   });
-  html += `<div class="pot">קופה<b>${pot}bb</b></div>`;
+  html += `<div class="pot">底池<b>${pot}bb</b></div>`;
   html += `<div class="herocards" dir="ltr">${spot.cards.map(cardHTML).join("")}</div>`;
   $("#table").innerHTML = html;
 }
@@ -384,10 +384,10 @@ function renderTip() {
     box.innerHTML = postTipHTML(POST[spot.flop], spot.path);
     return;
   }
-  let h = `<p><b>${spot.pos}</b>: ${SEAT_TIP[spot.pos]}</p><p><b>${spot.key}</b>: ${handWords(spot.key)}.</p>`;
-  if (spot.vs) h += isRe4(spot.vs) ? `<p>${T("call", "קול")} = להשוות ל-4-בט. 5-בט = להעלות שוב; בדרך כלל זה אומר שכל הצ'יפים ייכנסו בקרוב.</p>` : isRe(spot.vs) ? `<p>${T("call", "קול")} = להשוות ל-3-בט. 4-בט = להעלות שוב.</p>` : `<p>${T("call", "קול")} = להשוות לרייז. ${T("3-bet")} = להעלות שוב.</p>`;
-  if (spot.pf) h = `<p><b>סטאק קצר</b>: יש לך רק ${spot.stack}bb. עם כל כך מעט צ'יפים, המהלך הכי טוב הוא ${T("all-in")} או פולד.</p><p><b>${spot.key}</b>: ${handWords(spot.key)}.</p>`
-    + (spot.role === "call" ? `<p>הסמול בליינד הלך אול-אין. קול מסכן את כל הסטאק שלך.</p>` : "");
+  let h = `<p><b>${spot.pos}</b>：${SEAT_TIP[spot.pos]}</p><p><b>${spot.key}</b>：${handWords(spot.key)}。</p>`;
+  if (spot.vs) h += isRe4(spot.vs) ? `<p>${T("call", "call")} = 跟注 4-bet。5-bet = 再次加注；通常意味着筹码很快会全部打光。</p>` : isRe(spot.vs) ? `<p>${T("call", "call")} = 跟注 3-bet。4-bet = 再次加注。</p>` : `<p>${T("call", "call")} = 跟注 raise。${T("3-bet")} = 再次加注。</p>`;
+  if (spot.pf) h = `<p><b>短筹码</b>：你只有 ${spot.stack}bb。筹码这么少时，最佳打法通常是 ${T("all-in")} 或 fold。</p><p><b>${spot.key}</b>：${handWords(spot.key)}。</p>`
+    + (spot.role === "call" ? `<p>SB 已经 all-in。选择 call 会押上你的全部筹码。</p>` : "");
   box.innerHTML = h;
 }
 // Buttons and rows always run passive to aggressive: Fold, Check/Call, then bets and raises by size
@@ -402,26 +402,26 @@ function renderActions() {
     h = ord.map(i => { const a = node.a[i], [name, sub, color] = lab(a);
       const cls = color === "--fold" ? "fold" : color === "--call" ? "call" : color === "--close" ? "small" : "raise";
       return `<button class="act ${cls}" data-a="${i}">${name}${sub ? `<small>${sub}</small>` : ""}</button>`; }).join("");
-    $("#keysHint").textContent = "מקשים: " + ord.map((i, n) => `${n + 1} ${lab(node.a[i])[0]}`).join(", ");
+    $("#keysHint").textContent = "快捷键：" + ord.map((i, n) => `${n + 1} ${lab(node.a[i])[0]}`).join("，");
     $("#actions").className = "actions" + (node.a.length === 3 ? " three" : node.a.length >= 4 ? " four" : "");
     $("#actions").innerHTML = h;
     return;
   }
   if (spot.pf) {
     h = spot.role === "push"
-      ? `<button class="act fold" data-a="F">פולד</button><button class="act raise" data-a="A">אול-אין<small>${spot.stack}bb</small></button>`
-      : `<button class="act fold" data-a="F">פולד</button><button class="act call" data-a="A">קול<small>עוד ${spot.stack - 1}bb</small></button>`;
-    $("#keysHint").textContent = spot.role === "push" ? "מקשים: F פולד, A אול-אין" : "מקשים: F פולד, C קול";
+      ? `<button class="act fold" data-a="F">fold</button><button class="act raise" data-a="A">all-in<small>${spot.stack}bb</small></button>`
+      : `<button class="act fold" data-a="F">fold</button><button class="act call" data-a="A">call<small>再补 ${spot.stack - 1}bb</small></button>`;
+    $("#keysHint").textContent = spot.role === "push" ? "快捷键：F fold，A all-in" : "快捷键：F fold，C call";
   } else if (spot.vs) {
     const sp = VS[spot.vs], cost = sp.re4 ? +(sp.facing - sp.heroTo).toFixed(2) : sp.re ? +(sp.facing - sp.openTo).toFixed(2) : sp.hero === "BB" ? 1.5 : sp.hero === "SB" ? 2 : 2.5;
-    h = `<button class="act fold" data-a="F">פולד</button><button class="act call" data-a="C">קול<small>עוד ${cost}bb</small></button><button class="act raise" data-a="3">${reName(spot.vs)}<small>ל-${sp.threeTo}bb</small></button>`;
-    $("#keysHint").textContent = `מקשים: F פולד, C קול, R ${reName(spot.vs)}`;
+    h = `<button class="act fold" data-a="F">fold</button><button class="act call" data-a="C">call<small>再补 ${cost}bb</small></button><button class="act raise" data-a="3">${reName(spot.vs)}<small>到 ${sp.threeTo}bb</small></button>`;
+    $("#keysHint").textContent = `快捷键：F fold，C call，R ${reName(spot.vs)}`;
   } else {
     const openTo = PRE_SOLVED && PRE_DATA.rfi[spot.pos] && PRE_DATA.rfi[spot.pos].open || (spot.pos === "SB" ? 3 : 2.5);
     const limp = limpsFrom(spot.pos);
-    h = `<button class="act fold" data-a="F">פולד</button>` + (limp ? `<button class="act call" data-a="L">לימפ<small>משלימים ל-1bb</small></button>` : "")
-      + `<button class="act raise" data-a="R">רייז<small>ל-${openTo}bb</small></button>`;
-    $("#keysHint").textContent = limp ? "מקשים: F פולד, L לימפ, R רייז" : "מקשים: F פולד, R רייז";
+    h = `<button class="act fold" data-a="F">fold</button>` + (limp ? `<button class="act call" data-a="L">limp<small>补齐到 1bb</small></button>` : "")
+      + `<button class="act raise" data-a="R">raise<small>到 ${openTo}bb</small></button>`;
+    $("#keysHint").textContent = limp ? "快捷键：F fold，L limp，R raise" : "快捷键：F fold，R raise";
   }
   $("#actions").className = "actions" + ((spot.vs && !spot.pf) || (!spot.vs && !spot.pf && limpsFrom(spot.pos)) ? " three" : "");
   $("#actions").innerHTML = h;
@@ -467,19 +467,19 @@ function dailySpot() {
 function renderDailyCard() {
   const done = S.daily.last === dayStr(), c = $("#dailyCard");
   c.className = "daily" + (done ? " done" : "");
-  c.innerHTML = `<span class="dicon">${done ? "✓" : "★"}</span><span><b>היד של היום</b><small>${S.daily.streak ? `רצף: ${S.daily.streak} ${S.daily.streak > 1 ? "ימים" : "יום"}` : "יד אחת ביום בונה רצף"}</small></span><span class="go">${done ? "הושלם" : "לשחק"}</span>`;
+  c.innerHTML = `<span class="dicon">${done ? "✓" : "★"}</span><span><b>每日一手</b><small>${S.daily.streak ? `连胜：${S.daily.streak} 天` : "每天一手，积累连胜"}</small></span><span class="go">${done ? "已完成" : "开始"}</span>`;
 }
 // Today's hand: a full hand from before the flop to the river, the same cards for everyone that day
 // (one decision from the preflop charts when the full-hand data isn't available)
 $("#dailyCard").onclick = () => {
   if (location.hash !== "#train" && location.hash !== "") location.hash = "#train";
   leavePicker(); $("#suggest").hidden = true;
-  if (window.FH && FH.index) handNew({ daily: true }); else showSpot(dailySpot(), "היד של היום");
+  if (window.FH && FH.index) handNew({ daily: true }); else showSpot(dailySpot(), "每日一手");
 };
 function nextSpot() {
   if (!S.drill) return;                                  // the picker is showing: nothing to deal yet
   handNo++;
-  $("#chartToggle").hidden = false; $("#nextBtn").textContent = "היד הבאה";
+  $("#chartToggle").hidden = false; $("#nextBtn").textContent = "下一手";
   if (S.mode === "hand") { handNew(); return; }
   if (tipsOn()) {
     const [a, b] = TIPK[S.mode];
@@ -488,7 +488,7 @@ function nextSpot() {
   }
   const fits = q => S.mode === "post" ? q.post && q.path !== undefined && POST[q.flop] && S.postKinds.includes(nodeKind(q.path)) && S.postSpots.includes(POST_LIST[q.flop].s) : q.post ? false : S.mode === "vs" ? q.vs && !isRe(q.vs) && !isRe4(q.vs) && S.vsSpots.includes(q.vs) : S.mode === "vs3" ? q.vs && isRe(q.vs) && S.vs3Spots.includes(q.vs) : S.mode === "vs4" ? q.vs && isRe4(q.vs) && S.vs4Spots.includes(q.vs) : S.mode === "pf" ? q.pf && S.pfRoles.includes(q.role) && S.pfStacks.includes(q.stack) : !q.vs && !q.pf && S.positions.includes(q.pos);
   const di = reviewQ.findIndex(q => q.due <= handNo && fits(q));
-  if (di >= 0) { const q = reviewQ.splice(di, 1)[0]; const sp = Object.assign({}, q); sp.cards = cardsForKey(sp.key); showSpot(sp, "ניסיון שני אחרי טעות קודמת"); return; }
+  if (di >= 0) { const q = reviewQ.splice(di, 1)[0]; const sp = Object.assign({}, q); sp.cards = cardsForKey(sp.key); showSpot(sp, ""); return; }
   const sp = makeSpot(S.mode);
   if (!sp) { spot = null; showPostLoading(); return; }
   if (sp.post) topUpPool(1);
@@ -499,10 +499,10 @@ function showSpot(sp, tag) {
   renderTop(); renderTable();
   $("#reviewTag").hidden = !tag; $("#reviewTag").textContent = tag;
   $("#situation").textContent = spot.post
-    ? (() => { const f = POST[spot.flop], t = narrate(f, spot.path, f.n[spot.path].p); return t ? t + " תורך." : "אתה פועל ראשון."; })()
+    ? (() => { const f = POST[spot.flop], t = narrate(f, spot.path, f.n[spot.path].p); return t ? t + " 轮到你了。" : "你第一个行动。"; })()
     : spot.pf
-    ? (spot.role === "push" ? `יש לך ${spot.stack}bb. כולם עשו פולד אליך.` : `ה-SB הלך אול-אין ב-${spot.stack}bb.`)
-    : spot.vs ? (isRe4(spot.vs) ? `${VS[spot.vs].opener} עשה רייז ל-${VS[spot.vs].openTo}bb. עשית 3-בט ל-${VS[spot.vs].heroTo}bb. ${VS[spot.vs].opener} עשה 4-בט ל-${VS[spot.vs].facing}bb. תורך.` : isRe(spot.vs) ? `עשית רייז ל-${VS[spot.vs].openTo}bb. ${VS[spot.vs].opener} עשה 3-בט ל-${VS[spot.vs].facing}bb. תורך.` : `${VS[spot.vs].opener} עשה רייז ל-2.5bb. תורך.`) : SEATS.indexOf(spot.pos) === 0 ? "אתה ראשון. מה עושים?" : "כולם עשו פולד אליך.";
+    ? (spot.role === "push" ? `你有 ${spot.stack}bb，前面全 fold 到你。` : `SB all-in 了 ${spot.stack}bb。`)
+    : spot.vs ? (isRe4(spot.vs) ? `${VS[spot.vs].opener} open 到 ${VS[spot.vs].openTo}bb。你 3-bet 到 ${VS[spot.vs].heroTo}bb。${VS[spot.vs].opener} 4-bet 到 ${VS[spot.vs].facing}bb。轮到你了。` : isRe(spot.vs) ? `你 open 到 ${VS[spot.vs].openTo}bb。${VS[spot.vs].opener} 3-bet 到 ${VS[spot.vs].facing}bb。轮到你了。` : `${VS[spot.vs].opener} open 到 2.5bb。轮到你了。`) : SEATS.indexOf(spot.pos) === 0 ? "你第一个行动，怎么做？" : "前面全 fold 到你。";
   renderTip(); renderActions();
   $("#result").hidden = true; $("#actionsWrap").hidden = false;
 }
@@ -513,7 +513,7 @@ function kstats(tiles) {
 }
 function stratRows(rows, chosen) {
   return rows.map(([id, name, color, share]) => {
-    const word = PRE_SOLVED && spot && !spot.pf ? Math.round(share * 100) + "%" : share === 1 ? "תמיד" : share === 0 ? "אף פעם" : "לפעמים";
+    const word = PRE_SOLVED && spot && !spot.pf ? Math.round(share * 100) + "%" : share === 1 ? "总是" : share === 0 ? "从不" : "混合";
     return `<div class="srow ${id === chosen ? "you" : ""}"><span>${name}</span><div class="sbar"><i style="width:${share * 100}%;background:var(${color})"></i></div><em>${word}</em></div>`;
   }).join("");
 }
@@ -524,49 +524,49 @@ function answer(choice) {
   const vs = spot.vs;
   let allowed, rows, best, reason, evText = "";
   if (spot.pf) {
-    const ev = pfEV(spot.role, spot.stack, spot.key), act = spot.role === "push" ? "אול-אין" : "קול";
+    const ev = pfEV(spot.role, spot.stack, spot.key), act = spot.role === "push" ? "all-in" : "call";
     allowed = Math.abs(ev) < PF_CLOSE ? ["A", "F"] : ev > 0 ? ["A"] : ["F"];
     const on = ev > 0 ? 1 : 0, mix = allowed.length > 1;
-    rows = [["A", act, spot.role === "push" ? "--raise" : "--call", mix ? 0.5 : on], ["F", "פולד", "--fold", mix ? 0.5 : 1 - on]];
-    best = mix ? `${act} או פולד` : ev > 0 ? act : "פולד";
+    rows = [["A", act, spot.role === "push" ? "--raise" : "--call", mix ? 0.5 : on], ["F", "fold", "--fold", mix ? 0.5 : 1 - on]];
+    best = mix ? `${act} 或 fold` : ev > 0 ? act : "fold";
     const pctR = Math.round(pfPct(spot.role, spot.stack));
     reason = spot.role === "push"
-      ? `עם ${spot.stack}bb בסמול בליינד, החישוב אומר ללכת אול-אין עם בערך ${pctR}% מהידיים.`
-      : `עם ${spot.stack}bb בביג בליינד, החישוב אומר לעשות קול לאול-אין עם בערך ${pctR}% מהידיים.`;
+      ? `SB 持有 ${spot.stack}bb 时，精确计算建议用约 ${pctR}% 的手牌 all-in。`
+      : `BB 持有 ${spot.stack}bb 时，精确计算建议用约 ${pctR}% 的手牌 call 对手的 all-in。`;
     const diff = Math.abs(ev).toFixed(2);
-    evText = mix ? `שני המהלכים מרוויחים בערך אותו דבר: ההפרש הוא רק ${diff}bb.`
-      : `${ev > 0 ? act : "פולד"} מרוויח <span class="pos">${diff}bb יותר</span> מ${ev > 0 ? "פולד" : spot.role === "push" ? "אול-אין" : "קול"}, בממוצע.`;
+    evText = mix ? `两个选项的 EV 几乎相同：相差仅 ${diff}bb。`
+      : `${ev > 0 ? act : "fold"} 平均比 ${ev > 0 ? "fold" : spot.role === "push" ? "all-in" : "call"} <span class="pos">多赢 ${diff}bb</span>。`;
   } else if (vs) {
     const a = vsAction(vs, spot.key), fq = VS_FREQ[vs] && VS_FREQ[vs][spot.key];
     allowed = a.split("");
     const share = x => fq ? fq["3CF".indexOf(x)] / 100 : a.includes(x) ? 1 / a.length : 0;
-    rows = [["3", reName(vs), "--raise", share("3")], ["C", "קול", "--call", share("C")], ["F", "פולד", "--fold", share("F")]];
-    best = allowed.map(x => ({ "3": reName(vs), C: "קול", F: "פולד" })[x]).join(" או ");
+    rows = [["3", reName(vs), "--raise", share("3")], ["C", "call", "--call", share("C")], ["F", "fold", "--fold", share("F")]];
+    best = allowed.map(x => ({ "3": reName(vs), C: "call", F: "fold" })[x]).join(" 或 ");
     // why this hand plays this way first; the spot in words after it, numbers only in the bars
-    reason = (fq ? `<b>${spot.key}:</b> ${handWhy(spot.key, fq)} ` : "") + `<span class="spotwhy">${vsContext(vs)}</span>`;
+    reason = (fq ? `<b>${spot.key}：</b>${handWhy(spot.key, fq)} ` : "") + `<span class="spotwhy">${vsContext(vs)}</span>`;
   } else if (RFI_FREQ[spot.pos]) {
     const fq = RFI_FREQ[spot.pos][spot.key], L = mixLetters(fq, ["R", "L", "F"]);
     allowed = L.split("");
-    const name = { R: "רייז", L: "לימפ", F: "פולד" };
-    rows = [["R", "רייז", "--raise", fq[0] / 100]].concat(limpsFrom(spot.pos) ? [["L", "לימפ", "--call", fq[1] / 100]] : []).concat([["F", "פולד", "--fold", fq[2] / 100]]);
-    best = allowed.map(x => name[x]).join(" או ");
+    const name = { R: "raise", L: "limp", F: "fold" };
+    rows = [["R", "raise", "--raise", fq[0] / 100]].concat(limpsFrom(spot.pos) ? [["L", "limp", "--call", fq[1] / 100]] : []).concat([["F", "fold", "--fold", fq[2] / 100]]);
+    best = allowed.map(x => name[x]).join(" 或 ");
     const st = rangeStats(spot.pos);
-    reason = (L === "R" ? `היד ${spot.key} חזקה מספיק כדי לפתוח מ${SEAT_NAME[spot.pos]}.`
-      : L === "F" ? `היד ${spot.key} חלשה מדי כדי לשחק מ${SEAT_NAME[spot.pos]}.`
-      : L === "L" ? `היד ${spot.key} היא לימפ מ${SEAT_NAME[spot.pos]}: היא רוצה לראות פלופ זול מול הביג בליינד.`
-      : `היד ${spot.key} היא מקרה גבולי מ${SEAT_NAME[spot.pos]}: משחק מושלם מערבב אותה.`)
-      + ` מ-${spot.pos}, משחק מושלם עושה רייז עם בערך ${Math.round(st.pct)}% מהידיים` + (st.limpPct >= 1 ? ` ולימפ עם בערך ${Math.round(st.limpPct)}%.` : ".");
+    reason = (L === "R" ? `${spot.key} 足够强，可以从 ${SEAT_NAME[spot.pos]} open。`
+      : L === "F" ? `${spot.key} 太弱，不适合在 ${SEAT_NAME[spot.pos]} 玩。`
+      : L === "L" ? `${spot.key} 在 ${SEAT_NAME[spot.pos]} 选择 limp：希望以便宜的价格对抗 BB 看 flop。`
+      : `${spot.key} 在 ${SEAT_NAME[spot.pos]} 属于边缘手牌：完美策略会混合处理。`)
+      + ` 在 ${spot.pos}，完美策略约用 ${Math.round(st.pct)}% 的手牌 raise` + (st.limpPct >= 1 ? `，约 ${Math.round(st.limpPct)}% limp。` : "。");
   } else {
     const a = actionOf(spot.pos, spot.key);
     allowed = a === "M" ? ["R", "F"] : [a];
     const r = a === "R" ? 1 : a === "M" ? 0.5 : 0;
-    rows = [["R", "רייז", "--raise", r], ["F", "פולד", "--fold", 1 - r]];
-    best = a === "R" ? "רייז" : a === "F" ? "פולד" : "רייז או פולד";
+    rows = [["R", "raise", "--raise", r], ["F", "fold", "--fold", 1 - r]];
+    best = a === "R" ? "raise" : a === "F" ? "fold" : "raise 或 fold";
     const pct = Math.round(rangeStats(spot.pos).pct);
-    reason = (a === "R" ? `היד ${spot.key} חזקה מספיק כדי לפתוח מ${SEAT_NAME[spot.pos]}.`
-      : a === "F" ? `היד ${spot.key} חלשה מדי כדי לפתוח מ${SEAT_NAME[spot.pos]}.`
-      : `היד ${spot.key} היא מקרה גבולי מ${SEAT_NAME[spot.pos]}. שחקנים טובים עושים איתה רייז לפעמים ופולד לפעמים.`)
-      + ` מ-${spot.pos} אתה פותח בערך ${pct}% מהידיים.`;
+    reason = (a === "R" ? `${spot.key} 足够强，可以从 ${SEAT_NAME[spot.pos]} open。`
+      : a === "F" ? `${spot.key} 太弱，不适合从 ${SEAT_NAME[spot.pos]} open。`
+      : `${spot.key} 在 ${SEAT_NAME[spot.pos]} 属于边缘手牌，高手有时 raise 有时 fold。`)
+      + ` 在 ${spot.pos} 你大约 open ${pct}% 的手牌。`;
   }
   const ok = allowed.includes(choice);
   bump(S.stats.pre, ok); bump(spot.pf ? S.stats.pf[spot.stack] : vs ? S.stats.vs[vs] : S.stats.pos[spot.pos], ok); bump(session, ok); drillTick(ok);
@@ -579,27 +579,27 @@ function answer(choice) {
   const chosenId = choice === "R" && vs ? "3" : choice, mine = rows.find(r => r[0] === chosenId), top = rows.reduce((a, r) => (r[3] > a[3] ? r : a), rows[0]);
   if (spot.pf) {
     const ev = pfEV(spot.role, spot.stack, spot.key), diff = Math.abs(ev).toFixed(2), mix = allowed.length > 1;
-    kstats([{ big: `<span dir="ltr">${ok ? (mix ? `≈ ${diff}bb` : `+${diff}bb`) : `−${diff}bb`}</span>`, label: mix ? "ההפרש בין שני המהלכים: כמעט כלום" : ok ? "הרווחת מול המהלך השני" : "ויתרת על", tone: ok ? (mix ? "close" : "good") : "bad" },
-      { big: best, label: "משחק מושלם" }]);
+    kstats([{ big: `<span dir="ltr">${ok ? (mix ? `≈ ${diff}bb` : `+${diff}bb`) : `−${diff}bb`}</span>`, label: mix ? "两种动作的 EV 差：微乎其微" : ok ? "相比另一选项多赢" : "损失 EV", tone: ok ? (mix ? "close" : "good") : "bad" },
+      { big: best, label: "完美策略" }]);
     evText = "";
   } else {
     const pc = Math.round(mine[3] * 100);
-    kstats([{ big: `${pc}%`, label: "באיזו תדירות משחק מושלם עושה את זה", tone: ok ? "good" : "bad" },
-      { big: top[1], label: `הבחירה של משחק מושלם · ${Math.round(top[3] * 100)}%` }]);
+    kstats([{ big: `${pc}%`, label: "完美策略使用此动作的频率", tone: ok ? "good" : "bad" },
+      { big: top[1], label: `完美策略首选 · ${Math.round(top[3] * 100)}%` }]);
   }
   $("#evline").hidden = !evText; $("#evline").innerHTML = evText;
   $("#result").className = "result " + (ok ? "good" : "bad");
   $("#vIcon").textContent = ok ? "✓" : "✕";
-  $("#vTitle").textContent = ok ? "נכון" : "לא המהלך הכי טוב";
+  $("#vTitle").textContent = ok ? "正确" : "不是最佳选择";
   $("#vSub").textContent = !(allowed.length > 1) ? "" : spot.pf
-    ? `${spot.role === "push" ? "אול-אין" : "קול"} ופולד מרוויחים כמעט אותו דבר כאן (הפרש של ${Math.abs(pfEV(spot.role, spot.stack, spot.key)).toFixed(2)}bb). שניהם נחשבים נכונים.`
-    : "שני המהלכים בסדר כאן.";
-  $("#reason").innerHTML = reason + (ok ? "" : " תראה את היד הזאת שוב בקרוב.");
+    ? `${spot.role === "push" ? "all-in" : "call"} 和 fold 的 EV 几乎相同（相差 ${Math.abs(pfEV(spot.role, spot.stack, spot.key)).toFixed(2)}bb），两者都算正确。`
+    : "这里两种动作都可以。";
+  $("#reason").innerHTML = reason + (ok ? "" : " 稍后你会再次遇到这手牌。");
   if (spot.pf && allowed.length > 1) $("#reason").innerHTML += " " + pfEdge(spot.role, spot.stack, spot.key);
   $("#strat").innerHTML = stratRows(rows, choice === "R" && vs ? "3" : choice);
   $("#fbChart").innerHTML = spot.pf ? pfGridHTML(spot.role, spot.stack, spot.key) + legendHTML("pf", spot.role) : gridHTML(spot.pos, spot.key, vs) + legendHTML(vs ? "vs" : "rfi", vs ? vs : !vs && limpsFrom(spot.pos) ? "limp" : "");
   const showNow = !!spot.daily;
-  $("#fbChart").hidden = !showNow; $("#chartToggle").textContent = showNow ? "להסתיר את הטבלה" : "להציג את הטבלה למצב הזה";
+  $("#fbChart").hidden = !showNow; $("#chartToggle").textContent = showNow ? "隐藏图表" : "显示此场景的图表";
   $("#actionsWrap").hidden = true; $("#tip").hidden = true; $("#result").hidden = false;
   if (spot.daily) markDailyDone();
   renderTop();
@@ -615,10 +615,10 @@ function markDailyDone() {
     S.daily.best = Math.max(S.daily.best, S.daily.streak); S.daily.last = dayStr(); save();
   }
   const n = S.daily.streak, box = $("#suggest");
-  box.innerHTML = `<b>${first ? "היד של היום: הושלמה ✓" : "כבר שיחקת את היד של היום"}</b>רצף: ${n} ${n === 1 ? "יום" : "ימים"} (שיא ${S.daily.best}). יד חדשה תגיע מחר.`;
+  box.innerHTML = `<b>${first ? "每日一手：已完成 ✓" : "你今天已经完成每日一手了"}</b>连胜：${n} 天（最高 ${S.daily.best}）。明天会有新的一手。`;
   box.hidden = false;
   const d = (window.DRILLS || []).find(x => x.id === S.drill);
-  $("#nextBtn").textContent = d ? `חזרה אל ${d.name}` : "חזרה לתרגילים";
+  $("#nextBtn").textContent = d ? `返回 ${d.name}` : "返回练习";
   renderDailyCard();
 }
 function leaveDaily() {
@@ -633,7 +633,7 @@ function showResult() {
 }
 $("#chartToggle").onclick = () => {
   const h = !$("#fbChart").hidden; $("#fbChart").hidden = h;
-  $("#chartToggle").textContent = h ? "להציג את הטבלה למצב הזה" : "להסתיר את הטבלה";
+  $("#chartToggle").textContent = h ? "显示此场景的图表" : "隐藏图表";
 };
 $("#nextBtn").onclick = () => {
   if (spot && spot.hand && hand && !hand.finished) return;   // a full hand moves on by itself
@@ -642,7 +642,7 @@ $("#nextBtn").onclick = () => {
 };
 
 function gridHTML(pos, mark, vs) {
-  let h = '<div class="grid" dir="ltr" role="img" aria-label="טבלה של כל ידי ההתחלה">';
+  let h = '<div class="grid" dir="ltr" role="img" aria-label="所有起手牌图表">';
   for (let r = 0; r < 13; r++) for (let c = 0; c < 13; c++) {
     const k = cellKey(r, c), cls = vs ? "v" + vsAction(vs, k) : actionOf(pos, k);
     h += `<div class="cell ${cls}${k === mark ? " mark" : ""}">${k}</div>`;
@@ -650,7 +650,7 @@ function gridHTML(pos, mark, vs) {
   return h + "</div>";
 }
 function pfGridHTML(role, st, mark) {
-  let h = '<div class="grid" dir="ltr" role="img" aria-label="טבלת סטאק קצר">';
+  let h = '<div class="grid" dir="ltr" role="img" aria-label="短筹码图表">';
   for (let r = 0; r < 13; r++) for (let c = 0; c < 13; c++) {
     const k = cellKey(r, c), ev = pfEV(role, st, k);
     const cls = Math.abs(ev) < PF_CLOSE ? "pM" : ev > 0 ? "pR" : "F";
@@ -659,11 +659,11 @@ function pfGridHTML(role, st, mark) {
   return h + "</div>";
 }
 function legendHTML(kind, role) {
-  const either = `<span><i class="lg-m"></i>שני צבעים = שני המהלכים טובים</span>`;
+  const either = `<span><i class="lg-m"></i>双色 = 两个动作都可以</span>`;
   return `<div class="legend">` + (kind === "vs"
-    ? `<span><i class="lg-r"></i>${role ? reName(role) : "3-בט"}</span><span><i class="lg-c"></i>קול</span><span><i class="lg-f"></i>פולד</span>${either}`
-    : kind === "pf" ? `<span><i class="lg-r"></i>${role === "push" ? "אול-אין" : "קול"}</span><span><i class="lg-f"></i>פולד</span>${either}`
-    : `<span><i class="lg-r"></i>רייז</span>${role === "limp" ? `<span><i class="lg-c"></i>לימפ</span>` : ""}<span><i class="lg-f"></i>פולד</span>${either}`) + `</div>`;
+    ? `<span><i class="lg-r"></i>${role ? reName(role) : "3-bet"}</span><span><i class="lg-c"></i>call</span><span><i class="lg-f"></i>fold</span>${either}`
+    : kind === "pf" ? `<span><i class="lg-r"></i>${role === "push" ? "all-in" : "call"}</span><span><i class="lg-f"></i>fold</span>${either}`
+    : `<span><i class="lg-r"></i>raise</span>${role === "limp" ? `<span><i class="lg-c"></i>limp</span>` : ""}<span><i class="lg-f"></i>fold</span>${either}`) + `</div>`;
 }
 
 // ===== After the flop (TexasSolver data in POST) =====
@@ -675,12 +675,12 @@ function legendHTML(kind, role) {
 // EVs come back as minus the loss against the best play, so differences between actions are exact.
 // pot and stacks come with each flop (from the solver input); "pre" describes the preflop action
 const POST_SPOTS = {
-  BTN_BB:    { name: "BTN מול BB", ip: "BTN", oop: "BB", pot: 5.5, stack: 97.5, pre: f => `הבאטן עשה רייז ל-${(f.pot - 0.5) / 2}bb והביג בליינד עשה קול.` },
-  CO_BB:     { name: "CO מול BB", ip: "CO", oop: "BB", pot: 5.5, stack: 97.5, pre: f => `הקאטאוף עשה רייז ל-${(f.pot - 0.5) / 2}bb והביג בליינד עשה קול.` },
-  SB_BB:     { name: "SB מול BB", ip: "BB", oop: "SB", pot: 6, stack: 97, pre: f => `הסמול בליינד עשה רייז ל-${f.pot / 2}bb והביג בליינד עשה קול.` },
-  SB_BB_L:   { name: "קופה עם לימפ", ip: "BB", oop: "SB", pot: 2, stack: 99, pre: () => "הסמול בליינד עשה לימפ והביג בליינד עשה צ'ק." },
-  SB_BB_LR:  { name: "לימפ ואז רייז", ip: "BB", oop: "SB", pot: 5, stack: 97.5, pre: f => `הסמול בליינד עשה לימפ, הביג בליינד עשה רייז ל-${f.pot / 2}bb והסמול בליינד עשה קול.` },
-  BTN_BB_3B: { name: "קופה עם 3-בט", ip: "BTN", oop: "BB", pot: 22.5, stack: 89, pre: f => `הבאטן עשה רייז, הביג בליינד עשה 3-בט ל-${(f.pot - 0.5) / 2}bb והבאטן עשה קול.` },
+  BTN_BB:    { name: "BTN vs BB", ip: "BTN", oop: "BB", pot: 5.5, stack: 97.5, pre: f => `BTN open 到 ${(f.pot - 0.5) / 2}bb，BB call。` },
+  CO_BB:     { name: "CO vs BB", ip: "CO", oop: "BB", pot: 5.5, stack: 97.5, pre: f => `CO open 到 ${(f.pot - 0.5) / 2}bb，BB call。` },
+  SB_BB:     { name: "SB vs BB", ip: "BB", oop: "SB", pot: 6, stack: 97, pre: f => `SB open 到 ${f.pot / 2}bb，BB call。` },
+  SB_BB_L:   { name: "limp 底池", ip: "BB", oop: "SB", pot: 2, stack: 99, pre: () => "SB limp，BB check。" },
+  SB_BB_LR:  { name: "limp 后 raise", ip: "BB", oop: "SB", pot: 5, stack: 97.5, pre: f => `SB limp，BB raise 到 ${f.pot / 2}bb，SB call。` },
+  BTN_BB_3B: { name: "3-bet 底池", ip: "BTN", oop: "BB", pot: 22.5, stack: 89, pre: f => `BTN open，BB 3-bet 到 ${(f.pot - 0.5) / 2}bb，BTN call。` },
 };
 function expandPost(f) {
   let r;
@@ -739,8 +739,8 @@ function loadFlop(i) {
     .then(f => { POST[i] = expandPost(f); postLoadError = ""; return POST[i]; })
     .catch(() => {
       delete POST[i];
-      postLoadError = location.protocol === "file:" ? "יש לפתוח את RangeLab מהכתובת שלו באתר (ולא כקובץ שמור) כדי לטעון את הפלופים."
-        : "לא הצלחנו לטעון את נתוני הפלופ. בדקו את החיבור ונסו שוב.";
+      postLoadError = location.protocol === "file:" ? "请通过网站地址打开 RangeLab（而非本地文件）以加载 flop 数据。"
+        : "无法加载 flop 数据，请检查网络后重试。";
     })
     .finally(() => { postLoading--; postPending.delete(job); });
   postPending.add(job);
@@ -803,7 +803,7 @@ function nodeKind(path) {
   const w = acts[acts.length - 1].split(" ")[0];
   return w === "CHECK" ? "vsCheck" : w === "BET" ? "vsBet" : "vsRaise";
 }
-const KIND_NAME = { first: "הראשון לפעול", vsCheck: "אחרי צ'ק", vsBet: "מול הימור", vsRaise: "מול רייז" };
+const KIND_NAME = { first: "率先行动", vsCheck: "面对 check", vsBet: "面对 bet", vsRaise: "面对 raise" };
 const KINDS = ["first", "vsCheck", "vsBet", "vsRaise"];
 const postPaths = f => Object.keys(f.n).filter(k => f.n[k].a.length > 1);
 const POST_KINDS_PRESENT = KINDS.filter(k => POST_LIST.some(x => x.k.includes(k)));
@@ -819,22 +819,22 @@ const postStatName = key => { const [s, k] = key.split(":"), name = KIND_NAME[k]
   return POST_SPOTS_PRESENT.length > 1 ? `${(POST_SPOTS[s] || { name: s }).name}: ${KIND_NAME[k]}` : name; };
 function actLabel(a, f, path, p) {
   const w = a.split(" ")[0], amt = amtOf(a);
-  if (w === "CHECK") return ["צ'ק", "", "--call"];
-  if (w === "FOLD") return ["פולד", "", "--fold"];
-  if (w === "CALL") return ["קול", `עוד ${+toCallAt(path, p).toFixed(2)}bb`, "--call"];
-  if (w === "BET" && amt >= f.stack - 0.01) return ["אול-אין", `${amt}bb`, "--raise"];
-  if (w === "BET") { const pot = potAt(f, path); return [`בט ${amt}bb`, `${Math.round(amt / pot * 100)}% מהקופה`, amt / pot < 0.5 ? "--close" : "--raise"]; }
-  if (amt >= f.stack - 0.01) return ["אול-אין", `${amt}bb`, "--raise"];
-  return [`רייז ל-${amt}bb`, "", "--raise"];
+  if (w === "CHECK") return ["check", "", "--call"];
+  if (w === "FOLD") return ["fold", "", "--fold"];
+  if (w === "CALL") return ["call", `再补 ${+toCallAt(path, p).toFixed(2)}bb`, "--call"];
+  if (w === "BET" && amt >= f.stack - 0.01) return ["all-in", `${amt}bb`, "--raise"];
+  if (w === "BET") { const pot = potAt(f, path); return [`bet ${amt}bb`, `${Math.round(amt / pot * 100)}% 底池`, amt / pot < 0.5 ? "--close" : "--raise"]; }
+  if (amt >= f.stack - 0.01) return ["all-in", `${amt}bb`, "--raise"];
+  return [`raise 到 ${amt}bb`, "", "--raise"];
 }
 // "The Big Blind checked. You bet 2bb. The Big Blind raised to 7bb."
 function narrate(f, path, p) {
   const m = spotMeta(f), seats = [m.ip, m.oop], out = []; let actor = 1;
   for (const a of pathActs(path)) {
-    const w = a.split(" ")[0], me = actor === p, who = me ? "" : seatWho(seats[actor]) + " ";
-    if (w === "CHECK") out.push(`${who}${me ? "עשית" : "עשה"} צ'ק.`);
-    else if (w === "BET") out.push(`${who}${me ? "הימרת" : "הימר"} ${amtOf(a)}bb.`);
-    else if (w === "RAISE") out.push(`${who}${me ? "עשית" : "עשה"} רייז ל-${amtOf(a)}bb.`);
+    const w = a.split(" ")[0], me = actor === p, who = me ? "你" : seatWho(seats[actor]);
+    if (w === "CHECK") out.push(`${who} check。`);
+    else if (w === "BET") out.push(`${who} bet ${amtOf(a)}bb。`);
+    else if (w === "RAISE") out.push(`${who} raise 到 ${amtOf(a)}bb。`);
     actor = 1 - actor;
   }
   return out.join(" ");
@@ -863,7 +863,7 @@ function samplePost() {
 }
 function showPostLoading() {
   $("#table").innerHTML = `<div class="oval"></div>`;
-  $("#situation").textContent = postLoadError || "טוען פלופים…";
+  $("#situation").textContent = postLoadError || "正在加载 flop 数据…";
   $("#actionsWrap").hidden = true; $("#result").hidden = true; $("#tip").hidden = true; $("#reviewTag").hidden = true;
   if (postLoadError && !postLoading) return;
   topUpPool().then(r => { if (r !== "idle" && S.mode === "post" && (!spot || !spot.post)) nextSpot(); });
@@ -896,7 +896,7 @@ function rangeShares(f, node) {
 
 // plain-English name for two hole cards on a flop
 // noDraws: leave the draw words out (hand.js uses this on the river). DRAW_TAIL_RE matches the draw part of the result.
-const DRAW_TAIL_RE = /(^| עם )(פלאש דרו|סטרייט דרו אופן-אנדד|סטרייט דרו גאטשוט).*$/;
+const DRAW_TAIL_RE = /(^|，带 )(同花听牌|两头顺听牌|卡顺听牌).*$/;
 function describeHand(hole, board, noDraws) {
   const all = [...hole, ...board], R = c => c >> 2, S = c => c & 3;
   const rc = new Array(13).fill(0); all.forEach(c => rc[R(c)]++);
@@ -909,36 +909,36 @@ function describeHand(hole, board, noDraws) {
   const st = straightHigh(mask);
   const fl = sc.findIndex(n => n >= 5);
   const cnt = hole.map(c => rc[R(c)]);
-  if (fl >= 0) made = "פלאש";
-  else if (st >= 0 && (straightHigh(board.reduce((m, c) => m | 1 << R(c), 0)) < 0)) made = "סטרייט";
+  if (fl >= 0) made = "同花";
+  else if (st >= 0 && (straightHigh(board.reduce((m, c) => m | 1 << R(c), 0)) < 0)) made = "顺子";
   if (!made) {
-    if (cnt.includes(4)) made = "רביעייה";
-    else if (rc.filter(n => n >= 3).length && rc.filter(n => n >= 2).length >= 2) made = "פול האוס";
-    else if (h1 === h2 && rc[h1] === 3) made = `סט של ${P(h1)}`;
-    else if (cnt.includes(3)) made = `שלישייה של ${P(hole.map(R).find(r => rc[r] === 3))}`;
-    else if (h1 !== h2 && rc[h1] === 2 && rc[h2] === 2) made = "שני זוגות";
-    else if (h1 === h2 && h1 > br[0]) made = `אוברפייר (${P(h1)})`;
-    else if (h1 === h2) made = `זוג ביד מתחת לקלף הגבוה בבורד (${P(h1)})`;
+    if (cnt.includes(4)) made = "四条";
+    else if (rc.filter(n => n >= 3).length && rc.filter(n => n >= 2).length >= 2) made = "葫芦";
+    else if (h1 === h2 && rc[h1] === 3) made = `${P(h1)} set`;
+    else if (cnt.includes(3)) made = `三条 ${P(hole.map(R).find(r => rc[r] === 3))}`;
+    else if (h1 !== h2 && rc[h1] === 2 && rc[h2] === 2) made = "两对";
+    else if (h1 === h2 && h1 > br[0]) made = `超对（${P(h1)}）`;
+    else if (h1 === h2) made = `低于顶牌的口袋对（${P(h1)}）`;
     else {
       const pr = [h1, h2].find(r => rc[r] === 2);
       if (pr !== undefined) {
         const kick = pr === h1 ? h2 : h1;
-        made = pr === br[0] ? `טופ פייר (${P(pr)}) עם קיקר ${N(kick)}` : pr === br[1] ? `זוג שני (${P(pr)})` : `זוג תחתון (${P(pr)})`;
+        made = pr === br[0] ? `顶对（${P(pr)}）带 ${N(kick)} kicker` : pr === br[1] ? `第二对（${P(pr)}）` : `底对（${P(pr)}）`;
       }
     }
   }
   const draws = [];
-  if (fl < 0) { const s4 = sc.findIndex(n => n === 4); if (s4 >= 0 && heroSuit(s4)) draws.push("פלאש דרו"); }
+  if (fl < 0) { const s4 = sc.findIndex(n => n === 4); if (s4 >= 0 && heroSuit(s4)) draws.push("同花听牌"); }
   if (st < 0) {
     // ranks that would complete a straight; with 3 board cards any straight must use a hole card
     let outs = 0;
     for (let r = 0; r < 13; r++) if (!(mask & 1 << r) && straightHigh(mask | 1 << r) >= 0) outs++;
-    if (outs >= 2) draws.push("סטרייט דרו אופן-אנדד"); else if (outs === 1) draws.push("סטרייט דרו גאטשוט");
+    if (outs >= 2) draws.push("两头顺听牌"); else if (outs === 1) draws.push("卡顺听牌");
   }
-  if (!made && h1 > br[0] && h2 > br[0]) made = "שני אוברקארדים";
-  if (!made) made = draws.length ? null : `קלף גבוה ${N(h1)}, עדיין כלום`;
+  if (!made && h1 > br[0] && h2 > br[0]) made = "两张高牌";
+  if (!made) made = draws.length ? null : `${N(h1)} 高牌`;
   if (noDraws) return made || "";
-  return [made, draws.join(" ו")].filter(Boolean).join(" עם ");
+  return [made, draws.join("和")].filter(Boolean).join("，带 ");
 }
 function postTableHTML(f, path, combo) {
   const m = spotMeta(f), hero = f.n[path].p, hi = SEATS.indexOf(seatOf(f, hero)), c = streetCommits(path);
@@ -950,23 +950,23 @@ function postTableHTML(f, path, combo) {
     const slot = SLOTS[(i - hi + 6) % 6], isHero = i === hi, pl = s === m.ip ? 0 : s === m.oop ? 1 : -1, active = pl >= 0;
     const w = active ? last[pl] : null, aggr = w === "BET" || w === "RAISE";
     const state = isHero ? "hero" : active ? (aggr ? "opener" : "") : "folded";
-    const label = isHero ? "אתה" : !active ? "פולד" : w === "CHECK" ? "צ'ק" : w === "BET" ? "בט" : w === "RAISE" ? (checked[pl] ? "צ'ק-רייז" : "רייז") : "";
+    const label = isHero ? "你" : !active ? "fold" : w === "CHECK" ? "check" : w === "BET" ? "bet" : w === "RAISE" ? (checked[pl] ? "check-raise" : "raise") : "";
     html += `<div class="seat ${state}" style="left:${slot[0]}%;top:${slot[1]}%"><div class="disc"><b>${s}</b><small>${f.stack}bb</small></div><span class="st">${label}</span></div>`;
     if (s === "BTN") html += dealerHTML(slot);
     if (active && c[pl] > 0) { const p = chipPos(slot); html += `<div class="bet ${aggr ? "raise" : ""}" style="left:${p[0]}%;top:${p[1]}%"><i></i>${c[pl]}</div>`; }
   });
-  html += `<div class="pot post">קופה<b>${f.pot}bb</b></div>`;
+  html += `<div class="pot post">底池<b>${f.pot}bb</b></div>`;
   html += `<div class="board" dir="ltr">${boardCards(f.b).map(cardHTML).join("")}</div>`;
   html += `<div class="herocards post-hero" dir="ltr">${comboCards(combo).map(cardHTML).join("")}</div>`;
   return html;
 }
 function postTipHTML(f, path) {
   const m = spotMeta(f), p = f.n[path].p, kind = nodeKind(path), call = toCallAt(path, p), pot = potAt(f, path);
-  let h = `<p><b>אחרי הפלופ</b>: ${m.pre ? m.pre(f) : ""} ${narrate(f, path, p)}</p>`;
-  if (kind === "first") h += `<p>אתה פועל ראשון. עשית רייז לפני הפלופ, ולכן בט עכשיו הוא ${T("c-bet")}; צ'ק שומר על קופה קטנה.</p>`;
-  else if (kind === "vsCheck") h += `<p>בט עכשיו הוא ${T("c-bet")}. הימורים קטנים עובדים על בורדים יבשים, והימורים גדולים עם ידיים חזקות ועם ${T("draw")} טוב.</p>`;
-  else if (kind === "vsRaise" && pathActs(path).filter(a => a === "CHECK").length) h += `<p>${T("check-raise")} אומר לרוב יד חזקה או ${T("draw")} גדול. קול עולה עוד ${+call.toFixed(2)}bb.</p>`;
-  if (call > 0) h += `<p>${T("pot odds")}: צריך לנצח בערך ב-${Math.round(call / (pot + call) * 100)}% מהמקרים כדי שקול ישתלם.</p>`;
+  let h = `<p><b>Flop 后</b>：${m.pre ? m.pre(f) : ""} ${narrate(f, path, p)}</p>`;
+  if (kind === "first") h += `<p>你先行动。你是 preflop 加注者，因此现在 bet 叫 ${T("c-bet")}；check 可以控制底池。</p>`;
+  else if (kind === "vsCheck") h += `<p>现在 bet 叫 ${T("c-bet")}。小注适合干燥牌面，大注通常配合强牌和好 ${T("draw")}。</p>`;
+  else if (kind === "vsRaise" && pathActs(path).filter(a => a === "CHECK").length) h += `<p>${T("check-raise")} 通常代表强牌或大 ${T("draw")}。call 需要再补 ${+call.toFixed(2)}bb。</p>`;
+  if (call > 0) h += `<p>${T("pot odds")}：至少需要约 ${Math.round(call / (pot + call) * 100)}% 胜率，call 才划算。</p>`;
   return h;
 }
 function postRows(f, node, path, fr, chosen, ev) {
@@ -981,7 +981,7 @@ function postGridHTML(f, node, path, markKey) {
   const per = {};
   for (const [c, fr] of Object.entries(node.s)) if (weightOf(f, node.p, c) > 0) { const k = comboKey(c); (per[k] = per[k] || []).push(fr); }
   const colors = node.a.map(a => actLabel(a, f, path, node.p)[2]);
-  let h = '<div class="grid postgrid" dir="ltr" role="img" aria-label="האסטרטגיה של הסולבר לכל יד התחלתית">';
+  let h = '<div class="grid postgrid" dir="ltr" role="img" aria-label="每手起手牌的 solver 策略">';
   for (let r = 0; r < 13; r++) for (let c = 0; c < 13; c++) {
     const k = cellKey(r, c), list = per[k];
     if (!list) { h += `<div class="cell F out${k === markKey ? " mark" : ""}">${k}</div>`; continue; }
@@ -1024,17 +1024,17 @@ function postAnswer(i) {
   const top = fr.indexOf(Math.max(...fr)), topName = label(node.a[top]);
   $("#result").className = "result " + grade;
   $("#vIcon").textContent = grade === "good" ? "✓" : grade === "close" ? "≈" : "✕";
-  $("#vTitle").textContent = grade === "good" ? "נכון" : grade === "close" ? "בסדר" : "טעות";
+  $("#vTitle").textContent = grade === "good" ? "正确" : grade === "close" ? "还不错" : "失误";
   const loss = hasEv ? Math.max(...ev) - ev[i] : null;
-  kstats([{ big: `${fr[i]}%`, label: "באיזו תדירות משחק מושלם עושה את זה", tone: grade },
-    hasEv ? { big: loss < 0.005 ? "0bb" : `<span dir="ltr">−${loss.toFixed(2)}bb</span>`, label: loss < 0.005 ? "הפסד מול המהלך הטוב ביותר: אין" : "הפסד מול המהלך הטוב ביותר (0 הוא מושלם)", tone: loss <= EV_OK ? "good" : loss <= EV_CLOSE ? "close" : "bad" }
-      : { big: topName, label: `הבחירה של משחק מושלם · ${fr[top]}%` }]);
-  $("#vSub").textContent = grade === "good" && fr[i] < 90 ? "משחק מושלם מערבב כאן." : "";
-  $("#reason").innerHTML = postWhyDrill(f, node, path, top) + (ok ? "" : " תראה את היד הזאת שוב בקרוב.");
+  kstats([{ big: `${fr[i]}%`, label: "完美策略使用此动作的频率", tone: grade },
+    hasEv ? { big: loss < 0.005 ? "0bb" : `<span dir="ltr">−${loss.toFixed(2)}bb</span>`, label: loss < 0.005 ? "相比最佳动作的损失：无" : "相比最佳动作的 EV 损失（0 为完美）", tone: loss <= EV_OK ? "good" : loss <= EV_CLOSE ? "close" : "bad" }
+      : { big: topName, label: `完美策略首选 · ${fr[top]}%` }]);
+  $("#vSub").textContent = grade === "good" && fr[i] < 90 ? "完美策略在这里会混合打法。" : "";
+  $("#reason").innerHTML = postWhyDrill(f, node, path, top) + (ok ? "" : " 稍后你会再次遇到这手牌。");
   $("#strat").innerHTML = postRows(f, node, path, fr, i, hasEv ? ev : null);
   $("#evline").hidden = true; $("#evline").innerHTML = "";
   $("#fbChart").innerHTML = postGridHTML(f, node, path, spot.key);
-  $("#fbChart").hidden = true; $("#chartToggle").textContent = "להציג את הטבלה למצב הזה";
+  $("#fbChart").hidden = true; $("#chartToggle").textContent = "显示此场景的图表";
   $("#actionsWrap").hidden = true; $("#tip").hidden = true; $("#result").hidden = false;
   renderTop();
   $("#nextBtn").focus({ preventScroll: true });
@@ -1046,9 +1046,9 @@ function renderMath() {
   document.querySelectorAll("#mathSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === S.mathMode));
   const m = S.mathMode;
   $("#mathEq").hidden = m !== "eq"; $("#mathOdds").hidden = m !== "odds"; $("#mathDec").hidden = m !== "dec";
-  $("#mathTitle").textContent = { eq: "מי מנצח?", odds: "סיכויי קופה ואאוטים", dec: "קול או פולד?" }[m];
-  $("#mathSub").textContent = { eq: "שני השחקנים הולכים אול-אין עכשיו. נחשו באיזה אחוז מהמקרים היד שלכם מנצחת.", odds: "המספרים שמראים מתי קול משתלם.",
-    dec: "יש לכם דרו ומולכם הימור. האם המחיר משתלם?" }[m];
+  $("#mathTitle").textContent = { eq: "谁会赢？", odds: "pot odds 与 outs", dec: "call 还是 fold？" }[m];
+  $("#mathSub").textContent = { eq: "双方现在 all-in，猜猜你的牌赢下的概率是多少。", odds: "判断 call 是否划算的关键数字。",
+    dec: "你拿着听牌面对下注，当前价格划算吗？" }[m];
 }
 $("#mathSeg").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (!b) return; S.mathMode = b.dataset.m; save(); renderMath(); });
 
@@ -1073,36 +1073,36 @@ $("#eqCheck").onclick = () => {
   $("#eqSlider").disabled = true;
   $("#eqResult").className = "result " + (ok ? "good" : diff <= 8 ? "close" : "bad");
   $("#eqIcon").textContent = ok ? "✓" : diff <= 8 ? "≈" : "✕";
-  $("#eqTitle").textContent = `אתה מנצח ב-${Math.round(real)}% מהמקרים`;
-  $("#eqSub").textContent = ok ? `הניחוש שלך: ${guess}%. בול.` : `הניחוש שלך: ${guess}%. פספוס של ${Math.round(diff)}.`;
+  $("#eqTitle").textContent = `你的胜率是 ${Math.round(real)}%`;
+  $("#eqSub").textContent = ok ? `你的猜测：${guess}%，非常准确！` : `你的猜测：${guess}%，相差 ${Math.round(diff)}%。`;
   $("#eqBar").style.width = real + "%"; $("#eqMark").style.left = guess + "%";
   $("#eqCheck").hidden = true; $("#eqResult").hidden = false; $("#eqNext").focus({ preventScroll: true });
 };
 $("#eqNext").onclick = newEquity;
 
 // ===== Math as pictures: the cards, the outs in the deck, the price as a bar =====
-const mathCards = ex => `<div class="mcards"><div><small>היד שלך</small><div class="mrow" dir="ltr">${ex.hand.map(cardHTML).join("")}</div></div><div><small>בורד</small><div class="mrow" dir="ltr">${ex.board.map(cardHTML).join("")}</div></div></div>`;
+const mathCards = ex => `<div class="mcards"><div><small>你的手牌</small><div class="mrow" dir="ltr">${ex.hand.map(cardHTML).join("")}</div></div><div><small>公共牌</small><div class="mrow" dir="ltr">${ex.board.map(cardHTML).join("")}</div></div></div>`;
 // all 52 cards, one row per suit: outs lit, cards in sight crossed out
 function deckHTML(ex) {
   const out = new Set(ex.outs), seen = new Set([...ex.hand, ...ex.board]);
-  return `<div class="mdeck" aria-label="${ex.outs.length} אאוטים">` + [0, 1, 2, 3].map(su => `<div class="mdr ${SUIT_CLS[su]}" dir="ltr">` + [...RANKS].reverse().map(r => {
+  return `<div class="mdeck" aria-label="${ex.outs.length} 张 outs">` + [0, 1, 2, 3].map(su => `<div class="mdr ${SUIT_CLS[su]}" dir="ltr">` + [...RANKS].reverse().map(r => {
     const c = RANKS.indexOf(r) * 4 + su;
     return `<span class="${out.has(c) ? "out" : seen.has(c) ? "seen" : ""}">${r === "T" ? "10" : r}${SUIT_CH[su]}</span>`; }).join("") + "</div>").join("")
-    + `<small><i class="out"></i> ${ex.outs.length} אאוטים <i class="seen"></i> כבר גלויים</small></div>`;
+    + `<small><i class="out"></i> ${ex.outs.length} 张 outs <i class="seen"></i> 已出现</small></div>`;
 }
 // the price: your call against everything you can win, as one bar; hit = your chance, as a marker
 function priceBar(bet, pot, hit) {
   const total = pot + 2 * bet, need = bet / total * 100;
   return `<div class="mprice"><div class="mpbar"><i class="you" style="width:${need}%"></i><i class="win" style="width:${100 - need}%"></i>${hit !== undefined ? `<b class="hit" style="left:${Math.min(hit, 100)}%"></b>` : ""}</div>`
-    + `<small><span><i class="you"></i> הקול שלך ${bet}bb</span><span><i class="win"></i> הקופה + ההימור שלו ${Math.round((pot + bet) * 10) / 10}bb</span>${hit !== undefined ? `<span><b class="hit"></b> הסיכוי לפגוע ${Math.round(hit)}%</span>` : ""}</small></div>`;
+    + `<small><span><i class="you"></i> 你的 call ${bet}bb</span><span><i class="win"></i> 底池 + 对手下注 ${Math.round((pot + bet) * 10) / 10}bb</span>${hit !== undefined ? `<span><b class="hit"></b> 中牌概率 ${Math.round(hit)}%</span>` : ""}</small></div>`;
 }
 
-// a bet size as a number: "½ קופה", "⅔ קופה", "קופה ×1", "קופה ×1.5"
+// a bet size as a number: "½ 底池", "⅔ 底池", "1× 底池", "1.5× 底池"
 const SIZE_FRAC = { 0.25: "¼", 0.33: "⅓", 0.5: "½", 0.66: "⅔", 0.75: "¾" };
-const sizeTxt = f => SIZE_FRAC[f] ? SIZE_FRAC[f] + " קופה" : `קופה ×${f}`;
+const sizeTxt = f => SIZE_FRAC[f] ? SIZE_FRAC[f] + " 底池" : `${f}× 底池`;
 // the price table: bet size → how often a call must win. "on" marks the row of this question.
 function priceTableHTML(on) {
-  return `<div class="ptable" aria-label="המחיר של קול לפי גודל ההימור">` + [[0.25, "¼ קופה"], [0.33, "⅓"], [0.5, "½"], [0.66, "⅔"], [0.75, "¾"], [1, "קופה ×1"]]
+  return `<div class="ptable" aria-label="不同下注尺度的 call 赔率">` + [[0.25, "¼ 底池"], [0.33, "⅓"], [0.5, "½"], [0.66, "⅔"], [0.75, "¾"], [1, "1× 底池"]]
     .map(([f, l]) => `<span${f === on ? ' class="on"' : ""}><b>${l}</b>${PRICE(f)}%</span>`).join("") + `</div>`;
 }
 
@@ -1112,8 +1112,8 @@ function newOdds() {
   oq = freshQuestion(oddsQuestion, S.mathMem); oDone = false;
   if (oq.type === "outs") oq.ex = outsExample(oq.outs, oq.flop ? 2 : 1);
   $("#oQ").innerHTML = oq.type === "pot"
-    ? `קופה: <b>${oq.pot}bb</b><br>היריב מהמר <b>${sizeTxt(oq.frac)}</b>: ${oq.bet}bb.<br>באיזה אחוז מהמקרים חייבים לנצח כדי שקול ישתלם?`
-    : `${mathCards(oq.ex)}יש לך ${oq.label}: <b>${oq.outs} ${T("outs")}</b>.<br>${oq.flop ? "עוד שני קלפים יבואו." : "עוד קלף אחד יבוא."}<br>מה הסיכוי שלך לפגוע?`;
+    ? `底池：<b>${oq.pot}bb</b><br>对手下注 <b>${sizeTxt(oq.frac)}</b>：${oq.bet}bb。<br>你至少需要多少胜率，call 才划算？`
+    : `${mathCards(oq.ex)}你是 ${oq.label}：<b>${oq.outs} ${T("outs")}</b>。<br>${oq.flop ? "还会发出两张牌。" : "还会发出一张牌。"}<br>你中牌的概率大约是多少？`;
   $("#oOpts").innerHTML = oq.options.map(o => `<button class="opt" data-v="${o}">${o}%</button>`).join("");
   $("#oResult").hidden = true;
 }
@@ -1123,15 +1123,15 @@ $("#oOpts").addEventListener("click", e => {
   [...$("#oOpts").children].forEach(x => { if (+x.dataset.v === oq.answer) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); x.disabled = true; });
   $("#oResult").className = "result " + (ok ? "good" : "bad");
   $("#oIcon").textContent = ok ? "✓" : "✕";
-  $("#oTitle").textContent = ok ? "נכון" : `זה ${oq.answer}%`;
+  $("#oTitle").textContent = ok ? "正确" : `正确答案是 ${oq.answer}%`;
   if (oq.type === "pot") {
     const total = Math.round((oq.pot + oq.bet * 2) * 10) / 10;
-    $("#oSub").textContent = "כדאי לזכור לפי גודל ההימור:";
+    $("#oSub").textContent = "按常见下注尺度记忆：";
     $("#oWhy").innerHTML = priceBar(oq.bet, oq.pot) + priceTableHTML(oq.frac <= 1 ? oq.frac : null)
-      + `הימור של ${sizeTxt(oq.frac)} דורש <b>${oq.answer}%</b> (<span dir="ltr">${oq.bet} ÷ ${total}</span>, בלי קשר לגודל הקופה). אם אתה מנצח בתדירות גבוהה מזה, עושים קול.`;
+      + `${sizeTxt(oq.frac)}的下注需要 <b>${oq.answer}%</b>（<span dir="ltr">${oq.bet} ÷ ${total}</span>，与底池绝对大小无关）。胜率高于此值即可 call。`;
   } else {
-    $("#oSub").textContent = "דרך מהירה לחשב:";
-    $("#oWhy").innerHTML = deckHTML(oq.ex) + `${oq.outs} אאוטים: <span dir="ltr">${oq.outs} × ${oq.flop ? 4 : 2} = ${oq.rule}%</span>. המספר המדויק הוא ${oq.answer}%. קרוב מספיק לשולחן.`;
+    $("#oSub").textContent = "快速心算方法：";
+    $("#oWhy").innerHTML = deckHTML(oq.ex) + `${oq.outs} 张 outs：<span dir="ltr">${oq.outs} × ${oq.flop ? 4 : 2} = ${oq.rule}%</span>。精确值为 ${oq.answer}%，牌桌上已经足够准确。`;
   }
   $("#oResult").hidden = false; $("#oNext").focus({ preventScroll: true });
 });
@@ -1142,9 +1142,9 @@ let dq = null, dDone = false;
 function newDecision() {
   dq = freshQuestion(decisionQuestion, S.mathMem); dDone = false;
   dq.ex = outsExample(dq.outs, dq.street === "turn" ? 1 : 2);
-  const when = dq.allin ? "היריב הלך <b>אול-אין</b>, ולכן תראה גם את הטרן וגם את הריבר."
-    : dq.street === "flop" ? "על ה<b>פלופ</b>. תראה עוד קלף אחד לפני ההימור הבא." : "על ה<b>טרן</b>. עוד קלף אחד יבוא.";
-  $("#dQ").innerHTML = `${mathCards(dq.ex)}קופה: <b>${dq.pot}bb</b><br>היריב מהמר <b>${sizeTxt(dq.frac)}</b>: ${dq.bet}bb.<br>יש לך ${dq.label}: <b>${dq.outs} ${T("outs")}</b>.<br>${when}`;
+  const when = dq.allin ? "对手已 <b>all-in</b>，你将同时看到 turn 和 river。"
+    : dq.street === "flop" ? "目前在 <b>flop</b>，下次下注前只会发出一张牌。" : "目前在 <b>turn</b>，只剩最后一张牌。";
+  $("#dQ").innerHTML = `${mathCards(dq.ex)}底池：<b>${dq.pot}bb</b><br>对手下注 <b>${sizeTxt(dq.frac)}</b>：${dq.bet}bb。<br>你是 ${dq.label}：<b>${dq.outs} ${T("outs")}</b>。<br>${when}`;
   [...$("#dOpts").children].forEach(x => { x.classList.remove("right", "wrong"); x.disabled = false; });
   $("#dResult").hidden = true;
 }
@@ -1154,30 +1154,30 @@ $("#dOpts").addEventListener("click", e => {
   [...$("#dOpts").children].forEach(x => { if (x.dataset.v === dq.answer) x.classList.add("right"); else if (x === b) x.classList.add("wrong"); x.disabled = true; });
   $("#dResult").className = "result " + (ok ? "good" : "bad");
   $("#dIcon").textContent = ok ? "✓" : "✕";
-  $("#dTitle").textContent = (ok ? "נכון: " : "עדיף: ") + (dq.answer === "call" ? "קול" : "פולד");
-  $("#dSub").textContent = "הסיכוי לפגוע מול המחיר:";
+  $("#dTitle").textContent = (ok ? "正确：" : "更推荐：") + dq.answer;
+  $("#dSub").textContent = "中牌概率 vs 底池赔率：";
   const total = Math.round((dq.pot + dq.bet * 2) * 10) / 10;
-  $("#dWhy").innerHTML = priceBar(dq.bet, dq.pot, dq.rule) + priceTableHTML(dq.frac) + deckHTML(dq.ex) + `צריך: הימור של ${sizeTxt(dq.frac)} ← <b>${dq.need}%</b> (<span dir="ltr">${dq.bet} ÷ ${total}</span>).<br>`
-    + `פוגעים: ${dq.outs} אאוטים, <span dir="ltr">${dq.outs} × ${dq.allin ? 4 : 2} ≈ <b>${dq.rule}%</b></span> (בדיוק ${dq.hit}%).<br>`
-    + (dq.answer === "call" ? `אתה פוגע בתדירות גבוהה מהנדרש, ולכן הקול משתלם.` : `אתה פוגע בתדירות נמוכה מהנדרש, ולכן הקול מפסיד כסף.`)
-    + (!dq.allin && dq.street === "flop" ? `<br>הכפלה ב-4 נכונה רק כשבטוח שתראה את שני הקלפים. כאן עוד הימור יכול לבוא על הטרן, ולכן משתמשים בהכפלה ב-2.` : "");
+  $("#dWhy").innerHTML = priceBar(dq.bet, dq.pot, dq.rule) + priceTableHTML(dq.frac) + deckHTML(dq.ex) + `需要：${sizeTxt(dq.frac)}下注 → <b>${dq.need}%</b>（<span dir="ltr">${dq.bet} ÷ ${total}</span>）。<br>`
+    + `实际：${dq.outs} 张 outs，<span dir="ltr">${dq.outs} × ${dq.allin ? 4 : 2} ≈ <b>${dq.rule}%</b></span>（精确 ${dq.hit}%）。<br>`
+    + (dq.answer === "call" ? `中牌概率高于所需胜率，因此 call 盈利。` : `中牌概率低于所需胜率，因此 call 长期亏损。`)
+    + (!dq.allin && dq.street === "flop" ? `<br>只有确定能看到两张牌时才乘 4；这里 turn 可能还有下注，因此乘 2。` : "");
   $("#dResult").hidden = false; $("#dNext").focus({ preventScroll: true });
 });
 $("#dNext").onclick = newDecision;
 
 // ===== Charts =====
 function renderCharts() {
-  if (PRE_SOLVED) $("#chartSource").textContent = `שני סוגי הטבלאות הראשונים מגיעים מפתרון פריפלופ (GTOpen, ${PRE_DATA.meta.players}-max, ${PRE_DATA.meta.stack}bb, ${PRE_DATA.meta.rake_pct ? "רייק " + PRE_DATA.meta.rake_pct + "%" : "בלי רייק"}). תא עם שני צבעים הוא יד שהסולבר מערבב, או כזו שההבדל בין שני מהלכים קטן כל כך ששניהם בסדר.`;
+  if (PRE_SOLVED) $("#chartSource").textContent = `前两类图表来自 preflop solver（GTOpen，${PRE_DATA.meta.players}-max，${PRE_DATA.meta.stack}bb，${PRE_DATA.meta.rake_pct ? PRE_DATA.meta.rake_pct + "% 抽水" : "无抽水"}）。双色格子表示 solver 在混合使用两种动作，或两者收益差距极小。`;
   document.querySelectorAll("#chartSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === S.chartMode));
   if (S.chartMode === "pf") {
     const c = (g, v, l, on) => `<button class="chip ${on ? "on" : ""}" data-g="${g}" data-p="${v}" aria-pressed="${on}">${l}</button>`;
-    $("#chartChips").innerHTML = c("chartPf", "push", "SB אול-אין", S.chartPf === "push") + c("chartPf", "call", "BB קול", S.chartPf === "call")
+    $("#chartChips").innerHTML = c("chartPf", "push", "SB all-in", S.chartPf === "push") + c("chartPf", "call", "BB call", S.chartPf === "call")
       + PF_STACKS.map(x => c("chartStack", x, x + "bb", S.chartStack === x)).join("");
     $("#chartGrid").innerHTML = pfGridHTML(S.chartPf, S.chartStack);
     $("#chartLegend").outerHTML = legendHTML("pf", S.chartPf).replace('<div class="legend">', '<div class="legend" id="chartLegend">');
     $("#chartInfo").textContent = S.chartPf === "push"
-      ? `סמול בליינד עם ${S.chartStack}bb, כולם עשו פולד: הולכים אול-אין עם בערך ${Math.round(pfPct("push", S.chartStack))}% מהידיים.`
-      : `ביג בליינד עם ${S.chartStack}bb, מול אול-אין של הסמול בליינד: עושים קול עם בערך ${Math.round(pfPct("call", S.chartStack))}% מהידיים.`;
+      ? `SB 持有 ${S.chartStack}bb 且前面全 fold：用约 ${Math.round(pfPct("push", S.chartStack))}% 的手牌 all-in。`
+      : `BB 持有 ${S.chartStack}bb 面对 SB all-in：用约 ${Math.round(pfPct("call", S.chartStack))}% 的手牌 call。`;
     return;
   }
   const vs = S.chartMode === "vs";
@@ -1185,8 +1185,8 @@ function renderCharts() {
   $("#chartChips").innerHTML = list.map(p => `<button class="chip ${cur === p ? "on" : ""}" data-p="${p}" aria-pressed="${cur === p}">${vs ? spotLabel(p) : p}</button>`).join("");
   $("#chartGrid").innerHTML = vs ? gridHTML(VS[cur].hero, null, cur) : gridHTML(cur);
   $("#chartLegend").outerHTML = legendHTML(vs ? "vs" : "rfi", vs ? cur : limpsFrom(cur) ? "limp" : "").replace('<div class="legend">', '<div class="legend" id="chartLegend">');
-  if (vs) { const st = vsStats(cur); $("#chartInfo").textContent = isRe(cur) || isRe4(cur) ? vsReason(cur) : VS_REASON[cur] ? `${VS_REASON[cur]} אתה עושה 3-בט בערך ב-${Math.round(st.three)}% מהידיים וקול בערך ב-${Math.round(st.call)}%.` : vsReason(cur); }
-  else { $("#chartInfo").textContent = `${cur}: ${SEAT_TIP[cur]} אתה פותח בערך ${Math.round(rangeStats(cur).pct)}% מהידיים.`; }
+  if (vs) { const st = vsStats(cur); $("#chartInfo").textContent = isRe(cur) || isRe4(cur) ? vsReason(cur) : VS_REASON[cur] ? `${VS_REASON[cur]} 你约用 ${Math.round(st.three)}% 3-bet，约用 ${Math.round(st.call)}% call。` : vsReason(cur); }
+  else { $("#chartInfo").textContent = `${cur}：${SEAT_TIP[cur]} 你约 open ${Math.round(rangeStats(cur).pct)}% 的手牌。`; }
 }
 $("#chartChips").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b) return;
   if (b.dataset.g === "chartPf") { S.chartPf = b.dataset.p; save(); renderCharts(); return; }
@@ -1204,24 +1204,24 @@ function resetPaint() { paint = {}; ALL_KEYS.forEach(k => paint[k] = "F"); check
 function renderBuild() {
   document.querySelectorAll("#buildSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === S.buildMode));
   const vs = S.buildMode === "vs", cur = bId();
-  $("#buildChips").innerHTML = `<span>מצב:</span>` + (vs ? openIds() : POSITIONS).map(p =>
+  $("#buildChips").innerHTML = `<span>场景：</span>` + (vs ? openIds() : POSITIONS).map(p =>
     `<button class="chip ${cur === p ? "on" : ""}" data-p="${p}" aria-pressed="${cur === p}">${vs ? spotLabel(p) : p}</button>`).join("");
-  const bs = vs ? [["3", "3-בט", "r"], ["C", "קול", "c"], ["F", "פולד", "f"]]
-    : [["R", "רייז", "r"]].concat(limpsFrom(S.buildPos) ? [["L", "לימפ", "c"]] : []).concat([["F", "פולד", "f"]]);
+  const bs = vs ? [["3", "3-bet", "r"], ["C", "call", "c"], ["F", "fold", "f"]]
+    : [["R", "raise", "r"]].concat(limpsFrom(S.buildPos) ? [["L", "limp", "c"]] : []).concat([["F", "fold", "f"]]);
   if (!bs.some(b => b[0] === brush)) brush = bs[0][0];
-  $("#brushes").innerHTML = `<span class="note" style="margin:0">מברשת:</span>` + bs.map(([a, l, c]) => `<button class="brush ${c}" data-b="${a}" aria-pressed="${brush === a}">${l}</button>`).join("");
+  $("#brushes").innerHTML = `<span class="note" style="margin:0">画笔：</span>` + bs.map(([a, l, c]) => `<button class="brush ${c}" data-b="${a}" aria-pressed="${brush === a}">${l}</button>`).join("");
   drawBuildGrid();
   $("#buildLegend").innerHTML = legendHTML(vs ? "vs" : "rfi", !vs && limpsFrom(S.buildPos) ? "limp" : "");
 }
 function drawBuildGrid() {
-  let h = `<div class="grid paint" id="paintGrid" dir="ltr" role="grid" aria-label="גע או גרור כדי לצבוע ידיים. במקלדת: החיצים מזיזים, רווח צובע במברשת הנוכחית">`;
+  let h = `<div class="grid paint" id="paintGrid" dir="ltr" role="grid" aria-label="点击或拖动标记手牌。键盘：方向键移动，空格键用当前画笔标记">`;
   ALL_KEYS.forEach(k => {
     const truth = bTruth(k);
     const a = showingAnswer ? truth : paint[k];
     const cls = showingAnswer ? bCls(truth) : S.buildMode === "vs" ? "v" + a : a;
     const wrong = checked && !showingAnswer && !truth.includes(paint[k]);
-    const name = S.buildMode === "vs" ? ({ "3": "3-בט", C: "קול", F: "פולד" })[a] || "מעורב" : ({ R: "רייז", F: "פולד", L: "לימפ", RF: "רייז או פולד" })[a];
-    h += `<div class="cell ${cls}${wrong ? " wrong" : ""}" data-k="${k}" role="gridcell" tabindex="${k === focusKey ? 0 : -1}" aria-label="${k}: ${name}${wrong ? ", שגוי" : ""}">${k}</div>`;
+    const name = S.buildMode === "vs" ? ({ "3": "3-bet", C: "call", F: "fold" })[a] || "混合" : ({ R: "raise", F: "fold", L: "limp", RF: "raise 或 fold" })[a];
+    h += `<div class="cell ${cls}${wrong ? " wrong" : ""}" data-k="${k}" role="gridcell" tabindex="${k === focusKey ? 0 : -1}" aria-label="${k}: ${name}${wrong ? ", 错误" : ""}">${k}</div>`;
   });
   const hadFocus = document.activeElement && document.activeElement.closest && document.activeElement.closest("#paintGrid");
   $("#buildGrid").innerHTML = h + "</div>";
@@ -1276,19 +1276,19 @@ $("#bCheck").onclick = () => {
   const id = bId(); S.buildBest[id] = Math.max(S.buildBest[id] || 0, score); save();
   $("#buildResult").className = "result " + (score >= 85 ? "good" : score >= 65 ? "close" : "bad");
   $("#bIcon").textContent = score >= 85 ? "✓" : score >= 65 ? "≈" : "✕";
-  $("#bTitle").textContent = `${score}% נכון`;
-  $("#bSub").textContent = `השיא שלך: ${S.buildBest[id]}%`;
+  $("#bTitle").textContent = `正确率 ${score}%`;
+  $("#bSub").textContent = `历史最高：${S.buildBest[id]}%`;
   const parts = [];
-  if (missing) parts.push(missing > 1 ? `חסרות ${missing} ידיים שצריך לשחק` : "חסרה יד אחת שצריך לשחק");
-  if (extra) parts.push(extra > 1 ? `${extra} ידיים חלשות מדי לשחק` : "יד אחת חלשה מדי לשחק");
-  if (wrongAct) parts.push(wrongAct > 1 ? `${wrongAct} ידיים עם פעולה שגויה` : "יד אחת עם פעולה שגויה");
-  $("#bWhy").textContent = parts.length ? parts.join(", ") + ". תאים שגויים מסומנים בפסים." : "מושלם. כל הידיים נכונות.";
-  $("#bAnswer").textContent = "להציג את התשובה הנכונה";
+  if (missing) parts.push(`漏选了 ${missing} 手应该玩的牌`);
+  if (extra) parts.push(`多选了 ${extra} 手太弱的牌`);
+  if (wrongAct) parts.push(`有 ${wrongAct} 手牌选错了动作`);
+  $("#bWhy").textContent = parts.length ? parts.join("，") + "。错误的格子已用斜线标出。" : "完美！所有手牌都正确。";
+  $("#bAnswer").textContent = "显示正确答案";
   $("#buildResult").hidden = false;
 };
 $("#bAnswer").onclick = () => {
   showingAnswer = !showingAnswer; drawBuildGrid();
-  $("#bAnswer").textContent = showingAnswer ? "חזרה לריינג' שלי" : "להציג את התשובה הנכונה";
+  $("#bAnswer").textContent = showingAnswer ? "返回我的 range" : "显示正确答案";
 };
 
 // ===== Progress =====
@@ -1299,19 +1299,19 @@ function bars(entries) {
 }
 function renderStats() {
   const st = S.stats;
-  const tile = (n, b) => `<div class="tile"><span>${n}</span><b>${pct(b) === null ? "–" : pct(b) + "%"}</b><small>${b.n} בוצעו</small></div>`;
-  $("#tiles").innerHTML = tile("אימון", st.pre) + tile("מי מנצח", st.eq) + tile("סיכויי קופה", st.odds) + tile("קול או פולד", st.dec)
-    + `<div class="tile"><span>רצף יומי</span><b>${S.daily.streak}</b><small>שיא ${S.daily.best}</small></div>`;
+  const tile = (n, b) => `<div class="tile"><span>${n}</span><b>${pct(b) === null ? "–" : pct(b) + "%"}</b><small>已完成 ${b.n}</small></div>`;
+  $("#tiles").innerHTML = tile("训练", st.pre) + tile("胜率估算", st.eq) + tile("pot odds", st.odds) + tile("call 或 fold", st.dec)
+    + `<div class="tile"><span>每日连胜</span><b>${S.daily.streak}</b><small>最高 ${S.daily.best}</small></div>`;
   $("#pfBars").innerHTML = bars(PF_STACKS.map(x => [x + "bb", st.pf[x]]));
   $("#postStats").hidden = !HAS_POST;
   const postKeys = [...new Set(POST_LIST.flatMap(x => x.k.map(k => `${x.s}:${k}`)))].sort();
   $("#postBars").innerHTML = bars(postKeys.map(x => [postStatName(x), st.post[x] || { n: 0, c: 0 }]));
   const hs = st.handStreet || {};
   $("#handStats").hidden = !(st.hand && st.hand.n) && !(window.FH && FH.index);
-  $("#handBars").innerHTML = bars([["פלופ", hs.flop], ["טרן", hs.turn], ["ריבר", hs.river]].map(([n, b]) => [n, b || { n: 0, c: 0 }]));
+  $("#handBars").innerHTML = bars([["Flop", hs.flop], ["Turn", hs.turn], ["River", hs.river]].map(([n, b]) => [n, b || { n: 0, c: 0 }]));
   const bb = Object.entries(S.buildBest);
   $("#buildBars").innerHTML = bb.length ? bb.map(([id, v]) => `<div class="bar"><span>${id.includes("_vs_") ? spotLabel(id) : id}</span><div class="track"><div class="fill" style="width:${v}%"></div></div><b>${v}%</b></div>`).join("")
-    : `<p class="note" style="margin:0">עוד לא ניסית. אפשר להתחיל בלשונית הבנייה.</p>`;
+    : `<p class="note" style="margin:0">还没有尝试过，可以去“构建”标签页开始。</p>`;
   $("#posBars").innerHTML = bars(POSITIONS.map(p => [p, st.pos[p]]));
   $("#vsBars").innerHTML = bars(VS_SPOTS.map(x => [spotLabel(x.id), st.vs[x.id]]));
   const miss = Object.entries(st.miss).sort((a, b) => b[1] - a[1]).slice(0, 8);
@@ -1321,18 +1321,18 @@ function renderStats() {
       const ci = p.indexOf(":"), fi = +p.slice(4, ci), path = p.slice(ci + 1), x = POST_LIST[fi];
       if (!x) return "";
       const f = POST[fi], node = f && f.n[path], fr = node && node.s[h];
-      const best = fr ? ` <span>הכי טוב: ${actLabel(node.a[fr.indexOf(Math.max(...fr))], f, path, node.p)[0]}</span>` : "";
-      return `<li><b dir="ltr">${comboCards(h).map(c => RANKS[c >> 2] + SUIT_CH[c & 3]).join("")}</b> על <span dir="ltr">${x.b.replace(/(..)(?=.)/g, "$1 ")}</span>, ${(POST_SPOTS[x.s] || { name: x.s }).name}, ${KIND_NAME[nodeKind(path)]}${best}<em>${n}×</em></li>`;
+      const best = fr ? ` <span>最佳：${actLabel(node.a[fr.indexOf(Math.max(...fr))], f, path, node.p)[0]}</span>` : "";
+      return `<li><b dir="ltr">${comboCards(h).map(c => RANKS[c >> 2] + SUIT_CH[c & 3]).join("")}</b> 在 <span dir="ltr">${x.b.replace(/(..)(?=.)/g, "$1 ")}</span>，${(POST_SPOTS[x.s] || { name: x.s }).name}，${KIND_NAME[nodeKind(path)]}${best}<em>${n}×</em></li>`;
     }
     if (p.startsWith("PF")) {
       const role = p.slice(2, 6), stk = +p.slice(6), ev = pfEV(role, stk, h);
-      return `<li><b>${h}</b> ${stk}bb ${role === "push" ? "SB" : "BB"} <span>הכי טוב: ${Math.abs(ev) < PF_CLOSE ? "שניהם" : ev > 0 ? (role === "push" ? "אול-אין" : "קול") : "פולד"}</span><em>${n}×</em></li>`;
+      return `<li><b>${h}</b> ${stk}bb ${role === "push" ? "SB" : "BB"} <span>最佳：${Math.abs(ev) < PF_CLOSE ? "均可" : ev > 0 ? (role === "push" ? "all-in" : "call") : "fold"}</span><em>${n}×</em></li>`;
     }
-    const best = vs ? vsAction(p, h).split("").map(x => ({ "3": reName(p), C: "קול", F: "פולד" })[x]).join(" או ") : ({ R: "רייז", M: "רייז או פולד", F: "פולד" })[actionOf(p, h)];
-    return `<li><b>${h}</b> ${vs ? spotLabel(p) : "מ-" + p} <span>הכי טוב: ${best}</span><em>${n}×</em></li>`;
-  }).join("") : `<li class="empty">אין טעויות עדיין. אפשר להתחיל בלשונית האימון.</li>`;
+    const best = vs ? vsAction(p, h).split("").map(x => ({ "3": reName(p), C: "call", F: "fold" })[x]).join(" 或 ") : ({ R: "raise", M: "raise 或 fold", F: "fold" })[actionOf(p, h)];
+    return `<li><b>${h}</b> ${vs ? spotLabel(p) : p + " 位"} <span>最佳：${best}</span><em>${n}×</em></li>`;
+  }).join("") : `<li class="empty">还没有错题，可以去“训练”标签页开始。</li>`;
 }
-$("#resetBtn").onclick = () => { if (!confirm("לאפס את כל ההתקדמות?")) return; S.stats = freshStats(); save(); renderStats(); };
+$("#resetBtn").onclick = () => { if (!confirm("确定要重置全部进度吗？")) return; S.stats = freshStats(); save(); renderStats(); };
 
 // ===== Routing, keys, theme =====
 const VIEWS = ["train", "build", "math", "learn", "charts", "stats"];

@@ -4,14 +4,14 @@
 // (a short run of the stage before) opens them, and every drill stays open under "All drills".
 // A passed stage is never un-passed.
 var PATH = [
-  { id: "open", name: "פתיחה כשכולם עשו פולד", lessons: ["basics", "raise-first", "position"], drill: "rfi", window: 30, bar: 0.85 },
-  { id: "vs-raise", name: "מול רייז", lessons: ["three-or-fold", "mixing"], drill: "vs", window: 30, bar: 0.8 },
-  { id: "odds", name: "חישוב: סיכויי קופה", lessons: ["pot-odds", "quick-math", "ev"], drill: "math", window: 20, bar: 0.8 },
-  { id: "vs-3bet", name: "מול 3-בט", lessons: ["facing-3bet"], drill: "vs3", window: 30, bar: 0.8 },
-  { id: "cbet", name: "אחרי הפלופ: להמר ראשון", lessons: ["cbet", "bet-size", "value-sizing", "which-hands", "textures"], hand: "cbet-k73", drill: "post", kinds: ["first", "vsCheck"], window: 30, bar: 0.75 },
-  { id: "defend", name: "אחרי הפלופ: מול הימור", lessons: ["defend", "check-raise", "three-bet-pots"], hand: "defend-k73", drill: "post", kinds: ["vsBet"], window: 30, bar: 0.75 },
-  { id: "full", name: "יד שלמה", lessons: ["turn-cards", "full-hand", "slowplay", "weak-players"], drill: "hand", window: 10, bar: 0.6 },
-  { id: "short", name: "סטאקים קצרים (טורנירים)", lessons: ["push-fold"], drill: "pf", window: 30, bar: 0.85 },
+  { id: "open", name: "前面全 fold 时 open", lessons: ["basics", "raise-first", "position"], drill: "rfi", window: 30, bar: 0.85 },
+  { id: "vs-raise", name: "面对 raise", lessons: ["three-or-fold", "mixing"], drill: "vs", window: 30, bar: 0.8 },
+  { id: "odds", name: "计算：pot odds", lessons: ["pot-odds", "quick-math", "ev"], drill: "math", window: 20, bar: 0.8 },
+  { id: "vs-3bet", name: "面对 3-bet", lessons: ["facing-3bet"], drill: "vs3", window: 30, bar: 0.8 },
+  { id: "cbet", name: "Flop 后：率先下注", lessons: ["cbet", "bet-size", "value-sizing", "which-hands", "textures"], hand: "cbet-k73", drill: "post", kinds: ["first", "vsCheck"], window: 30, bar: 0.75 },
+  { id: "defend", name: "Flop 后：面对下注", lessons: ["defend", "check-raise", "three-bet-pots"], hand: "defend-k73", drill: "post", kinds: ["vsBet"], window: 30, bar: 0.75 },
+  { id: "full", name: "完整手牌", lessons: ["turn-cards", "full-hand", "slowplay", "weak-players"], drill: "hand", window: 10, bar: 0.6 },
+  { id: "short", name: "短筹码（锦标赛）", lessons: ["push-fold"], drill: "pf", window: 30, bar: 0.85 },
 ];
 const PATH_DAILY = 30, PATH_WARMUP = 5;
 

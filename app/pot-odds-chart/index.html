@@ -1,25 +1,25 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="zh-CN" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>חישוב סיכויים בפוקר: טבלת סיכויי קופה לפי הימור</title>
-<meta name="description" content="איך מחשבים סיכויים בפוקר: טבלת סיכויי קופה (pot odds) עם האקוויטי הנדרש לכל גודל הימור, מ-¼ קופה (17%) עד קופה (33%), נוסחה ודוגמאות.">
+<title>pot odds 表：不同下注尺度需要多少胜率</title>
+<meta name="description" content="pot odds 对照表：从 ¼ 底池 (17%) 到满池 (33%) 的所需胜率、MDF、公式与例题。">
 <link rel="canonical" href="https://rlpoker.org/pot-odds-chart/">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
-<meta name="author" content="רז הדס">
+<meta name="author" content="Raz Hadas">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RangeLab">
-<meta property="og:locale" content="he_IL">
-<meta property="og:title" content="חישוב סיכויים בפוקר: טבלת סיכויי קופה לפי הימור">
-<meta property="og:description" content="איך מחשבים סיכויים בפוקר: טבלת סיכויי קופה (pot odds) עם האקוויטי הנדרש לכל גודל הימור, מ-¼ קופה (17%) עד קופה (33%), נוסחה ודוגמאות.">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="pot odds 表：不同下注尺度需要多少胜率">
+<meta property="og:description" content="pot odds 对照表：从 ¼ 底池 (17%) 到满池 (33%) 的所需胜率、MDF、公式与例题。">
 <meta property="og:url" content="https://rlpoker.org/pot-odds-chart/">
 <meta property="og:image" content="https://rlpoker.org/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="חישוב סיכויים בפוקר: טבלת סיכויי קופה לפי הימור">
-<meta name="twitter:description" content="איך מחשבים סיכויים בפוקר: טבלת סיכויי קופה (pot odds) עם האקוויטי הנדרש לכל גודל הימור, מ-¼ קופה (17%) עד קופה (33%), נוסחה ודוגמאות.">
+<meta name="twitter:title" content="pot odds 表：不同下注尺度需要多少胜率">
+<meta name="twitter:description" content="pot odds 对照表：从 ¼ 底池 (17%) 到满池 (33%) 的所需胜率、MDF、公式与例题。">
 <meta name="twitter:image" content="https://rlpoker.org/og-image.jpg">
 <meta name="theme-color" content="#0f4a42">
 <link rel="icon" href="../icon-192.png">
@@ -35,7 +35,7 @@
    "name": "RangeLab",
    "alternateName": "RangeLab Poker",
    "url": "https://rlpoker.org/",
-   "description": "RangeLab הוא מאמן פוקר חינמי בעברית ובקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6: טבלאות פריפלופ מסולבר, אול-אין או פולד, סיכויי קופה ואאוטים, ושיעורים קצרים למתחילים. בלי הרשמה ובלי פרסומות, ועובד בטלפון.",
+   "description": "RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器：包含 solver preflop range 图表、push/fold、pot odds 与 outs，以及简短的新手课程。无注册、无广告、支持手机。",
    "logo": "https://rlpoker.org/icon-512.png",
    "sameAs": [
     "https://www.youtube.com/@RangeLabPoker",
@@ -46,10 +46,10 @@
    "@type": "WebSite",
    "@id": "https://rlpoker.org/#site",
    "name": "RangeLab",
-   "alternateName": "RangeLab אימון פוקר",
+   "alternateName": "RangeLab 扑克训练",
    "url": "https://rlpoker.org/",
-   "inLanguage": "he",
-   "description": "RangeLab הוא מאמן פוקר חינמי בעברית ובקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6: טבלאות פריפלופ מסולבר, אול-אין או פולד, סיכויי קופה ואאוטים, ושיעורים קצרים למתחילים. בלי הרשמה ובלי פרסומות, ועובד בטלפון.",
+   "inLanguage": "zh-CN",
+   "description": "RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器：包含 solver preflop range 图表、push/fold、pot odds 与 outs，以及简短的新手课程。无注册、无广告、支持手机。",
    "publisher": {
     "@id": "https://rlpoker.org/#org"
    }
@@ -57,7 +57,7 @@
   {
    "@type": "Person",
    "@id": "https://rlpoker.org/about/#raz",
-   "name": "רז הדס",
+   "name": "Raz Hadas",
    "alternateName": "Raz Hadas",
    "url": "https://rlpoker.org/about/",
    "sameAs": [
@@ -68,29 +68,29 @@
    "@type": "WebPage",
    "@id": "https://rlpoker.org/pot-odds-chart/#page",
    "url": "https://rlpoker.org/pot-odds-chart/",
-   "name": "חישוב סיכויים בפוקר: טבלת סיכויי קופה לפי הימור",
-   "description": "איך מחשבים סיכויים בפוקר: טבלת סיכויי קופה (pot odds) עם האקוויטי הנדרש לכל גודל הימור, מ-¼ קופה (17%) עד קופה (33%), נוסחה ודוגמאות.",
-   "inLanguage": "he",
-   "keywords": "סיכויים בפוקר, חישוב סיכויים בפוקר, טבלת סיכויים בפוקר, סיכויי קופה, pot odds, אקוויטי",
+   "name": "pot odds 表：不同下注尺度需要多少胜率",
+   "description": "pot odds 对照表：从 ¼ 底池 (17%) 到满池 (33%) 的所需胜率、MDF、公式与例题。",
+   "inLanguage": "zh-CN",
+   "keywords": "pot odds, 底池赔率, 扑克概率, 所需胜率, MDF",
    "about": [
     {
      "@type": "Thing",
-     "name": "פוקר"
+     "name": "扑克"
     },
     {
      "@type": "Thing",
-     "name": "טקסס הולדם"
+     "name": "德州扑克"
     },
     {
      "@type": "Thing",
-     "name": "סיכויי קופה"
+     "name": "pot odds"
     },
     {
      "@type": "Thing",
-     "name": "הסתברות"
+     "name": "概率"
     }
    ],
-   "abstract": "סיכויי קופה (pot odds) הם היחס בין מחיר הקול לגודל הקופה, והם קובעים באיזה אחוז מהמקרים צריך לנצח כדי שהקול ישתלם.",
+   "abstract": "pot odds（底池赔率）是 call 成本与底池大小的比例，决定了盈亏平衡所需的最低胜率。",
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -106,7 +106,7 @@
    "author": {
     "@id": "https://rlpoker.org/about/#raz"
    },
-   "dateModified": "2026-12-19",
+   "dateModified": "2026-12-22",
    "primaryImageOfPage": "https://rlpoker.org/og-image.jpg"
   },
   {
@@ -121,7 +121,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "טבלת סיכויי קופה",
+     "name": "pot odds 表",
      "item": "https://rlpoker.org/pot-odds-chart/"
     }
    ]
@@ -132,50 +132,42 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "איך מחשבים סיכויים בפוקר?",
+     "name": "如何计算 pot odds？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "מחשבים סיכויים בפוקר בשני שלבים. קודם סיכויי קופה: הקול שלך חלקי הקופה אחרי הקול, וזה האקוויטי שצריך. אחר כך הסיכוי לפגוע בדרו: אאוטים כפול 2 לקלף אחד, או כפול 4 לשני קלפים. אם הסיכוי לפגוע גדול מהאקוויטי הנדרש, הקול משתלם."
+      "text": "两步：先算所需胜率 = 你的 call ÷ call 后的总底池；再用 outs × 2（一张牌）或 × 4（两张牌）估算中牌率。若中牌率 > 所需胜率则 call 划算。"
      }
     },
     {
      "@type": "Question",
-     "name": "מה זה סיכויי קופה (pot odds) בפוקר?",
+     "name": "pot odds 的公式是什么？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "סיכויי קופה משווים את העלות של קול לקופה שאפשר לזכות בה. באחוזים הם הקול שלך חלקי הקופה אחרי שעשית קול: החלק מהזמן שצריך לנצח כדי שהקול לא יפסיד."
+      "text": "对于 f 倍底池的下注，所需胜率 = f ÷ (1 + 2f)。例如半池下注 f = 0.5，0.5 ÷ 2 = 25%。"
      }
     },
     {
      "@type": "Question",
-     "name": "מהי נוסחת סיכויי הקופה?",
+     "name": "同花听牌需要什么 pot odds？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "אקוויטי נדרש = קול ÷ (קופה + הימור + קול). להימור שהוא שבר f מהקופה זה f ÷ (1 + 2f): הימור של חצי קופה דורש 0.5 ÷ 2 = 25%."
+      "text": "9 outs 下一张牌约 19%，看两张牌约 35%。单看一张牌时仅适合跟约 1/4 池；若对手 all-in 看两张牌，连满池也可以 call。"
      }
     },
     {
      "@type": "Question",
-     "name": "אילו סיכויי קופה צריך כדי לעשות קול על פלאש דרו?",
+     "name": "pot odds 和潜在赔率有什么区别？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "לפלאש דרו יש 9 אאוטים: בערך 19% לפגוע בקלף הבא ובערך 35% עד הריבר אם רואים את שני הקלפים. קלף אחד מצדיק קול רק על הימורים של עד בערך רבע קופה. כשרואים את שני הקלפים (למשל מול אול-אין) אפשר לעשות קול גם על הימור בגודל הקופה."
+      "text": "pot odds 只计算当前池里的筹码；潜在赔率（implied odds）还会加上击中后预计能在后续街赢到的额外筹码。"
      }
     },
     {
      "@type": "Question",
-     "name": "מה ההבדל בין סיכויי קופה לסיכויים עתידיים?",
+     "name": "什么是 MDF？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "סיכויי קופה משתמשים רק בצ'יפים שיש עכשיו בקופה. סיכויים עתידיים (implied odds) מוסיפים את הצ'יפים שמצפים לזכות בהם בסבבים הבאים כשפוגעים, ולכן יש דרואים שהם קול גם כשסיכויי הקופה קצת קצרים."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "מהו MDF?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "הגנה מינימלית (minimum defense frequency): קופה ÷ (קופה + הימור), החלק מהריינג' שצריך להמשיך איתו כדי שבלוף לא ירוויח אוטומטית. מול הימור של חצי קופה זה 67%."
+      "text": "最小防守频率（Minimum Defense Frequency）= 底池 ÷ (底池 + 下注)。半池下注时约为 67%。"
      }
     }
    ]
@@ -205,9 +197,9 @@ function gtag(){ dataLayer.push(arguments); }
   function show() {
     if (c) return;
     var b = document.createElement("div");
-    b.id = "rl-consent"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "הסכמה לעוגיות");
-    b.innerHTML = '<span>RangeLab משתמש בעוגיות של Google Analytics כדי להבין אילו שיעורים עוזרים.</span>'
-      + '<button type="button" data-v="granted">אישור</button><button type="button" data-v="denied">לא, תודה</button>';
+    b.id = "rl-consent"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Cookie 同意提示");
+    b.innerHTML = '<span>RangeLab 使用 Google Analytics Cookie 来了解哪些课程最有帮助。</span>'
+      + '<button type="button" data-v="granted">同意</button><button type="button" data-v="denied">不用了，谢谢</button>';
     b.addEventListener("click", function (e) { var v = e.target && e.target.getAttribute("data-v"); if (v) window.rlConsent(v); });
     document.body.appendChild(b);
   }
@@ -215,7 +207,7 @@ function gtag(){ dataLayer.push(arguments); }
 })();
 </script>
 <style>
-#rl-consent{direction:rtl;position:fixed;left:12px;right:12px;bottom:88px;z-index:9999;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;background:#1b2330;color:#e9eef5;font:14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#rl-consent{direction:ltr;position:fixed;left:12px;right:12px;bottom:88px;z-index:9999;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;background:#1b2330;color:#e9eef5;font:14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 #rl-consent button{border:0;border-radius:8px;padding:7px 14px;font:600 13px system-ui,sans-serif;cursor:pointer}
 #rl-consent [data-v=granted]{background:#2e9d6a;color:#fff}
 #rl-consent [data-v=denied]{background:transparent;color:#c9d2de;text-decoration:underline}
@@ -269,7 +261,7 @@ function gtag(){ dataLayer.push(arguments); }
 
 :root{padding:0}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Barlow",system-ui,-apple-system,"Segoe UI","Arial Hebrew",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Barlow","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -293,7 +285,7 @@ table.t caption{caption-side:top;text-align:start;font-weight:600;padding:0 0 6p
 table.t td.n,table.t th.n{text-align:end;white-space:nowrap}
 table.t td.n{direction:ltr}
 table.rg{direction:ltr;border-collapse:separate;border-spacing:2px;width:100%;max-width:560px;table-layout:fixed;font:600 clamp(8.5px,2.3vw,12.5px)/1 "Barlow Condensed","Barlow",sans-serif;margin:8px 0}
-table.rg caption{direction:rtl;caption-side:top;text-align:start;font:600 14.5px "Barlow","Arial Hebrew",Arial,sans-serif;color:var(--muted);padding:0 0 6px}
+table.rg caption{direction:ltr;caption-side:top;text-align:start;font:600 14.5px "Barlow","PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;color:var(--muted);padding:0 0 6px}
 table.rg td{background:var(--fold-cell);color:var(--fold-cell-ink);text-align:center;padding:0;height:clamp(22px,6.3vw,38px);border-radius:3px;overflow:hidden}
 table.rg td.r{background:var(--raise);color:var(--on-color)}
 table.rg td.c{background:var(--call);color:var(--on-color)}
@@ -327,50 +319,48 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 </style>
 </head>
 <body>
-<header class="bar"><a class="brand" href="../">Range<i>Lab</i></a><nav aria-label="אתר"><a href="../texas-holdem-rules/">חוקי פוקר</a><a href="../preflop-charts/">טבלאות</a><a href="../pot-odds-chart/">מתמטיקת פוקר</a><a href="../learn-poker/">ללמוד</a><a href="../#train">המאמן</a></nav></header>
+<header class="bar"><a class="brand" href="../">Range<i>Lab</i></a><nav aria-label="站点导航"><a href="../texas-holdem-rules/">扑克规则</a><a href="../preflop-charts/">图表</a><a href="../pot-odds-chart/">扑克数学</a><a href="../learn-poker/">学习</a><a href="../#train">训练器</a></nav></header>
 <main>
-<p class="crumb"><a href="../">RangeLab</a> &rsaquo; טבלת סיכויי קופה</p>
-<h1>חישוב סיכויים בפוקר: טבלת סיכויי קופה וכמה אקוויטי צריך לקול</h1>
-<p class="answer"><strong>סיכויי קופה (pot odds) הם היחס בין מחיר הקול לגודל הקופה, והם קובעים באיזה אחוז מהמקרים צריך לנצח כדי שהקול ישתלם.</strong> סיכויי קופה אומרים באיזה אחוז מהמקרים צריך לנצח כדי שהקול לא יפסיד: מחלקים את הקול שלך בקופה אחרי שעשית קול. מול הימור של רבע קופה צריך 17%, שליש 20%, חצי 25%, שני שלישים 29%, שלושה רבעים 30% והימור בגודל הקופה 33%. גודל הקופה לא משנה, רק ההימור ביחס אליה.</p>
-<div class="cta"><a class="btn" href="../#math">לתרגל סיכויי קופה בחינם</a><a class="btn alt" href="../#learn/pot-odds">לקרוא את השיעור על סיכויי קופה</a></div>
-<h2>טבלת סיכויי קופה (pot odds) לפי גודל הימור</h2>
-<div class="tw"><table class="t"><caption>האקוויטי שצריך כדי לעשות קול = ההימור ÷ (הקופה + ההימור + הקול שלך). MDF = הקופה ÷ (הקופה + ההימור).</caption><thead><tr><th scope="col">גודל ההימור</th><th scope="col" class=n>סיכויי קופה</th><th scope="col" class=n>אקוויטי נדרש</th><th scope="col" class=n>מדויק</th><th scope="col" class=n>הגנה מינימלית (MDF)</th></tr></thead><tbody>
-<tr><th scope="row">¼ קופה</th><td class=n>5 : 1</td><td class=n>17%</td><td class=n>16.7%</td><td class=n>80%</td></tr>
-<tr><th scope="row">⅓ קופה</th><td class=n>4 : 1</td><td class=n>20%</td><td class=n>20.0%</td><td class=n>75%</td></tr>
-<tr><th scope="row">½ קופה</th><td class=n>3 : 1</td><td class=n>25%</td><td class=n>25.0%</td><td class=n>67%</td></tr>
-<tr><th scope="row">⅔ קופה</th><td class=n>2.5 : 1</td><td class=n>29%</td><td class=n>28.6%</td><td class=n>60%</td></tr>
-<tr><th scope="row">¾ קופה</th><td class=n>2.3 : 1</td><td class=n>30%</td><td class=n>30.0%</td><td class=n>57%</td></tr>
-<tr><th scope="row">קופה</th><td class=n>2 : 1</td><td class=n>33%</td><td class=n>33.3%</td><td class=n>50%</td></tr>
-<tr><th scope="row">1.5× קופה (הימור גדול)</th><td class=n>1.7 : 1</td><td class=n>38%</td><td class=n>37.5%</td><td class=n>40%</td></tr>
-<tr><th scope="row">2× קופה (הימור גדול)</th><td class=n>1.5 : 1</td><td class=n>40%</td><td class=n>40.0%</td><td class=n>33%</td></tr>
+<p class="crumb"><a href="../">RangeLab</a> &rsaquo; pot odds 表</p>
+<h1>pot odds 表：call 所需胜率速查</h1>
+<p class="answer"><strong>pot odds（底池赔率）是 call 成本与底池大小的比例，决定了盈亏平衡所需的最低胜率。</strong> pot odds 告诉你至少要赢多少次才不亏：你的 call ÷ call 后的总底池。面对 1/4 底池需要 17%，1/3 需要 20%，半池 25%，2/3 需要 29%，3/4 需要 30%，满池 33%。</p>
+<div class="cta"><a class="btn" href="../#math">免费练习 pot odds</a><a class="btn alt" href="../#learn/pot-odds">阅读 pot odds 课程</a></div>
+<h2>按押注比例查 pot odds</h2>
+<div class="tw"><table class="t"><caption>call 所需胜率 = 下注 ÷ (底池 + 下注 + 你的 call)。MDF = 底池 ÷ (底池 + 下注)。</caption><thead><tr><th scope="col">下注尺度</th><th scope="col" class=n>底池赔率</th><th scope="col" class=n>所需胜率</th><th scope="col" class=n>精确值</th><th scope="col" class=n>最小防守频率 (MDF)</th></tr></thead><tbody>
+<tr><th scope="row">¼ 底池</th><td class=n>5 : 1</td><td class=n>17%</td><td class=n>16.7%</td><td class=n>80%</td></tr>
+<tr><th scope="row">⅓ 底池</th><td class=n>4 : 1</td><td class=n>20%</td><td class=n>20.0%</td><td class=n>75%</td></tr>
+<tr><th scope="row">½ 底池</th><td class=n>3 : 1</td><td class=n>25%</td><td class=n>25.0%</td><td class=n>67%</td></tr>
+<tr><th scope="row">⅔ 底池</th><td class=n>2.5 : 1</td><td class=n>29%</td><td class=n>28.6%</td><td class=n>60%</td></tr>
+<tr><th scope="row">¾ 底池</th><td class=n>2.3 : 1</td><td class=n>30%</td><td class=n>30.0%</td><td class=n>57%</td></tr>
+<tr><th scope="row">满池</th><td class=n>2 : 1</td><td class=n>33%</td><td class=n>33.3%</td><td class=n>50%</td></tr>
+<tr><th scope="row">1.5× 底池（超池）</th><td class=n>1.7 : 1</td><td class=n>38%</td><td class=n>37.5%</td><td class=n>40%</td></tr>
+<tr><th scope="row">2× 底池（超池）</th><td class=n>1.5 : 1</td><td class=n>40%</td><td class=n>40.0%</td><td class=n>33%</td></tr>
 </tbody></table></div>
-<h2>איך מחשבים סיכויי קופה</h2>
-<ol><li>מחברים את הקופה אחרי שעשית קול: הקופה, ההימור שלהם והקול שלך.</li><li>מחלקים את הקול שלך בסכום הזה.</li><li>עושים קול אם הסיכוי שלך לנצח (אקוויטי) גבוה מהתוצאה, ופולד אם הוא נמוך ממנה.</li></ol>
-<p><b>דוגמה מהמאמן:</b> הקופה היא 24bb והיריב מהמר 16bb, שני שלישים מהקופה. אחרי הקול הקופה היא 24 + 16 + 16 = 56bb, ולכן צריך 16 ÷ 56 = 29%. פלאש דרו שיראה גם את הטרן וגם את הריבר פוגע בערך ב-35%, כך שהקול משתלם אם בטוח רואים את שני הקלפים.</p>
-<p><b>בפריפלופ:</b> הבאטן עושה רייז ל-2.5bb וסמול בליינד עושה פולד. הקופה היא 4bb וביג בליינד צריך לשים עוד 1.5bb. אחרי הקול הקופה היא 5.5bb, ולכן הוא צריך 1.5 ÷ 5.5 = 27%.</p>
-<h2>סיכויי קופה מול אקוויטי, אאוטים וסיכויים עתידיים</h2>
-<p>סיכויי קופה הם המחיר; אקוויטי הוא הסיכוי שלך לנצח. כדי להפוך דרו לאקוויטי, סופרים <a href="../poker-outs/">אאוטים</a> ומשתמשים ב<a href="../rule-of-2-and-4/">כלל 4 ו-2</a>. כשתנצח ביותר צ'יפים אחרי שתפגע (סיכויים עתידיים, implied odds), אפשר לעשות קול גם קצת מתחת למחיר.</p>
+<h2>如何计算 pot odds</h2>
+<ol><li>算出 call 后的总底池：原底池 + 对手下注 + 你的 call。</li><li>用你的 call 除以这个总底池。</li><li>如果真实胜率高于结果就 call，否则 fold。</li></ol>
+<p><b>例子：</b>底池 24bb，对手下注 16bb（2/3 底池）。call 后总底池 24 + 16 + 16 = 56bb，所需胜率 16 ÷ 56 = 29%。如果对手 all-in 且你是同花听牌（看两张牌约 35%），call 盈利。</p>
+<p><b>Preflop 例子：</b>BTN open 到 2.5bb，SB fold。当前底池 4bb，BB 再补 1.5bb。总底池 5.5bb，所需胜率 1.5 ÷ 5.5 = 27%。</p>
+<h2>pot odds 与 equity、outs、潜在赔率</h2>
+<p>pot odds 是“价格”，equity 是“赢率”。用 <a href="../poker-outs/">outs 表</a> 和 <a href="../rule-of-2-and-4/">4-2 法则</a> 可以快速把听牌换算成赢率。若击中后还能额外赢到筹码（潜在赔率 implied odds），可以略低于赔率线跟注。</p>
 
-<section class="faq" id="faq"><h2>שאלות נפוצות</h2>
-<h3>איך מחשבים סיכויים בפוקר?</h3>
-<p>מחשבים סיכויים בפוקר בשני שלבים. קודם סיכויי קופה: הקול שלך חלקי הקופה אחרי הקול, וזה האקוויטי שצריך. אחר כך הסיכוי לפגוע בדרו: אאוטים כפול 2 לקלף אחד, או כפול 4 לשני קלפים. אם הסיכוי לפגוע גדול מהאקוויטי הנדרש, הקול משתלם.</p>
-<h3>מה זה סיכויי קופה (pot odds) בפוקר?</h3>
-<p>סיכויי קופה משווים את העלות של קול לקופה שאפשר לזכות בה. באחוזים הם הקול שלך חלקי הקופה אחרי שעשית קול: החלק מהזמן שצריך לנצח כדי שהקול לא יפסיד.</p>
-<h3>מהי נוסחת סיכויי הקופה?</h3>
-<p>אקוויטי נדרש = קול ÷ (קופה + הימור + קול). להימור שהוא שבר f מהקופה זה f ÷ (1 + 2f): הימור של חצי קופה דורש 0.5 ÷ 2 = 25%.</p>
-<h3>אילו סיכויי קופה צריך כדי לעשות קול על פלאש דרו?</h3>
-<p>לפלאש דרו יש 9 אאוטים: בערך 19% לפגוע בקלף הבא ובערך 35% עד הריבר אם רואים את שני הקלפים. קלף אחד מצדיק קול רק על הימורים של עד בערך רבע קופה. כשרואים את שני הקלפים (למשל מול אול-אין) אפשר לעשות קול גם על הימור בגודל הקופה.</p>
-<h3>מה ההבדל בין סיכויי קופה לסיכויים עתידיים?</h3>
-<p>סיכויי קופה משתמשים רק בצ&#x27;יפים שיש עכשיו בקופה. סיכויים עתידיים (implied odds) מוסיפים את הצ&#x27;יפים שמצפים לזכות בהם בסבבים הבאים כשפוגעים, ולכן יש דרואים שהם קול גם כשסיכויי הקופה קצת קצרים.</p>
-<h3>מהו MDF?</h3>
-<p>הגנה מינימלית (minimum defense frequency): קופה ÷ (קופה + הימור), החלק מהריינג&#x27; שצריך להמשיך איתו כדי שבלוף לא ירוויח אוטומטית. מול הימור של חצי קופה זה 67%.</p>
+<section class="faq" id="faq"><h2>常见问题</h2>
+<h3>如何计算 pot odds？</h3>
+<p>两步：先算所需胜率 = 你的 call ÷ call 后的总底池；再用 outs × 2（一张牌）或 × 4（两张牌）估算中牌率。若中牌率 &gt; 所需胜率则 call 划算。</p>
+<h3>pot odds 的公式是什么？</h3>
+<p>对于 f 倍底池的下注，所需胜率 = f ÷ (1 + 2f)。例如半池下注 f = 0.5，0.5 ÷ 2 = 25%。</p>
+<h3>同花听牌需要什么 pot odds？</h3>
+<p>9 outs 下一张牌约 19%，看两张牌约 35%。单看一张牌时仅适合跟约 1/4 池；若对手 all-in 看两张牌，连满池也可以 call。</p>
+<h3>pot odds 和潜在赔率有什么区别？</h3>
+<p>pot odds 只计算当前池里的筹码；潜在赔率（implied odds）还会加上击中后预计能在后续街赢到的额外筹码。</p>
+<h3>什么是 MDF？</h3>
+<p>最小防守频率（Minimum Defense Frequency）= 底池 ÷ (底池 + 下注)。半池下注时约为 67%。</p>
 </section>
-<h2>לתרגל במאמן החינמי</h2>
-<p>RangeLab הוא מאמן פוקר חינמי: בלי הרשמה, בלי פרסומות, עובד בטלפון וגם בלי חיבור לאינטרנט. כל מספר בעמוד הזה בא מאותם נתונים שלפיהם המאמן בודק את התשובות שלך.</p>
-<div class="cta"><a class="btn" href="../#math">לתרגל סיכויי קופה בחינם</a><a class="btn alt" href="../#learn/pot-odds">לקרוא את השיעור על סיכויי קופה</a></div>
-<p class="meta">מאת <a href="../about/">רז הדס</a> &middot; עודכן <bdi dir="ltr">2026-12-19</bdi> &middot; <a href="../about/#method">איך המספרים האלה נוצרו</a></p>
+<h2>在免费训练器中练习</h2>
+<p>RangeLab 是一个免费的扑克训练器：无注册、无广告，支持手机和离线使用。本页的每个数字都来自训练器判分所用的同一套数据。</p>
+<div class="cta"><a class="btn" href="../#math">免费练习 pot odds</a><a class="btn alt" href="../#learn/pot-odds">阅读 pot odds 课程</a></div>
+<p class="meta">作者：<a href="../about/">Raz Hadas</a> &middot; 更新于 <bdi dir="ltr">2026-12-22</bdi> &middot; <a href="../about/#method">数据来源与方法</a></p>
 </main>
-<footer class="foot"><nav aria-label="נושאים"><ul><li><a href="../preflop-charts/">טבלאות פריפלופ</a></li><li><a href="../3-bet-chart/">טבלאות 3-בט</a></li><li><a href="../pot-odds-chart/">סיכויי קופה</a></li><li><a href="../poker-outs/">טבלת אאוטים</a></li><li><a href="../rule-of-2-and-4/">כלל 4 ו-2</a></li><li><a href="../hand-rankings/">דירוג ידיים</a></li><li><a href="../poker-positions/">פוזישנים</a></li><li><a href="../texas-holdem-rules/">חוקי פוקר</a></li><li><a href="../push-fold-chart/">אול-אין או פולד</a></li><li><a href="../glossary/">מילון מונחים</a></li><li><a href="../poker-quiz/">חידון פוקר</a></li><li><a href="../hands/">ידי פתיחה</a></li><li><a href="../bb-defense-chart/">טבלת הגנה בביג בליינד</a></li><li><a href="../c-bet-chart/">טבלת סי-בט</a></li><li><a href="../poker-odds-chart/">טבלת סיכויי פוקר</a></li><li><a href="../learn-poker/">ללמוד פוקר</a></li><li><a href="../about/">אודות</a></li><li><a href="../videos/">שיעורי וידאו</a></li></ul></nav>
-<p>RangeLab הוא מאמן פוקר חינמי בקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6 (6-max). <a href="../">לפתוח את המאמן</a> &middot; <a href="https://www.youtube.com/@RangeLabPoker">YouTube</a> &middot; <a href="https://github.com/RazHadas/rangelab">GitHub</a></p></footer>
+<footer class="foot"><nav aria-label="主题"><ul><li><a href="../preflop-charts/">Preflop 图表</a></li><li><a href="../3-bet-chart/">3-bet 图表</a></li><li><a href="../pot-odds-chart/">pot odds</a></li><li><a href="../poker-outs/">outs 表</a></li><li><a href="../rule-of-2-and-4/">4-2 法则</a></li><li><a href="../hand-rankings/">牌型大小</a></li><li><a href="../poker-positions/">位置</a></li><li><a href="../texas-holdem-rules/">扑克规则</a></li><li><a href="../push-fold-chart/">push/fold</a></li><li><a href="../glossary/">术语表</a></li><li><a href="../poker-quiz/">扑克测验</a></li><li><a href="../hands/">起手牌</a></li><li><a href="../bb-defense-chart/">BB 防守图表</a></li><li><a href="../c-bet-chart/">c-bet 图表</a></li><li><a href="../poker-odds-chart/">扑克概率表</a></li><li><a href="../learn-poker/">学习扑克</a></li><li><a href="../about/">关于</a></li><li><a href="../videos/">视频课程</a></li></ul></nav>
+<p>RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器。<a href="../">打开训练器</a> &middot; <a href="https://www.youtube.com/@RangeLabPoker">YouTube</a> &middot; <a href="https://github.com/RazHadas/rangelab">GitHub</a></p></footer>
 </body>
 </html>

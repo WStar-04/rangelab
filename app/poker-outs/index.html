@@ -1,25 +1,25 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="zh-CN" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>טבלת אאוטים בפוקר: חישוב סיכויים בפלופ, טרן וריבר</title>
-<meta name="description" content="טבלת אאוטים מ-1 עד 20: הסיכוי המדויק לפגוע בטרן, בריבר או בשניהם, עם סיכויים נגד, דרואים נפוצים ואיך סופרים אאוטים.">
+<title>扑克 outs 表：flop、turn、river 中牌率</title>
+<meta name="description" content="1–20 张 outs 对照表：turn、river 与两张全看的精确中牌率、赔率以及常见听牌。">
 <link rel="canonical" href="https://rlpoker.org/poker-outs/">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
-<meta name="author" content="רז הדס">
+<meta name="author" content="Raz Hadas">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RangeLab">
-<meta property="og:locale" content="he_IL">
-<meta property="og:title" content="טבלת אאוטים בפוקר: חישוב סיכויים בפלופ, טרן וריבר">
-<meta property="og:description" content="טבלת אאוטים מ-1 עד 20: הסיכוי המדויק לפגוע בטרן, בריבר או בשניהם, עם סיכויים נגד, דרואים נפוצים ואיך סופרים אאוטים.">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="扑克 outs 表：flop、turn、river 中牌率">
+<meta property="og:description" content="1–20 张 outs 对照表：turn、river 与两张全看的精确中牌率、赔率以及常见听牌。">
 <meta property="og:url" content="https://rlpoker.org/poker-outs/">
 <meta property="og:image" content="https://rlpoker.org/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="טבלת אאוטים בפוקר: חישוב סיכויים בפלופ, טרן וריבר">
-<meta name="twitter:description" content="טבלת אאוטים מ-1 עד 20: הסיכוי המדויק לפגוע בטרן, בריבר או בשניהם, עם סיכויים נגד, דרואים נפוצים ואיך סופרים אאוטים.">
+<meta name="twitter:title" content="扑克 outs 表：flop、turn、river 中牌率">
+<meta name="twitter:description" content="1–20 张 outs 对照表：turn、river 与两张全看的精确中牌率、赔率以及常见听牌。">
 <meta name="twitter:image" content="https://rlpoker.org/og-image.jpg">
 <meta name="theme-color" content="#0f4a42">
 <link rel="icon" href="../icon-192.png">
@@ -35,7 +35,7 @@
    "name": "RangeLab",
    "alternateName": "RangeLab Poker",
    "url": "https://rlpoker.org/",
-   "description": "RangeLab הוא מאמן פוקר חינמי בעברית ובקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6: טבלאות פריפלופ מסולבר, אול-אין או פולד, סיכויי קופה ואאוטים, ושיעורים קצרים למתחילים. בלי הרשמה ובלי פרסומות, ועובד בטלפון.",
+   "description": "RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器：包含 solver preflop range 图表、push/fold、pot odds 与 outs，以及简短的新手课程。无注册、无广告、支持手机。",
    "logo": "https://rlpoker.org/icon-512.png",
    "sameAs": [
     "https://www.youtube.com/@RangeLabPoker",
@@ -46,10 +46,10 @@
    "@type": "WebSite",
    "@id": "https://rlpoker.org/#site",
    "name": "RangeLab",
-   "alternateName": "RangeLab אימון פוקר",
+   "alternateName": "RangeLab 扑克训练",
    "url": "https://rlpoker.org/",
-   "inLanguage": "he",
-   "description": "RangeLab הוא מאמן פוקר חינמי בעברית ובקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6: טבלאות פריפלופ מסולבר, אול-אין או פולד, סיכויי קופה ואאוטים, ושיעורים קצרים למתחילים. בלי הרשמה ובלי פרסומות, ועובד בטלפון.",
+   "inLanguage": "zh-CN",
+   "description": "RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器：包含 solver preflop range 图表、push/fold、pot odds 与 outs，以及简短的新手课程。无注册、无广告、支持手机。",
    "publisher": {
     "@id": "https://rlpoker.org/#org"
    }
@@ -57,7 +57,7 @@
   {
    "@type": "Person",
    "@id": "https://rlpoker.org/about/#raz",
-   "name": "רז הדס",
+   "name": "Raz Hadas",
    "alternateName": "Raz Hadas",
    "url": "https://rlpoker.org/about/",
    "sameAs": [
@@ -68,25 +68,25 @@
    "@type": "WebPage",
    "@id": "https://rlpoker.org/poker-outs/#page",
    "url": "https://rlpoker.org/poker-outs/",
-   "name": "טבלת אאוטים בפוקר: חישוב סיכויים בפלופ, טרן וריבר",
-   "description": "טבלת אאוטים מ-1 עד 20: הסיכוי המדויק לפגוע בטרן, בריבר או בשניהם, עם סיכויים נגד, דרואים נפוצים ואיך סופרים אאוטים.",
-   "inLanguage": "he",
-   "keywords": "אאוטים בפוקר, טבלת אאוטים, מה זה אאוטים, חישוב סיכויים בפוקר, פלאש דרו, סטרייט דרו",
+   "name": "扑克 outs 表：flop、turn、river 中牌率",
+   "description": "1–20 张 outs 对照表：turn、river 与两张全看的精确中牌率、赔率以及常见听牌。",
+   "inLanguage": "zh-CN",
+   "keywords": "outs, 补牌表, 同花听牌, 顺子听牌, 扑克概率",
    "about": [
     {
      "@type": "Thing",
-     "name": "פוקר"
+     "name": "扑克"
     },
     {
      "@type": "Thing",
-     "name": "טקסס הולדם"
+     "name": "德州扑克"
     },
     {
      "@type": "Thing",
-     "name": "אאוטים"
+     "name": "outs"
     }
    ],
-   "abstract": "אאוטים הם הקלפים שנשארו בחפיסה ויהפכו את היד שלך לטובה ביותר; טבלת האאוטים הופכת אותם לאחוזי סיכוי.",
+   "abstract": "outs 是牌堆里能让你的手牌反超的剩余张数；outs 表把补牌数换算成精确百分比。",
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -102,7 +102,7 @@
    "author": {
     "@id": "https://rlpoker.org/about/#raz"
    },
-   "dateModified": "2026-12-19",
+   "dateModified": "2026-12-22",
    "primaryImageOfPage": "https://rlpoker.org/og-image.jpg"
   },
   {
@@ -117,7 +117,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "טבלת אאוטים",
+     "name": "outs 表",
      "item": "https://rlpoker.org/poker-outs/"
     }
    ]
@@ -128,42 +128,42 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "מה זה אאוטים בפוקר?",
+     "name": "什么是 outs？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "אאוטים הם הקלפים שנשארו בחפיסה ויהפכו את היד שלך לטובה ביותר. סופרים כל קלף שמשלים את הדרו פעם אחת: 9 אאוטים לפלאש דרו (צבע), 8 לסטרייט דרו אופן-אנדד (רצף) ו-4 לגאטשוט."
+      "text": "剩余牌堆中能让你反超成最佳牌的牌张。常见：同花听牌 9 outs，两头顺 8 outs，卡顺 4 outs。"
      }
     },
     {
      "@type": "Question",
-     "name": "כמה אאוטים יש לפלאש דרו?",
+     "name": "同花听牌有多少 outs？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "תשעה: 13 קלפים מהצורה פחות ארבעת הקלפים שרואים. הוא פוגע ב-19.1% בקלף הבא מהפלופ וב-35.0% עד הריבר אם רואים את שני הקלפים."
+      "text": "9 张：13 张同花色减去已见的 4 张。下一张约 19.1%，看两张约 35.0%。"
      }
     },
     {
      "@type": "Question",
-     "name": "כמה אאוטים יש לסטרייט דרו אופן-אנדד?",
+     "name": "两头顺听牌有多少 outs？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "שמונה, למשל עשר או חמש עם 9-8-7-6. הוא פוגע ב-17.0% בטרן וב-31.5% עד הריבר."
+      "text": "8 张（例如 9-8-7-6 需要 T 或 5）。turn 约 17.0%，看两张约 31.5%。"
      }
     },
     {
      "@type": "Question",
-     "name": "כמה אאוטים יש לגאטשוט?",
+     "name": "卡顺听牌有多少 outs？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "ארבעה: דרגה אחת באמצע, כמו 7 עבור 9-8-6-5. זה 8.5% לקלף אחד ו-16.5% כשנשארים שני קלפים."
+      "text": "4 张。单张约 8.5%，看两张约 16.5%。"
      }
     },
     {
      "@type": "Question",
-     "name": "איך הופכים אאוטים לאחוזים?",
+     "name": "如何把 outs 换成百分比？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "במדויק: מחלקים את האאוטים בקלפים שלא נראו (47 בפלופ, 46 בטרן) לקלף אחד. במהירות: מכפילים את האאוטים ב-2 לקלף אחד, או ב-4 לשני קלפים (כלל 4 ו-2)."
+      "text": "精确：单张除以 47/46；快速估算：单张 × 2，两张 × 4（4-2 法则）。"
      }
     }
    ]
@@ -193,9 +193,9 @@ function gtag(){ dataLayer.push(arguments); }
   function show() {
     if (c) return;
     var b = document.createElement("div");
-    b.id = "rl-consent"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "הסכמה לעוגיות");
-    b.innerHTML = '<span>RangeLab משתמש בעוגיות של Google Analytics כדי להבין אילו שיעורים עוזרים.</span>'
-      + '<button type="button" data-v="granted">אישור</button><button type="button" data-v="denied">לא, תודה</button>';
+    b.id = "rl-consent"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Cookie 同意提示");
+    b.innerHTML = '<span>RangeLab 使用 Google Analytics Cookie 来了解哪些课程最有帮助。</span>'
+      + '<button type="button" data-v="granted">同意</button><button type="button" data-v="denied">不用了，谢谢</button>';
     b.addEventListener("click", function (e) { var v = e.target && e.target.getAttribute("data-v"); if (v) window.rlConsent(v); });
     document.body.appendChild(b);
   }
@@ -203,7 +203,7 @@ function gtag(){ dataLayer.push(arguments); }
 })();
 </script>
 <style>
-#rl-consent{direction:rtl;position:fixed;left:12px;right:12px;bottom:88px;z-index:9999;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;background:#1b2330;color:#e9eef5;font:14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#rl-consent{direction:ltr;position:fixed;left:12px;right:12px;bottom:88px;z-index:9999;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;background:#1b2330;color:#e9eef5;font:14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 #rl-consent button{border:0;border-radius:8px;padding:7px 14px;font:600 13px system-ui,sans-serif;cursor:pointer}
 #rl-consent [data-v=granted]{background:#2e9d6a;color:#fff}
 #rl-consent [data-v=denied]{background:transparent;color:#c9d2de;text-decoration:underline}
@@ -257,7 +257,7 @@ function gtag(){ dataLayer.push(arguments); }
 
 :root{padding:0}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Barlow",system-ui,-apple-system,"Segoe UI","Arial Hebrew",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Barlow","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -281,7 +281,7 @@ table.t caption{caption-side:top;text-align:start;font-weight:600;padding:0 0 6p
 table.t td.n,table.t th.n{text-align:end;white-space:nowrap}
 table.t td.n{direction:ltr}
 table.rg{direction:ltr;border-collapse:separate;border-spacing:2px;width:100%;max-width:560px;table-layout:fixed;font:600 clamp(8.5px,2.3vw,12.5px)/1 "Barlow Condensed","Barlow",sans-serif;margin:8px 0}
-table.rg caption{direction:rtl;caption-side:top;text-align:start;font:600 14.5px "Barlow","Arial Hebrew",Arial,sans-serif;color:var(--muted);padding:0 0 6px}
+table.rg caption{direction:ltr;caption-side:top;text-align:start;font:600 14.5px "Barlow","PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;color:var(--muted);padding:0 0 6px}
 table.rg td{background:var(--fold-cell);color:var(--fold-cell-ink);text-align:center;padding:0;height:clamp(22px,6.3vw,38px);border-radius:3px;overflow:hidden}
 table.rg td.r{background:var(--raise);color:var(--on-color)}
 table.rg td.c{background:var(--call);color:var(--on-color)}
@@ -315,71 +315,71 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 </style>
 </head>
 <body>
-<header class="bar"><a class="brand" href="../">Range<i>Lab</i></a><nav aria-label="אתר"><a href="../texas-holdem-rules/">חוקי פוקר</a><a href="../preflop-charts/">טבלאות</a><a href="../pot-odds-chart/">מתמטיקת פוקר</a><a href="../learn-poker/">ללמוד</a><a href="../#train">המאמן</a></nav></header>
+<header class="bar"><a class="brand" href="../">Range<i>Lab</i></a><nav aria-label="站点导航"><a href="../texas-holdem-rules/">扑克规则</a><a href="../preflop-charts/">图表</a><a href="../pot-odds-chart/">扑克数学</a><a href="../learn-poker/">学习</a><a href="../#train">训练器</a></nav></header>
 <main>
-<p class="crumb"><a href="../">RangeLab</a> &rsaquo; טבלת אאוטים</p>
-<h1>טבלת אאוטים בפוקר: חישוב סיכויים מאאוטים לאחוזים</h1>
-<p class="answer"><strong>אאוטים הם הקלפים שנשארו בחפיסה ויהפכו את היד שלך לטובה ביותר; טבלת האאוטים הופכת אותם לאחוזי סיכוי.</strong> אאוטים הם הקלפים שנשארו וישלימו לך יד. כשנשאר קלף אחד לבוא, הסיכוי שלך הוא אאוטים ÷ 47 בפלופ או אאוטים ÷ 46 בטרן. פלאש דרו עם 9 אאוטים פוגע ב-19.1% בטרן, ב-19.6% בריבר, וב-35.0% אם רואים את שני הקלפים. סטרייט דרו עם 8 אאוטים פוגע ב-31.5% עד הריבר.</p>
-<div class="cta"><a class="btn" href="../#math">לתרגל אאוטים בחינם</a><a class="btn alt" href="../#learn/quick-math">לקרוא את שיעור המתמטיקה המהירה</a></div>
-<h2>טבלת אאוטים: מאאוטים לאחוזים</h2>
-<div class="tw"><table class="t"><caption>הסיכוי המדויק לפגוע. קלף אחד: אאוטים ÷ 47 בפלופ, אאוטים ÷ 46 בטרן. שני קלפים: 1 − (47−אאוטים)(46−אאוטים) ÷ (47×46).</caption><thead><tr><th scope="col">אאוטים</th><th scope="col">דרו לדוגמה</th><th scope="col" class=n>פלופ ← טרן</th><th scope="col" class=n>טרן ← ריבר</th><th scope="col" class=n>פלופ ← ריבר (שני קלפים)</th><th scope="col" class=n>סיכויים נגד (קלף אחד)</th></tr></thead><tbody>
+<p class="crumb"><a href="../">RangeLab</a> &rsaquo; outs 表</p>
+<h1>扑克 outs 表：补牌数换算百分比</h1>
+<p class="answer"><strong>outs 是牌堆里能让你的手牌反超的剩余张数；outs 表把补牌数换算成精确百分比。</strong> 剩一张牌时，中牌率 = outs ÷ 47（flop）或 ÷ 46（turn）。同花听牌（9 outs）在 turn 中牌率 19.1%，river 19.6%，看两张 35.0%；两头顺听牌（8 outs）看两张约 31.5%。</p>
+<div class="cta"><a class="btn" href="../#math">免费练习 outs</a><a class="btn alt" href="../#learn/quick-math">阅读速算课程</a></div>
+<h2>outs 表：补牌数换算百分比</h2>
+<div class="tw"><table class="t"><caption>精确中牌率。单张：flop 除 47，turn 除 46；两张：1 − (47−outs)(46−outs) ÷ (47×46)。</caption><thead><tr><th scope="col">outs</th><th scope="col">常见听牌</th><th scope="col" class=n>flop → turn</th><th scope="col" class=n>turn → river</th><th scope="col" class=n>flop → river（两张）</th><th scope="col" class=n>赔率（单张）</th></tr></thead><tbody>
 <tr><th scope="row">1</th><td></td><td class=n>2.1%</td><td class=n>2.2%</td><td class=n>4.3%</td><td class=n>46.0 : 1</td></tr>
-<tr><th scope="row">2</th><td>זוג ביד שמחכה לסט</td><td class=n>4.3%</td><td class=n>4.3%</td><td class=n>8.4%</td><td class=n>22.5 : 1</td></tr>
+<tr><th scope="row">2</th><td>口袋对等待中 set</td><td class=n>4.3%</td><td class=n>4.3%</td><td class=n>8.4%</td><td class=n>22.5 : 1</td></tr>
 <tr><th scope="row">3</th><td></td><td class=n>6.4%</td><td class=n>6.5%</td><td class=n>12.5%</td><td class=n>14.7 : 1</td></tr>
-<tr><th scope="row">4</th><td>סטרייט דרו מסוג גאטשוט</td><td class=n>8.5%</td><td class=n>8.7%</td><td class=n>16.5%</td><td class=n>10.8 : 1</td></tr>
-<tr><th scope="row">5</th><td>זוג אחד שמחכה לשני זוגות או טריפס</td><td class=n>10.6%</td><td class=n>10.9%</td><td class=n>20.4%</td><td class=n>8.4 : 1</td></tr>
-<tr><th scope="row">6</th><td>שני אוברקארדים</td><td class=n>12.8%</td><td class=n>13.0%</td><td class=n>24.1%</td><td class=n>6.8 : 1</td></tr>
+<tr><th scope="row">4</th><td>卡顺听牌（gutshot）</td><td class=n>8.5%</td><td class=n>8.7%</td><td class=n>16.5%</td><td class=n>10.8 : 1</td></tr>
+<tr><th scope="row">5</th><td>一对等待两对或三条</td><td class=n>10.6%</td><td class=n>10.9%</td><td class=n>20.4%</td><td class=n>8.4 : 1</td></tr>
+<tr><th scope="row">6</th><td>两张高牌（overcards）</td><td class=n>12.8%</td><td class=n>13.0%</td><td class=n>24.1%</td><td class=n>6.8 : 1</td></tr>
 <tr><th scope="row">7</th><td></td><td class=n>14.9%</td><td class=n>15.2%</td><td class=n>27.8%</td><td class=n>5.7 : 1</td></tr>
-<tr><th scope="row">8</th><td>סטרייט דרו אופן-אנדד</td><td class=n>17.0%</td><td class=n>17.4%</td><td class=n>31.5%</td><td class=n>4.9 : 1</td></tr>
-<tr><th scope="row">9</th><td>פלאש דרו</td><td class=n>19.1%</td><td class=n>19.6%</td><td class=n>35.0%</td><td class=n>4.2 : 1</td></tr>
+<tr><th scope="row">8</th><td>两头顺听牌（OESD）</td><td class=n>17.0%</td><td class=n>17.4%</td><td class=n>31.5%</td><td class=n>4.9 : 1</td></tr>
+<tr><th scope="row">9</th><td>同花听牌（flush draw）</td><td class=n>19.1%</td><td class=n>19.6%</td><td class=n>35.0%</td><td class=n>4.2 : 1</td></tr>
 <tr><th scope="row">10</th><td></td><td class=n>21.3%</td><td class=n>21.7%</td><td class=n>38.4%</td><td class=n>3.7 : 1</td></tr>
 <tr><th scope="row">11</th><td></td><td class=n>23.4%</td><td class=n>23.9%</td><td class=n>41.7%</td><td class=n>3.3 : 1</td></tr>
-<tr><th scope="row">12</th><td>פלאש דרו ועוד אוברקארד</td><td class=n>25.5%</td><td class=n>26.1%</td><td class=n>45.0%</td><td class=n>2.9 : 1</td></tr>
+<tr><th scope="row">12</th><td>同花听牌加一张高牌</td><td class=n>25.5%</td><td class=n>26.1%</td><td class=n>45.0%</td><td class=n>2.9 : 1</td></tr>
 <tr><th scope="row">13</th><td></td><td class=n>27.7%</td><td class=n>28.3%</td><td class=n>48.1%</td><td class=n>2.6 : 1</td></tr>
 <tr><th scope="row">14</th><td></td><td class=n>29.8%</td><td class=n>30.4%</td><td class=n>51.2%</td><td class=n>2.4 : 1</td></tr>
-<tr><th scope="row">15</th><td>פלאש דרו וסטרייט דרו אופן-אנדד</td><td class=n>31.9%</td><td class=n>32.6%</td><td class=n>54.1%</td><td class=n>2.1 : 1</td></tr>
+<tr><th scope="row">15</th><td>同花顺双听牌（flush + OESD）</td><td class=n>31.9%</td><td class=n>32.6%</td><td class=n>54.1%</td><td class=n>2.1 : 1</td></tr>
 <tr><th scope="row">16</th><td></td><td class=n>34.0%</td><td class=n>34.8%</td><td class=n>57.0%</td><td class=n>1.9 : 1</td></tr>
 <tr><th scope="row">17</th><td></td><td class=n>36.2%</td><td class=n>37.0%</td><td class=n>59.8%</td><td class=n>1.8 : 1</td></tr>
 <tr><th scope="row">18</th><td></td><td class=n>38.3%</td><td class=n>39.1%</td><td class=n>62.4%</td><td class=n>1.6 : 1</td></tr>
 <tr><th scope="row">19</th><td></td><td class=n>40.4%</td><td class=n>41.3%</td><td class=n>65.0%</td><td class=n>1.5 : 1</td></tr>
 <tr><th scope="row">20</th><td></td><td class=n>42.6%</td><td class=n>43.5%</td><td class=n>67.5%</td><td class=n>1.4 : 1</td></tr>
 </tbody></table></div>
-<h2>איך סופרים אאוטים</h2>
-<p>אאוטים הם הקלפים שעוד לא נראו והופכים את היד שלך לטובה ביותר. סופרים כל קלף שמשלים את הדרו, ולא סופרים אותו קלף פעמיים:</p>
-<ul><li>זוג ביד שמחכה לסט: <b>2</b> אאוטים</li><li>סטרייט דרו מסוג גאטשוט: <b>4</b> אאוטים</li><li>זוג אחד שמחכה לשני זוגות או טריפס: <b>5</b> אאוטים</li><li>שני אוברקארדים: <b>6</b> אאוטים</li><li>סטרייט דרו אופן-אנדד: <b>8</b> אאוטים</li><li>פלאש דרו: <b>9</b> אאוטים</li><li>פלאש דרו ועוד אוברקארד: <b>12</b> אאוטים</li><li>פלאש דרו וסטרייט דרו אופן-אנדד: <b>15</b> אאוטים</li></ul>
-<p>לפלאש דרו יש 9 אאוטים כי 13 קלפים מהצורה פחות ה-4 שרואים נשארים 9. לסטרייט דרו אופן-אנדד כמו 9-8-7-6 יש 8: ארבע עשירות וארבע חמישיות. מורידים אאוטים שגם נותנים ליריב יד טובה יותר, כמו קלף פלאש שמזווג את הבורד.</p>
-<p>כדי להחליט אם לעשות קול, משווים את הסיכוי לפגוע ל<a href="../pot-odds-chart/">סיכויי הקופה</a>, או מעריכים מהר עם <a href="../rule-of-2-and-4/">כלל 4 ו-2</a>.</p>
-<h2 id="flush-draw">האם לעשות קול עם פלאש דרו?</h2>
-<p>פלאש דרו פוגע ב-19.1% בטרן וב-19.6% בריבר. אם היריב יכול להמר שוב בטרן, אתה משלם על קלף אחד, ולכן משווים את 19.1% למחיר. מול אול-אין רואים את שני הקלפים: 35.0%. סופרים רק אאוטים נקיים: קלף פלאש שמזווג את הבורד יכול לתת ליריב פול האוס.</p>
-<div class="tw"><table class="t"><caption>פלאש דרו בפלופ: קול או פולד לפי המספרים בלבד</caption><thead><tr><th scope="col">גודל ההימור</th><th scope="col" class=n>אקוויטי נדרש</th><th scope="col">קלף אחד (19.1%)</th><th scope="col">אול-אין, שני קלפים (35.0%)</th></tr></thead><tbody>
-<tr><th scope="row">¼ קופה</th><td class=n>17%</td><td>קול</td><td>קול</td></tr>
-<tr><th scope="row">⅓ קופה</th><td class=n>20%</td><td>פולד, אלא אם יש סיכויים עתידיים</td><td>קול</td></tr>
-<tr><th scope="row">½ קופה</th><td class=n>25%</td><td>פולד, אלא אם יש סיכויים עתידיים</td><td>קול</td></tr>
-<tr><th scope="row">⅔ קופה</th><td class=n>29%</td><td>פולד, אלא אם יש סיכויים עתידיים</td><td>קול</td></tr>
-<tr><th scope="row">¾ קופה</th><td class=n>30%</td><td>פולד, אלא אם יש סיכויים עתידיים</td><td>קול</td></tr>
-<tr><th scope="row">קופה</th><td class=n>33%</td><td>פולד, אלא אם יש סיכויים עתידיים</td><td>קול</td></tr>
-<tr><th scope="row">1.5× קופה (הימור גדול)</th><td class=n>38%</td><td>פולד, אלא אם יש סיכויים עתידיים</td><td>פולד</td></tr>
-<tr><th scope="row">2× קופה (הימור גדול)</th><td class=n>40%</td><td>פולד, אלא אם יש סיכויים עתידיים</td><td>פולד</td></tr>
+<h2>如何数 outs</h2>
+<p>outs 是能让你成最佳牌的剩余牌张，不要重复计算：</p>
+<ul><li>口袋对等待中 set：<b>2</b> outs</li><li>卡顺听牌（gutshot）：<b>4</b> outs</li><li>一对等待两对或三条：<b>5</b> outs</li><li>两张高牌（overcards）：<b>6</b> outs</li><li>两头顺听牌（OESD）：<b>8</b> outs</li><li>同花听牌（flush draw）：<b>9</b> outs</li><li>同花听牌加一张高牌：<b>12</b> outs</li><li>同花顺双听牌（flush + OESD）：<b>15</b> outs</li></ul>
+<p>同时要扣除可能让对手反超的“脏 outs”，比如会让牌面配对形成葫芦的同花牌。</p>
+<p>决策时把中牌率与 <a href="../pot-odds-chart/">pot odds 表</a> 对比，或用 <a href="../rule-of-2-and-4/">4-2 法则</a> 快速估算。</p>
+<h2 id="flush-draw">同花听牌应该 call 吗？</h2>
+<p>同花听牌 turn 中牌率 19.1%，river 中牌率 19.6%。如果对手 turn 还能下注，只看单张 19.1%；对手 all-in 时看两张 35.0%。</p>
+<div class="tw"><table class="t"><caption>Flop 同花听牌：纯数学 call / fold</caption><thead><tr><th scope="col">下注尺度</th><th scope="col" class=n>所需胜率</th><th scope="col">单张 (19.1%)</th><th scope="col">all-in 两张 (35.0%)</th></tr></thead><tbody>
+<tr><th scope="row">¼ 底池</th><td class=n>17%</td><td>call</td><td>call</td></tr>
+<tr><th scope="row">⅓ 底池</th><td class=n>20%</td><td>fold（除非有潜在赔率）</td><td>call</td></tr>
+<tr><th scope="row">½ 底池</th><td class=n>25%</td><td>fold（除非有潜在赔率）</td><td>call</td></tr>
+<tr><th scope="row">⅔ 底池</th><td class=n>29%</td><td>fold（除非有潜在赔率）</td><td>call</td></tr>
+<tr><th scope="row">¾ 底池</th><td class=n>30%</td><td>fold（除非有潜在赔率）</td><td>call</td></tr>
+<tr><th scope="row">满池</th><td class=n>33%</td><td>fold（除非有潜在赔率）</td><td>call</td></tr>
+<tr><th scope="row">1.5× 底池（超池）</th><td class=n>38%</td><td>fold（除非有潜在赔率）</td><td>fold</td></tr>
+<tr><th scope="row">2× 底池（超池）</th><td class=n>40%</td><td>fold（除非有潜在赔率）</td><td>fold</td></tr>
 </tbody></table></div>
 
-<section class="faq" id="faq"><h2>שאלות נפוצות</h2>
-<h3>מה זה אאוטים בפוקר?</h3>
-<p>אאוטים הם הקלפים שנשארו בחפיסה ויהפכו את היד שלך לטובה ביותר. סופרים כל קלף שמשלים את הדרו פעם אחת: 9 אאוטים לפלאש דרו (צבע), 8 לסטרייט דרו אופן-אנדד (רצף) ו-4 לגאטשוט.</p>
-<h3>כמה אאוטים יש לפלאש דרו?</h3>
-<p>תשעה: 13 קלפים מהצורה פחות ארבעת הקלפים שרואים. הוא פוגע ב-19.1% בקלף הבא מהפלופ וב-35.0% עד הריבר אם רואים את שני הקלפים.</p>
-<h3>כמה אאוטים יש לסטרייט דרו אופן-אנדד?</h3>
-<p>שמונה, למשל עשר או חמש עם 9-8-7-6. הוא פוגע ב-17.0% בטרן וב-31.5% עד הריבר.</p>
-<h3>כמה אאוטים יש לגאטשוט?</h3>
-<p>ארבעה: דרגה אחת באמצע, כמו 7 עבור 9-8-6-5. זה 8.5% לקלף אחד ו-16.5% כשנשארים שני קלפים.</p>
-<h3>איך הופכים אאוטים לאחוזים?</h3>
-<p>במדויק: מחלקים את האאוטים בקלפים שלא נראו (47 בפלופ, 46 בטרן) לקלף אחד. במהירות: מכפילים את האאוטים ב-2 לקלף אחד, או ב-4 לשני קלפים (כלל 4 ו-2).</p>
+<section class="faq" id="faq"><h2>常见问题</h2>
+<h3>什么是 outs？</h3>
+<p>剩余牌堆中能让你反超成最佳牌的牌张。常见：同花听牌 9 outs，两头顺 8 outs，卡顺 4 outs。</p>
+<h3>同花听牌有多少 outs？</h3>
+<p>9 张：13 张同花色减去已见的 4 张。下一张约 19.1%，看两张约 35.0%。</p>
+<h3>两头顺听牌有多少 outs？</h3>
+<p>8 张（例如 9-8-7-6 需要 T 或 5）。turn 约 17.0%，看两张约 31.5%。</p>
+<h3>卡顺听牌有多少 outs？</h3>
+<p>4 张。单张约 8.5%，看两张约 16.5%。</p>
+<h3>如何把 outs 换成百分比？</h3>
+<p>精确：单张除以 47/46；快速估算：单张 × 2，两张 × 4（4-2 法则）。</p>
 </section>
-<h2>לתרגל במאמן החינמי</h2>
-<p>RangeLab הוא מאמן פוקר חינמי: בלי הרשמה, בלי פרסומות, עובד בטלפון וגם בלי חיבור לאינטרנט. כל מספר בעמוד הזה בא מאותם נתונים שלפיהם המאמן בודק את התשובות שלך.</p>
-<div class="cta"><a class="btn" href="../#math">לתרגל אאוטים בחינם</a><a class="btn alt" href="../#learn/quick-math">לקרוא את שיעור המתמטיקה המהירה</a></div>
-<p class="meta">מאת <a href="../about/">רז הדס</a> &middot; עודכן <bdi dir="ltr">2026-12-19</bdi> &middot; <a href="../about/#method">איך המספרים האלה נוצרו</a></p>
+<h2>在免费训练器中练习</h2>
+<p>RangeLab 是一个免费的扑克训练器：无注册、无广告，支持手机和离线使用。本页的每个数字都来自训练器判分所用的同一套数据。</p>
+<div class="cta"><a class="btn" href="../#math">免费练习 outs</a><a class="btn alt" href="../#learn/quick-math">阅读速算课程</a></div>
+<p class="meta">作者：<a href="../about/">Raz Hadas</a> &middot; 更新于 <bdi dir="ltr">2026-12-22</bdi> &middot; <a href="../about/#method">数据来源与方法</a></p>
 </main>
-<footer class="foot"><nav aria-label="נושאים"><ul><li><a href="../preflop-charts/">טבלאות פריפלופ</a></li><li><a href="../3-bet-chart/">טבלאות 3-בט</a></li><li><a href="../pot-odds-chart/">סיכויי קופה</a></li><li><a href="../poker-outs/">טבלת אאוטים</a></li><li><a href="../rule-of-2-and-4/">כלל 4 ו-2</a></li><li><a href="../hand-rankings/">דירוג ידיים</a></li><li><a href="../poker-positions/">פוזישנים</a></li><li><a href="../texas-holdem-rules/">חוקי פוקר</a></li><li><a href="../push-fold-chart/">אול-אין או פולד</a></li><li><a href="../glossary/">מילון מונחים</a></li><li><a href="../poker-quiz/">חידון פוקר</a></li><li><a href="../hands/">ידי פתיחה</a></li><li><a href="../bb-defense-chart/">טבלת הגנה בביג בליינד</a></li><li><a href="../c-bet-chart/">טבלת סי-בט</a></li><li><a href="../poker-odds-chart/">טבלת סיכויי פוקר</a></li><li><a href="../learn-poker/">ללמוד פוקר</a></li><li><a href="../about/">אודות</a></li><li><a href="../videos/">שיעורי וידאו</a></li></ul></nav>
-<p>RangeLab הוא מאמן פוקר חינמי בקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6 (6-max). <a href="../">לפתוח את המאמן</a> &middot; <a href="https://www.youtube.com/@RangeLabPoker">YouTube</a> &middot; <a href="https://github.com/RazHadas/rangelab">GitHub</a></p></footer>
+<footer class="foot"><nav aria-label="主题"><ul><li><a href="../preflop-charts/">Preflop 图表</a></li><li><a href="../3-bet-chart/">3-bet 图表</a></li><li><a href="../pot-odds-chart/">pot odds</a></li><li><a href="../poker-outs/">outs 表</a></li><li><a href="../rule-of-2-and-4/">4-2 法则</a></li><li><a href="../hand-rankings/">牌型大小</a></li><li><a href="../poker-positions/">位置</a></li><li><a href="../texas-holdem-rules/">扑克规则</a></li><li><a href="../push-fold-chart/">push/fold</a></li><li><a href="../glossary/">术语表</a></li><li><a href="../poker-quiz/">扑克测验</a></li><li><a href="../hands/">起手牌</a></li><li><a href="../bb-defense-chart/">BB 防守图表</a></li><li><a href="../c-bet-chart/">c-bet 图表</a></li><li><a href="../poker-odds-chart/">扑克概率表</a></li><li><a href="../learn-poker/">学习扑克</a></li><li><a href="../about/">关于</a></li><li><a href="../videos/">视频课程</a></li></ul></nav>
+<p>RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器。<a href="../">打开训练器</a> &middot; <a href="https://www.youtube.com/@RangeLabPoker">YouTube</a> &middot; <a href="https://github.com/RazHadas/rangelab">GitHub</a></p></footer>
 </body>
 </html>

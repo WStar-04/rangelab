@@ -1,9 +1,9 @@
 {
-  "name": "RangeLab – אימון פוקר",
+  "name": "RangeLab – 扑克训练",
   "short_name": "RangeLab",
-  "description": "אימון פוקר חינמי: טבלאות פריפלופ, אול-אין או פולד לפי נאש מדויק, ותרגילי פלופ מבוססי סולבר.",
-  "lang": "he",
-  "dir": "rtl",
+  "description": "免费扑克训练：preflop 图表、精确的 Nash push/fold 图表与基于 solver 的 flop 练习。",
+  "lang": "zh-CN",
+  "dir": "ltr",
   "start_url": "./index.html#train",
   "scope": "./",
   "display": "standalone",

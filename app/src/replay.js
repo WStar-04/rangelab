@@ -4,7 +4,7 @@
 const RP_SIX = ["UTG", "HJ", "CO", "BTN", "SB", "BB"];
 const RP_NINE = ["UTG", "UTG+1", "UTG+2", "LJ", "HJ", "CO", "BTN", "SB", "BB"];
 const RP_STREET_N = { pre: 0, flop: 3, turn: 4, river: 5 };
-const RP_FAMOUS_NOTE = "יד מטורניר: אין השוואה לסולבר (הרבה שחקנים, סטאקים קצרים, פרסי כסף).";
+const RP_FAMOUS_NOTE = "锦标赛手牌：不与 solver 对比（多人、短筹码、奖金压力）。";
 let rpStep = 0, rpId = "";
 
 const rpCards = s => (s.match(/../g) || []).map(cardOf);
@@ -22,8 +22,8 @@ function rpActionText(h, st) {
     return `${STREET_NAME[st.street]}: ${cardsLtr(cards, " ")}.`;
   }
   const who = rpWho(h, st.actor), [w, x] = st.action.split(" ");
-  return w === "fold" ? `${who}: פולד.` : w === "check" ? `${who}: צ'ק.` : w === "call" ? `${who}: קול.`
-    : w === "allin" ? `${who}: אול-אין.` : w === "bet" ? `${who}: בט ${x}${rpUnit(h)}.` : `${who}: רייז ל-${x}${rpUnit(h)}.`;
+  return w === "fold" ? `${who}：fold。` : w === "check" ? `${who}：check。` : w === "call" ? `${who}：call。`
+    : w === "allin" ? `${who}：all-in。` : w === "bet" ? `${who}：bet ${x}${rpUnit(h)}。` : `${who}：raise 到 ${x}${rpUnit(h)}。`;
 }
 function rpTableHTML(h, st) {
   // heads-up: just the two players, the small blind is the button
@@ -44,28 +44,28 @@ function rpTableHTML(h, st) {
       + `<div class="disc"><b>${seat}</b>${pl ? `<small>${pl.name ? pl.name.split(" ").slice(-1)[0] : pl.stack + rpUnit(h)}</small>` : ""}</div>${under}</div>`;
     if (seat === (h.headsUp ? "SB" : "BTN")) html += `<div class="dealer" style="left:${slot[0] + (slot[0] <= 50 ? 10 : -10)}%;top:${slot[1]}%">D</div>`;   // beside the disc: the cards sit under it
   });
-  html += `<div class="pot">קופה<b>${+st.pot.toFixed(2)}${rpUnit(h)}</b></div>`;
+  html += `<div class="pot">底池<b>${+st.pot.toFixed(2)}${rpUnit(h)}</b></div>`;
   const board = rpCards(h.board).slice(0, RP_STREET_N[st.street]);
   if (board.length) html += `<div class="board" dir="ltr">${board.map(cardHTML).join("")}</div>`;
   return html;
 }
 function rpInfoHTML(h, st, i) {
-  let html = `<p class="rp-act">${st.action === "deal" ? `<b>אול-אין</b>, ${rpActionText(h, st)}` : `<b>${STREET_NAME[st.street]}:</b> ${rpActionText(h, st)}`}${st.mistake ? ' <em class="g-bad">טעות</em>' : ""}</p>`;
+  let html = `<p class="rp-act">${st.action === "deal" ? `<b>All-in</b>，${rpActionText(h, st)}` : `<b>${STREET_NAME[st.street]}：</b>${rpActionText(h, st)}`}${st.mistake ? ' <em class="g-bad">失误</em>' : ""}</p>`;
   if (h.kind === "famous") html += `<p class="rp-note">${RP_FAMOUS_NOTE}</p>`;
   else if (st.solver) {
-    html += `<p class="rp-solver">סולבר: ${st.solver.filter(r => r[1] >= 1 || r[2]).sort((a, b) => b[1] - a[1])
+    html += `<p class="rp-solver">Solver：${st.solver.filter(r => r[1] >= 1 || r[2]).sort((a, b) => b[1] - a[1])
       .map(r => r[2] ? `<b>${r[0]} ${r[1]}%</b>` : `${r[0]} ${r[1]}%`).join(" · ")}</p>`;
     if (st.rangeEq !== undefined) {
       const opp = h.seats.find(s => s.seat !== st.actor).seat;
-      html += `<p class="rp-view">נקודת המבט של ${st.actor}: ${st.rangeEq}% מול הריינג' של ה${rpSeatWord(opp)}${st.need ? ` · צריך ${st.need}% כדי לעשות קול` : ""}</p>`;
+      html += `<p class="rp-view">${st.actor} 视角：对抗 ${rpSeatWord(opp)} range 胜率 ${st.rangeEq}%${st.need ? ` · 需要 ${st.need}% 才能 call` : ""}</p>`;
     }
   }
   html += `<p class="rp-text">${st.text}</p>`;
   if (i === h.steps.length - 1) {
-    if (h.kind === "famous") html += `<p class="rp-src">מקורות: ${h.sources.map((u, k) => `<a href="${u}" target="_blank" rel="noopener">${k + 1}</a>`).join(", ")}</p>`;
+    if (h.kind === "famous") html += `<p class="rp-src">来源：${h.sources.map((u, k) => `<a href="${u}" target="_blank" rel="noopener">${k + 1}</a>`).join(", ")}</p>`;
     const links = [];
-    if (h.lesson && LESSONS.some(l => l.id === h.lesson)) links.push(`<a class="chip" href="#learn/${h.lesson}">שיעור: ${LESSONS.find(l => l.id === h.lesson).title}</a>`);
-    if (h.drill) links.push(practice("לתרגל את זה", { mode: h.drill }));
+    if (h.lesson && LESSONS.some(l => l.id === h.lesson)) links.push(`<a class="chip" href="#learn/${h.lesson}">课程：${LESSONS.find(l => l.id === h.lesson).title}</a>`);
+    if (h.drill) links.push(practice("去练习", { mode: h.drill }));
     if (links.length) html += `<div class="rp-links">${links.join("")}</div>`;
   }
   return html;
@@ -73,20 +73,20 @@ function rpInfoHTML(h, st, i) {
 function rpRender() {
   const h = HANDS.find(x => x.id === rpId); if (!h) return;
   const st = h.steps[rpStep], n = h.steps.length;
-  $("#learnBody").innerHTML = `<a class="back" href="#learn/hands">‹ כל הידיים לדוגמה</a>`
-    + `<div class="rp-head"><small>${h.kind === "famous" ? `${h.event}${h.blinds ? ` · בליינדים ${h.blinds}` : ""}` : h.level}</small></div>`
+  $("#learnBody").innerHTML = `<a class="back" href="#learn/hands">‹ 全部例手</a>`
+    + `<div class="rp-head"><small>${h.kind === "famous" ? `${h.event}${h.blinds ? ` · 盲注 ${h.blinds}` : ""}` : h.level}</small></div>`
     + `<div class="table rp-table${h.seats.length > 6 ? " many" : ""}">${rpTableHTML(h, st)}</div>`
-    + `<div class="rp-ctl"><button class="chip" id="rpBack" ${rpStep === 0 ? "disabled" : ""}>‹ אחורה</button><span id="rpStep">שלב ${rpStep + 1}/${n}</span><button class="chip" id="rpNext" ${rpStep === n - 1 ? "disabled" : ""}>הבא ›</button></div>`
+    + `<div class="rp-ctl"><button class="chip" id="rpBack" ${rpStep === 0 ? "disabled" : ""}>‹ 上一步</button><span id="rpStep">步骤 ${rpStep + 1}/${n}</span><button class="chip" id="rpNext" ${rpStep === n - 1 ? "disabled" : ""}>下一步 ›</button></div>`
     + `<div class="rp-info">${rpInfoHTML(h, st, rpStep)}</div>`;
 }
 function renderHands(id) {
   const h = HANDS.find(x => x.id === id);
   $("#learnSub").hidden = true;
   if (!h) {
-    rpId = ""; $("#learnTitle").textContent = "ידיים לדוגמה";
+    rpId = ""; $("#learnTitle").textContent = "例手回放";
     const group = (kind, name) => { const at = x => { const i = LESSONS.findIndex(l => l.id === x.lesson); return i < 0 ? 99 : i; }, l = HANDS.filter(x => x.kind === kind).sort((a, b) => at(a) - at(b)); return l.length ? `<h2 class="rp-group">${name}</h2><ol class="lessons">${l.map((x, i) =>
       `<li><a href="#learn/hands/${x.id}"><span class="ln">${i + 1}</span><span><b>${x.title}</b><small>${x.kind === "famous" ? x.event : x.level}</small></span></a></li>`).join("")}</ol>` : ""; };
-    $("#learnBody").innerHTML = `<a class="back" href="#learn">‹ כל השיעורים</a>` + group("teaching", "ידיים ללימוד") + group("famous", "ידיים מפורסמות");
+    $("#learnBody").innerHTML = `<a class="back" href="#learn">‹ 全部课程</a>` + group("teaching", "教学例手") + group("famous", "经典牌局");
     return;
   }
   if (rpId !== id) { rpId = id; rpStep = 0; }
@@ -103,8 +103,8 @@ $("#learnBody").addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => {
   if (!rpId || !location.hash.startsWith("#learn/hands/") || e.target.closest("input, textarea")) return;
-  if (e.key === "ArrowLeft") { const b = $("#rpNext"); if (b && !b.disabled) b.click(); }
-  if (e.key === "ArrowRight") { const b = $("#rpBack"); if (b && !b.disabled) b.click(); }
+  if (e.key === "ArrowRight") { const b = $("#rpNext"); if (b && !b.disabled) b.click(); }
+  if (e.key === "ArrowLeft") { const b = $("#rpBack"); if (b && !b.disabled) b.click(); }
 });
 var RP_READY = true;
 if (location.hash.startsWith("#learn/hands")) renderLearn();

@@ -1,25 +1,25 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="zh-CN" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>מה זה סי-בט בפוקר? טבלת סי-בט לפי הפלופ (סולבר)</title>
-<meta name="description" content="באיזו תדירות לעשות סי-בט בכל מרקם פלופ, מתוך 1,755 פלופים שנפתרו: הבאטן עושה סי-בט ב-72% מול הביג בליינד, עם הימור קטן וגדול לפי הבורד.">
+<title>什么是 c-bet？按 flop 牌面分类的 c-bet 图表（solver）</title>
+<meta name="description" content="基于 1,755 个已求解 flop 的 c-bet 频率表：BTN 对抗 BB 平均 c-bet 72%，并按牌面区分小注与大注比例。">
 <link rel="canonical" href="https://rlpoker.org/c-bet-chart/">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
-<meta name="author" content="רז הדס">
+<meta name="author" content="Raz Hadas">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RangeLab">
-<meta property="og:locale" content="he_IL">
-<meta property="og:title" content="מה זה סי-בט בפוקר? טבלת סי-בט לפי הפלופ (סולבר)">
-<meta property="og:description" content="באיזו תדירות לעשות סי-בט בכל מרקם פלופ, מתוך 1,755 פלופים שנפתרו: הבאטן עושה סי-בט ב-72% מול הביג בליינד, עם הימור קטן וגדול לפי הבורד.">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="什么是 c-bet？按 flop 牌面分类的 c-bet 图表（solver）">
+<meta property="og:description" content="基于 1,755 个已求解 flop 的 c-bet 频率表：BTN 对抗 BB 平均 c-bet 72%，并按牌面区分小注与大注比例。">
 <meta property="og:url" content="https://rlpoker.org/c-bet-chart/">
 <meta property="og:image" content="https://rlpoker.org/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="מה זה סי-בט בפוקר? טבלת סי-בט לפי הפלופ (סולבר)">
-<meta name="twitter:description" content="באיזו תדירות לעשות סי-בט בכל מרקם פלופ, מתוך 1,755 פלופים שנפתרו: הבאטן עושה סי-בט ב-72% מול הביג בליינד, עם הימור קטן וגדול לפי הבורד.">
+<meta name="twitter:title" content="什么是 c-bet？按 flop 牌面分类的 c-bet 图表（solver）">
+<meta name="twitter:description" content="基于 1,755 个已求解 flop 的 c-bet 频率表：BTN 对抗 BB 平均 c-bet 72%，并按牌面区分小注与大注比例。">
 <meta name="twitter:image" content="https://rlpoker.org/og-image.jpg">
 <meta name="theme-color" content="#0f4a42">
 <link rel="icon" href="../icon-192.png">
@@ -35,7 +35,7 @@
    "name": "RangeLab",
    "alternateName": "RangeLab Poker",
    "url": "https://rlpoker.org/",
-   "description": "RangeLab הוא מאמן פוקר חינמי בעברית ובקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6: טבלאות פריפלופ מסולבר, אול-אין או פולד, סיכויי קופה ואאוטים, ושיעורים קצרים למתחילים. בלי הרשמה ובלי פרסומות, ועובד בטלפון.",
+   "description": "RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器：包含 solver preflop range 图表、push/fold、pot odds 与 outs，以及简短的新手课程。无注册、无广告、支持手机。",
    "logo": "https://rlpoker.org/icon-512.png",
    "sameAs": [
     "https://www.youtube.com/@RangeLabPoker",
@@ -46,10 +46,10 @@
    "@type": "WebSite",
    "@id": "https://rlpoker.org/#site",
    "name": "RangeLab",
-   "alternateName": "RangeLab אימון פוקר",
+   "alternateName": "RangeLab 扑克训练",
    "url": "https://rlpoker.org/",
-   "inLanguage": "he",
-   "description": "RangeLab הוא מאמן פוקר חינמי בעברית ובקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6: טבלאות פריפלופ מסולבר, אול-אין או פולד, סיכויי קופה ואאוטים, ושיעורים קצרים למתחילים. בלי הרשמה ובלי פרסומות, ועובד בטלפון.",
+   "inLanguage": "zh-CN",
+   "description": "RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器：包含 solver preflop range 图表、push/fold、pot odds 与 outs，以及简短的新手课程。无注册、无广告、支持手机。",
    "publisher": {
     "@id": "https://rlpoker.org/#org"
    }
@@ -57,7 +57,7 @@
   {
    "@type": "Person",
    "@id": "https://rlpoker.org/about/#raz",
-   "name": "רז הדס",
+   "name": "Raz Hadas",
    "alternateName": "Raz Hadas",
    "url": "https://rlpoker.org/about/",
    "sameAs": [
@@ -68,21 +68,21 @@
    "@type": "WebPage",
    "@id": "https://rlpoker.org/c-bet-chart/#page",
    "url": "https://rlpoker.org/c-bet-chart/",
-   "name": "מה זה סי-בט בפוקר? טבלת סי-בט לפי הפלופ (סולבר)",
-   "description": "באיזו תדירות לעשות סי-בט בכל מרקם פלופ, מתוך 1,755 פלופים שנפתרו: הבאטן עושה סי-בט ב-72% מול הביג בליינד, עם הימור קטן וגדול לפי הבורד.",
-   "inLanguage": "he",
-   "keywords": "פוקר, טקסס הולדם, פוקר למתחילים, איך לשחק פוקר, חוקי פוקר, אימון פוקר, פוקר חינם בעברית",
+   "name": "什么是 c-bet？按 flop 牌面分类的 c-bet 图表（solver）",
+   "description": "基于 1,755 个已求解 flop 的 c-bet 频率表：BTN 对抗 BB 平均 c-bet 72%，并按牌面区分小注与大注比例。",
+   "inLanguage": "zh-CN",
+   "keywords": "扑克, 德州扑克, 扑克新手, 德州扑克教学, 扑克规则, 扑克训练, 免费扑克",
    "about": [
     {
      "@type": "Thing",
-     "name": "פוקר"
+     "name": "扑克"
     },
     {
      "@type": "Thing",
-     "name": "טקסס הולדם"
+     "name": "德州扑克"
     }
    ],
-   "abstract": "סי-בט (continuation bet, הימור המשך) הוא הימור על הפלופ של השחקן שעשה רייז לפני הפלופ.",
+   "abstract": "c-bet（continuation bet，持续下注）是 preflop 加注者在 flop 上的第一次下注。",
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -98,7 +98,7 @@
    "author": {
     "@id": "https://rlpoker.org/about/#raz"
    },
-   "dateModified": "2026-12-19",
+   "dateModified": "2026-12-22",
    "primaryImageOfPage": "https://rlpoker.org/og-image.jpg"
   },
   {
@@ -113,7 +113,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "טבלת סי-בט",
+     "name": "c-bet 图表",
      "item": "https://rlpoker.org/c-bet-chart/"
     }
    ]
@@ -124,26 +124,26 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "באיזו תדירות כדאי לעשות סי-בט?",
+     "name": "通常应该多频繁 c-bet？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "בפתרון הזה של באטן מול ביג בליינד, בממוצע בערך 72% מהמקרים, אבל זה נע בין כ-23% ל-100% לפי הפלופ."
+      "text": "在 BTN vs BB 中平均约 72%，但不同 flop 范围很大，从约 23% 到 100% 不等。"
      }
     },
     {
      "@type": "Question",
-     "name": "סי-בט קטן או גדול?",
+     "name": "c-bet 该打小还是打大？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "בדרך כלל קטן: 41% מהטווח מהמר שליש מהקופה ו-31% מהמר שלושה רבעים. הימורים גדולים מופיעים בבורדים מחוברים, שם הטווח מקוטב."
+      "text": "整体以小注为主：41% 用 1/3 底池，31% 用 3/4 底池。大注主要出现在两极化的连张牌面。"
      }
     },
     {
      "@type": "Question",
-     "name": "מה זה סי-בט?",
+     "name": "什么是 c-bet？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "סי-בט (הימור המשך): השחקן שעשה רייז לפני הפלופ מהמר שוב בפלופ."
+      "text": "c-bet（持续下注）：preflop 的加注者在 flop 上继续主动下注。"
      }
     }
    ]
@@ -173,9 +173,9 @@ function gtag(){ dataLayer.push(arguments); }
   function show() {
     if (c) return;
     var b = document.createElement("div");
-    b.id = "rl-consent"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "הסכמה לעוגיות");
-    b.innerHTML = '<span>RangeLab משתמש בעוגיות של Google Analytics כדי להבין אילו שיעורים עוזרים.</span>'
-      + '<button type="button" data-v="granted">אישור</button><button type="button" data-v="denied">לא, תודה</button>';
+    b.id = "rl-consent"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Cookie 同意提示");
+    b.innerHTML = '<span>RangeLab 使用 Google Analytics Cookie 来了解哪些课程最有帮助。</span>'
+      + '<button type="button" data-v="granted">同意</button><button type="button" data-v="denied">不用了，谢谢</button>';
     b.addEventListener("click", function (e) { var v = e.target && e.target.getAttribute("data-v"); if (v) window.rlConsent(v); });
     document.body.appendChild(b);
   }
@@ -183,7 +183,7 @@ function gtag(){ dataLayer.push(arguments); }
 })();
 </script>
 <style>
-#rl-consent{direction:rtl;position:fixed;left:12px;right:12px;bottom:88px;z-index:9999;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;background:#1b2330;color:#e9eef5;font:14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#rl-consent{direction:ltr;position:fixed;left:12px;right:12px;bottom:88px;z-index:9999;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;background:#1b2330;color:#e9eef5;font:14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 #rl-consent button{border:0;border-radius:8px;padding:7px 14px;font:600 13px system-ui,sans-serif;cursor:pointer}
 #rl-consent [data-v=granted]{background:#2e9d6a;color:#fff}
 #rl-consent [data-v=denied]{background:transparent;color:#c9d2de;text-decoration:underline}
@@ -237,7 +237,7 @@ function gtag(){ dataLayer.push(arguments); }
 
 :root{padding:0}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Barlow",system-ui,-apple-system,"Segoe UI","Arial Hebrew",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Barlow","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -261,7 +261,7 @@ table.t caption{caption-side:top;text-align:start;font-weight:600;padding:0 0 6p
 table.t td.n,table.t th.n{text-align:end;white-space:nowrap}
 table.t td.n{direction:ltr}
 table.rg{direction:ltr;border-collapse:separate;border-spacing:2px;width:100%;max-width:560px;table-layout:fixed;font:600 clamp(8.5px,2.3vw,12.5px)/1 "Barlow Condensed","Barlow",sans-serif;margin:8px 0}
-table.rg caption{direction:rtl;caption-side:top;text-align:start;font:600 14.5px "Barlow","Arial Hebrew",Arial,sans-serif;color:var(--muted);padding:0 0 6px}
+table.rg caption{direction:ltr;caption-side:top;text-align:start;font:600 14.5px "Barlow","PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;color:var(--muted);padding:0 0 6px}
 table.rg td{background:var(--fold-cell);color:var(--fold-cell-ink);text-align:center;padding:0;height:clamp(22px,6.3vw,38px);border-radius:3px;overflow:hidden}
 table.rg td.r{background:var(--raise);color:var(--on-color)}
 table.rg td.c{background:var(--call);color:var(--on-color)}
@@ -295,33 +295,33 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 </style>
 </head>
 <body>
-<header class="bar"><a class="brand" href="../">Range<i>Lab</i></a><nav aria-label="אתר"><a href="../texas-holdem-rules/">חוקי פוקר</a><a href="../preflop-charts/">טבלאות</a><a href="../pot-odds-chart/">מתמטיקת פוקר</a><a href="../learn-poker/">ללמוד</a><a href="../#train">המאמן</a></nav></header>
+<header class="bar"><a class="brand" href="../">Range<i>Lab</i></a><nav aria-label="站点导航"><a href="../texas-holdem-rules/">扑克规则</a><a href="../preflop-charts/">图表</a><a href="../pot-odds-chart/">扑克数学</a><a href="../learn-poker/">学习</a><a href="../#train">训练器</a></nav></header>
 <main>
-<p class="crumb"><a href="../">RangeLab</a> &rsaquo; טבלת סי-בט</p>
-<h1>סי-בט בפוקר: באיזו תדירות לעשות סי-בט בכל פלופ</h1>
-<p class="answer"><strong>סי-בט (continuation bet, הימור המשך) הוא הימור על הפלופ של השחקן שעשה רייז לפני הפלופ.</strong> בכל 1,755 הפלופים שנפתרו, הבאטן עושה סי-בט עם 72% מהטווח שלו אחרי שהביג בליינד עושה צ'ק: 41% בהימור קטן (שליש מהקופה) ו-31% בהימור גדול. לפי הקלף הגבוה, הוא מהמר הכי הרבה בפלופים של נסיך גבוה (82%) והכי מעט בפלופים של מלך גבוה (64%); בפלופ מונוטון רק 49%.</p>
-<div class="cta"><a class="btn" href="../#train">לתרגל סי-בט בפלופ בחינם</a><a class="btn alt" href="../learn/cbet/">לקרוא את שיעור הסי-בט</a></div>
-<h2>תדירות סי-בט לפי מרקם הפלופ</h2>
-<div class="tw"><table class="t"><caption>הקלף הגבוה ביותר בפלופ: סי-בט של הבאטן אחרי שהביג בליינד עושה צ'ק</caption><thead><tr><th scope="col">פלופ</th><th scope="col" class=n>סי-בט</th><th scope="col" class=n>קטן (33% מהקופה)</th><th scope="col" class=n>גדול (75% מהקופה)</th><th scope="col" class=n>חלק מהפלופים</th></tr></thead><tbody>
-<tr><th scope="row">אס גבוה</th><td class=n>72.5%</td><td class=n>33.7%</td><td class=n>38.8%</td><td class=n>21.7%</td></tr>
-<tr><th scope="row">מלך גבוה</th><td class=n>63.6%</td><td class=n>40.0%</td><td class=n>23.6%</td><td class=n>18.3%</td></tr>
-<tr><th scope="row">מלכה גבוהה</th><td class=n>76.5%</td><td class=n>49.6%</td><td class=n>26.9%</td><td class=n>15.2%</td></tr>
-<tr><th scope="row">נסיך גבוה</th><td class=n>82.5%</td><td class=n>49.8%</td><td class=n>32.7%</td><td class=n>12.4%</td></tr>
-<tr><th scope="row">עשר גבוה</th><td class=n>72.3%</td><td class=n>42.2%</td><td class=n>30.1%</td><td class=n>9.9%</td></tr>
-<tr><th scope="row">תשע גבוה או נמוך יותר</th><td class=n>69.4%</td><td class=n>36.9%</td><td class=n>32.5%</td><td class=n>22.4%</td></tr>
+<p class="crumb"><a href="../">RangeLab</a> &rsaquo; c-bet 图表</p>
+<h1>c-bet 图表：不同 flop 应该多频繁下注</h1>
+<p class="answer"><strong>c-bet（continuation bet，持续下注）是 preflop 加注者在 flop 上的第一次下注。</strong> 在全部 1,755 个已求解 flop 中，BB check 后 BTN 平均用 72% 的 range 做 c-bet：其中 41% 为小注（1/3 底池），31% 为大注。按最高牌看，J 高牌面下注最多（82%），K 高牌面最少（64%）；单色面仅为 49%。</p>
+<div class="cta"><a class="btn" href="../#train">免费练习 flop c-bet</a><a class="btn alt" href="../learn/cbet/">阅读 c-bet 课程</a></div>
+<h2>按牌面结构的 c-bet 频率</h2>
+<div class="tw"><table class="t"><caption>Flop 最高牌：BB check 后 BTN 的 c-bet 频率</caption><thead><tr><th scope="col">Flop 类型</th><th scope="col" class=n>c-bet</th><th scope="col" class=n>小注（33% 底池）</th><th scope="col" class=n>大注（75% 底池）</th><th scope="col" class=n>牌面占比</th></tr></thead><tbody>
+<tr><th scope="row">A 高牌面</th><td class=n>72.5%</td><td class=n>33.7%</td><td class=n>38.8%</td><td class=n>21.7%</td></tr>
+<tr><th scope="row">K 高牌面</th><td class=n>63.6%</td><td class=n>40.0%</td><td class=n>23.6%</td><td class=n>18.3%</td></tr>
+<tr><th scope="row">Q 高牌面</th><td class=n>76.5%</td><td class=n>49.6%</td><td class=n>26.9%</td><td class=n>15.2%</td></tr>
+<tr><th scope="row">J 高牌面</th><td class=n>82.5%</td><td class=n>49.8%</td><td class=n>32.7%</td><td class=n>12.4%</td></tr>
+<tr><th scope="row">T 高牌面</th><td class=n>72.3%</td><td class=n>42.2%</td><td class=n>30.1%</td><td class=n>9.9%</td></tr>
+<tr><th scope="row">9 高或更低</th><td class=n>69.4%</td><td class=n>36.9%</td><td class=n>32.5%</td><td class=n>22.4%</td></tr>
 </tbody></table></div>
-<div class="tw"><table class="t"><caption>הצבעים בפלופ: סי-בט של הבאטן אחרי שהביג בליינד עושה צ'ק</caption><thead><tr><th scope="col">פלופ</th><th scope="col" class=n>סי-בט</th><th scope="col" class=n>קטן (33% מהקופה)</th><th scope="col" class=n>גדול (75% מהקופה)</th><th scope="col" class=n>חלק מהפלופים</th></tr></thead><tbody>
-<tr><th scope="row">שני צבעים (אפשר פלאש דרו)</th><td class=n>71.3%</td><td class=n>40.3%</td><td class=n>31.1%</td><td class=n>55.1%</td></tr>
-<tr><th scope="row">שלושה צבעים שונים</th><td class=n>75.9%</td><td class=n>42.7%</td><td class=n>33.2%</td><td class=n>39.8%</td></tr>
-<tr><th scope="row">צבע אחד (מונוטון)</th><td class=n>49.2%</td><td class=n>32.6%</td><td class=n>16.6%</td><td class=n>5.2%</td></tr>
+<div class="tw"><table class="t"><caption>Flop 花色：BB check 后 BTN 的 c-bet 频率</caption><thead><tr><th scope="col">Flop 类型</th><th scope="col" class=n>c-bet</th><th scope="col" class=n>小注（33% 底池）</th><th scope="col" class=n>大注（75% 底池）</th><th scope="col" class=n>牌面占比</th></tr></thead><tbody>
+<tr><th scope="row">两花色（听花面）</th><td class=n>71.3%</td><td class=n>40.3%</td><td class=n>31.1%</td><td class=n>55.1%</td></tr>
+<tr><th scope="row">三花色（彩虹面）</th><td class=n>75.9%</td><td class=n>42.7%</td><td class=n>33.2%</td><td class=n>39.8%</td></tr>
+<tr><th scope="row">单色面</th><td class=n>49.2%</td><td class=n>32.6%</td><td class=n>16.6%</td><td class=n>5.2%</td></tr>
 </tbody></table></div>
-<div class="tw"><table class="t"><caption>זוגות וסטרייטים: סי-בט של הבאטן אחרי שהביג בליינד עושה צ'ק</caption><thead><tr><th scope="col">פלופ</th><th scope="col" class=n>סי-בט</th><th scope="col" class=n>קטן (33% מהקופה)</th><th scope="col" class=n>גדול (75% מהקופה)</th><th scope="col" class=n>חלק מהפלופים</th></tr></thead><tbody>
-<tr><th scope="row">לא מחוברים</th><td class=n>76.0%</td><td class=n>39.9%</td><td class=n>36.0%</td><td class=n>64.3%</td></tr>
-<tr><th scope="row">מחוברים (סטרייט דרו)</th><td class=n>62.4%</td><td class=n>29.5%</td><td class=n>32.9%</td><td class=n>18.5%</td></tr>
-<tr><th scope="row">בורד עם זוג</th><td class=n>67.6%</td><td class=n>56.4%</td><td class=n>11.1%</td><td class=n>17.2%</td></tr>
+<div class="tw"><table class="t"><caption>对子与连张：BB check 后 BTN 的 c-bet 频率</caption><thead><tr><th scope="col">Flop 类型</th><th scope="col" class=n>c-bet</th><th scope="col" class=n>小注（33% 底池）</th><th scope="col" class=n>大注（75% 底池）</th><th scope="col" class=n>牌面占比</th></tr></thead><tbody>
+<tr><th scope="row">非连张面</th><td class=n>76.0%</td><td class=n>39.9%</td><td class=n>36.0%</td><td class=n>64.3%</td></tr>
+<tr><th scope="row">连张面（顺子听牌）</th><td class=n>62.4%</td><td class=n>29.5%</td><td class=n>32.9%</td><td class=n>18.5%</td></tr>
+<tr><th scope="row">公对面</th><td class=n>67.6%</td><td class=n>56.4%</td><td class=n>11.1%</td><td class=n>17.2%</td></tr>
 </tbody></table></div>
-<h2>דוגמאות לפלופים</h2>
-<div class="tw"><table class="t"><caption>אחוז הטווח של הבאטן שמהמר</caption><thead><tr><th scope="col">פלופ</th><th scope="col" class=n>סי-בט</th><th scope="col" class=n>קטן</th><th scope="col" class=n>גדול</th></tr></thead><tbody>
+<h2>典型 flop 示例</h2>
+<div class="tw"><table class="t"><caption>BTN 下注手牌占比</caption><thead><tr><th scope="col">Flop</th><th scope="col" class=n>c-bet</th><th scope="col" class=n>小注</th><th scope="col" class=n>大注</th></tr></thead><tbody>
 <tr><th scope="row"><bdi dir="ltr">K♠ 7♥ 2♦</bdi></th><td class=n>75%</td><td class=n>66%</td><td class=n>10%</td></tr>
 <tr><th scope="row"><bdi dir="ltr">A♠ 8♥ 3♦</bdi></th><td class=n>71%</td><td class=n>38%</td><td class=n>33%</td></tr>
 <tr><th scope="row"><bdi dir="ltr">9♠ 8♥ 7♦</bdi></th><td class=n>49%</td><td class=n>12%</td><td class=n>37%</td></tr>
@@ -331,8 +331,8 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 <tr><th scope="row"><bdi dir="ltr">6♠ 5♥ 2♥</bdi></th><td class=n>89%</td><td class=n>39%</td><td class=n>51%</td></tr>
 <tr><th scope="row"><bdi dir="ltr">Q♠ J♥ 10♦</bdi></th><td class=n>83%</td><td class=n>22%</td><td class=n>61%</td></tr>
 </tbody></table></div>
-<h2>הפלופים עם הכי הרבה והכי מעט סי-בטים</h2>
-<div class="tw"><table class="t"><thead><tr><th scope="col">הכי הרבה סי-בטים</th><th scope="col" class=n>סי-בט</th><th scope="col">הכי מעט סי-בטים</th><th scope="col" class=n>סי-בט</th></tr></thead><tbody>
+<h2>c-bet 最高和最低的 flop</h2>
+<div class="tw"><table class="t"><thead><tr><th scope="col">最高 c-bet</th><th scope="col" class=n>频率</th><th scope="col">最低 c-bet</th><th scope="col" class=n>频率</th></tr></thead><tbody>
 <tr><th scope="row"><bdi dir="ltr">6♠ 2♥ 2♦</bdi></th><td class=n>100%</td><td><bdi dir="ltr">8♠ 7♥ 6♦</bdi></td><td class=n>23%</td></tr>
 <tr><th scope="row"><bdi dir="ltr">7♠ 2♥ 2♦</bdi></th><td class=n>100%</td><td><bdi dir="ltr">8♠ 8♥ 7♦</bdi></td><td class=n>25%</td></tr>
 <tr><th scope="row"><bdi dir="ltr">J♠ 6♥ 2♦</bdi></th><td class=n>100%</td><td><bdi dir="ltr">8♠ 7♠ 6♥</bdi></td><td class=n>26%</td></tr>
@@ -342,25 +342,25 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 <tr><th scope="row"><bdi dir="ltr">4♠ 2♠ 2♥</bdi></th><td class=n>100%</td><td><bdi dir="ltr">A♠ 8♠ 8♥</bdi></td><td class=n>28%</td></tr>
 <tr><th scope="row"><bdi dir="ltr">4♠ 3♥ 3♦</bdi></th><td class=n>100%</td><td><bdi dir="ltr">8♠ 8♥ 7♠</bdi></td><td class=n>28%</td></tr>
 </tbody></table></div>
-<h2>איך להשתמש בזה</h2>
-<ul><li><b>בורדים יבשים עם קלף גבוה אחד</b> (<bdi dir="ltr">K-7-2</bdi>): להמר הרבה ובסכום קטן. למי שעשה רייז יש הרבה יותר קלפים גבוהים מאשר לביג בליינד.</li><li><b>בורדים נמוכים עם זוג</b> (<bdi dir="ltr">6-2-2</bdi>): להמר כמעט בכל יד, בסכום קטן.</li><li><b>בורדים מחוברים באמצע</b> (<bdi dir="ltr">9-8-7</bdi>): יותר צ'קים; כשמהמרים, להמר גדול עם ידים חזקות ודרואים טובים.</li><li><b>בורדים עם זוג או עם צבע אחד</b>: הימורים קטנים, ויותר צ'קים בפלופ מונוטון.</li></ul>
-<p>איך זה נעשה: TexasSolver פתר כל אחד מ-1,755 הפלופים השונים מבחינה אסטרטגית, עבור פתיחה של באטן שהביג בליינד עושה לה קול (100bb, שני גדלי הימור), כל אחד עד דיוק של כ-0.5% מהקופה. כל פלופ נשקל לפי מספר הפלופים האפשריים (מתוך 22,100) שהוא מייצג. המספרים הם אחוז הטווח כולו של הבאטן שמהמר.</p>
-<p>לתרגול: <a href="../learn/cbet/">שיעור הסי-בט</a> &middot; <a href="../learn/bet-size/">גדלי הימור</a>.</p>
+<h2>如何使用这张表</h2>
+<ul><li><b>单高牌干燥面</b>（<bdi dir="ltr">K-7-2</bdi>）：高频下小注，加注者的高牌优势非常明显。</li><li><b>低牌公对面</b>（<bdi dir="ltr">6-2-2</bdi>）：几乎全 range 下小注。</li><li><b>中等连张面</b>（<bdi dir="ltr">9-8-7</bdi>）：增加 check，下注时多用大尺度配合强牌和好听牌。</li><li><b>公对面或单色面</b>：偏小注；单色面需要更多 check。</li></ul>
+<p>数据来源：使用 TexasSolver 对 BTN open、BB call（100bb，两种下注尺度）的全部 1,755 个战略等价 flop 进行求解，精度约 0.5% 底池，并按出现权重加权平均。</p>
+<p>延伸阅读：<a href="../learn/cbet/">c-bet 课程</a> &middot; <a href="../learn/bet-size/">下注尺度课程</a>。</p>
 
-<section class="faq" id="faq"><h2>שאלות נפוצות</h2>
-<h3>באיזו תדירות כדאי לעשות סי-בט?</h3>
-<p>בפתרון הזה של באטן מול ביג בליינד, בממוצע בערך 72% מהמקרים, אבל זה נע בין כ-23% ל-100% לפי הפלופ.</p>
-<h3>סי-בט קטן או גדול?</h3>
-<p>בדרך כלל קטן: 41% מהטווח מהמר שליש מהקופה ו-31% מהמר שלושה רבעים. הימורים גדולים מופיעים בבורדים מחוברים, שם הטווח מקוטב.</p>
-<h3>מה זה סי-בט?</h3>
-<p>סי-בט (הימור המשך): השחקן שעשה רייז לפני הפלופ מהמר שוב בפלופ.</p>
+<section class="faq" id="faq"><h2>常见问题</h2>
+<h3>通常应该多频繁 c-bet？</h3>
+<p>在 BTN vs BB 中平均约 72%，但不同 flop 范围很大，从约 23% 到 100% 不等。</p>
+<h3>c-bet 该打小还是打大？</h3>
+<p>整体以小注为主：41% 用 1/3 底池，31% 用 3/4 底池。大注主要出现在两极化的连张牌面。</p>
+<h3>什么是 c-bet？</h3>
+<p>c-bet（持续下注）：preflop 的加注者在 flop 上继续主动下注。</p>
 </section>
-<h2>לתרגל במאמן החינמי</h2>
-<p>RangeLab הוא מאמן פוקר חינמי: בלי הרשמה, בלי פרסומות, עובד בטלפון וגם בלי חיבור לאינטרנט. כל מספר בעמוד הזה בא מאותם נתונים שלפיהם המאמן בודק את התשובות שלך.</p>
-<div class="cta"><a class="btn" href="../#train">לתרגל סי-בט בפלופ בחינם</a><a class="btn alt" href="../learn/cbet/">לקרוא את שיעור הסי-בט</a></div>
-<p class="meta">מאת <a href="../about/">רז הדס</a> &middot; עודכן <bdi dir="ltr">2026-12-19</bdi> &middot; <a href="../about/#method">איך המספרים האלה נוצרו</a></p>
+<h2>在免费训练器中练习</h2>
+<p>RangeLab 是一个免费的扑克训练器：无注册、无广告，支持手机和离线使用。本页的每个数字都来自训练器判分所用的同一套数据。</p>
+<div class="cta"><a class="btn" href="../#train">免费练习 flop c-bet</a><a class="btn alt" href="../learn/cbet/">阅读 c-bet 课程</a></div>
+<p class="meta">作者：<a href="../about/">Raz Hadas</a> &middot; 更新于 <bdi dir="ltr">2026-12-22</bdi> &middot; <a href="../about/#method">数据来源与方法</a></p>
 </main>
-<footer class="foot"><nav aria-label="נושאים"><ul><li><a href="../preflop-charts/">טבלאות פריפלופ</a></li><li><a href="../3-bet-chart/">טבלאות 3-בט</a></li><li><a href="../pot-odds-chart/">סיכויי קופה</a></li><li><a href="../poker-outs/">טבלת אאוטים</a></li><li><a href="../rule-of-2-and-4/">כלל 4 ו-2</a></li><li><a href="../hand-rankings/">דירוג ידיים</a></li><li><a href="../poker-positions/">פוזישנים</a></li><li><a href="../texas-holdem-rules/">חוקי פוקר</a></li><li><a href="../push-fold-chart/">אול-אין או פולד</a></li><li><a href="../glossary/">מילון מונחים</a></li><li><a href="../poker-quiz/">חידון פוקר</a></li><li><a href="../hands/">ידי פתיחה</a></li><li><a href="../bb-defense-chart/">טבלת הגנה בביג בליינד</a></li><li><a href="../c-bet-chart/">טבלת סי-בט</a></li><li><a href="../poker-odds-chart/">טבלת סיכויי פוקר</a></li><li><a href="../learn-poker/">ללמוד פוקר</a></li><li><a href="../about/">אודות</a></li><li><a href="../videos/">שיעורי וידאו</a></li></ul></nav>
-<p>RangeLab הוא מאמן פוקר חינמי בקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6 (6-max). <a href="../">לפתוח את המאמן</a> &middot; <a href="https://www.youtube.com/@RangeLabPoker">YouTube</a> &middot; <a href="https://github.com/RazHadas/rangelab">GitHub</a></p></footer>
+<footer class="foot"><nav aria-label="主题"><ul><li><a href="../preflop-charts/">Preflop 图表</a></li><li><a href="../3-bet-chart/">3-bet 图表</a></li><li><a href="../pot-odds-chart/">pot odds</a></li><li><a href="../poker-outs/">outs 表</a></li><li><a href="../rule-of-2-and-4/">4-2 法则</a></li><li><a href="../hand-rankings/">牌型大小</a></li><li><a href="../poker-positions/">位置</a></li><li><a href="../texas-holdem-rules/">扑克规则</a></li><li><a href="../push-fold-chart/">push/fold</a></li><li><a href="../glossary/">术语表</a></li><li><a href="../poker-quiz/">扑克测验</a></li><li><a href="../hands/">起手牌</a></li><li><a href="../bb-defense-chart/">BB 防守图表</a></li><li><a href="../c-bet-chart/">c-bet 图表</a></li><li><a href="../poker-odds-chart/">扑克概率表</a></li><li><a href="../learn-poker/">学习扑克</a></li><li><a href="../about/">关于</a></li><li><a href="../videos/">视频课程</a></li></ul></nav>
+<p>RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器。<a href="../">打开训练器</a> &middot; <a href="https://www.youtube.com/@RangeLabPoker">YouTube</a> &middot; <a href="https://github.com/RazHadas/rangelab">GitHub</a></p></footer>
 </body>
 </html>

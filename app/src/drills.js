@@ -3,13 +3,13 @@
 // Train opens on the last drill you played (S.drill); new players, and anyone who taps "‹ Drills", see the picker:
 // one card per drill in a suggested order, with your accuracy. Inside a drill the filter chips sit behind Options.
 var DRILLS = [
-  { id: "rfi", group: "פריפלופ", name: "אף אחד עוד לא עשה רייז", blurb: "כולם עשו פולד עד אליך: רייז, לימפ או פולד.", lesson: "raise-first" },
-  { id: "vs", group: "פריפלופ", name: "מול רייז", blurb: "מישהו פתח: 3-בט, קול או פולד.", lesson: "three-or-fold" },
-  { id: "vs3", group: "פריפלופ", name: "מול 3-בט", blurb: "פתחת וקיבלת רי-רייז: 4-בט, קול או פולד.", lesson: "facing-3bet" },
-  { id: "vs4", group: "פריפלופ", name: "מול 4-בט", blurb: "עשית 3-בט והפותח עשה רייז שוב: 5-בט, קול או פולד.", lesson: "facing-3bet" },
-  { id: "pf", group: "פריפלופ", name: "סטאק קצר", blurb: "15bb או פחות: אול-אין או פולד, עם תשובות מדויקות.", lesson: "push-fold" },
-  { id: "post", group: "אחרי הפלופ", name: "אחרי הפלופ", blurb: "מצבי פלופ מהסולבר: צ'ק, בט, קול או רייז.", lesson: "cbet" },
-  { id: "hand", group: "אחרי הפלופ", name: "יד מלאה", blurb: "משחקים יד שלמה, משני הקלפים שלך ועד הריבר.", lesson: "full-hand" },
+  { id: "rfi", group: "Preflop", name: "无人 open", blurb: "前面全 fold 到你：open raise、limp 或 fold。", lesson: "raise-first" },
+  { id: "vs", group: "Preflop", name: "面对 raise", blurb: "有人已经 open：3-bet、call 或 fold。", lesson: "three-or-fold" },
+  { id: "vs3", group: "Preflop", name: "面对 3-bet", blurb: "你 open 后遭到再加注：4-bet、call 或 fold。", lesson: "facing-3bet" },
+  { id: "vs4", group: "Preflop", name: "面对 4-bet", blurb: "你 3-bet 后对方再次加注：5-bet、call 或 fold。", lesson: "facing-3bet" },
+  { id: "pf", group: "Preflop", name: "短筹码", blurb: "15bb 或更少：all-in 或 fold，精确 Nash 解。", lesson: "push-fold" },
+  { id: "post", group: "Flop 后", name: "Flop 后", blurb: "来自 solver 的 flop 场景：check、bet、call 或 raise。", lesson: "cbet" },
+  { id: "hand", group: "Flop 后", name: "完整手牌", blurb: "完整打完一手牌，从翻前两张底牌直到 river。", lesson: "full-hand" },
 ];
 const trainView = () => document.querySelector('.view[data-view="train"]');
 function drillAvailable(id) {
@@ -38,7 +38,7 @@ function renderPicker() {
     const s = drillStats(d.id), pct = drillPct(s);
     h += `<button class="drill${d.id === rec ? " rec" : ""}" data-d="${d.id}"><span class="dn">${i + 1}</span>`
       + `<span class="dt"><b>${d.name}</b><small>${d.blurb}</small></span>`
-      + `<span class="ds">${d.id === rec ? `<em>מומלץ</em>` : ""}${s.n ? `${pct}% · ${s.n > 1 ? s.n + " ידיים" : "יד אחת"}` : "חדש"}</span></button>`;
+      + `<span class="ds">${d.id === rec ? `<em>推荐</em>` : ""}${s.n ? `${pct}% · ${s.n} 手` : "未开始"}</span></button>`;
   });
   $("#drillList").innerHTML = h;
 }
@@ -73,11 +73,11 @@ function drillTick(ok) {
   if (pct >= 80) {
     const next = DRILLS.slice(i + 1).find(x => drillAvailable(x.id));
     if (!next) return;
-    box.innerHTML = `<b>${pct}% נכון ב-${SUGGEST_AT} ידיים.</b>מוכנים לתרגיל הבא?<span class="sbtns"><button class="primary" data-switch="${next.id}">לנסות: ${next.name} ›</button><button class="ghost" data-keep>להמשיך כאן</button></span>`;
+    box.innerHTML = `<b>${SUGGEST_AT} 手内正确率 ${pct}%。</b>准备好进入下一个练习了吗？<span class="sbtns"><button class="primary" data-switch="${next.id}">尝试：${next.name} ›</button><button class="ghost" data-keep>继续这里</button></span>`;
   } else if (pct < 60 && d && window.LESSONS) {
     const l = LESSONS.find(x => x.id === d.lesson);
     if (!l) return;
-    box.innerHTML = `<b>${pct}% נכון ב-${SUGGEST_AT} ידיים.</b>התרגיל הזה מסובך. השיעור מסביר את הרעיון שמאחורי התשובות.<br><a href="#learn/${l.id}">לקרוא: ${l.title} ›</a>`;
+    box.innerHTML = `<b>${SUGGEST_AT} 手内正确率 ${pct}%。</b>这个练习有点难，对应课程会解释答案背后的思路。<br><a href="#learn/${l.id}">阅读：${l.title} ›</a>`;
   } else return;
   run.shown = true; box.hidden = false;
 }

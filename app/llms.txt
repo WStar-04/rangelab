@@ -1,75 +1,64 @@
 # RangeLab
 
-> RangeLab is a free, open-source Hebrew-language poker trainer for beginners (no-limit Texas Hold'em, 6-max): preflop range charts from a GTOpen solve, exact Nash push/fold charts, solver-based flop spots, pot-odds and outs math, and free short lessons. No sign-up, works on a phone and offline.
+> RangeLab is a free, open-source Chinese-language poker trainer for beginners (no-limit Texas Hold'em, 6-max): preflop range charts from a GTOpen solve, exact Nash push/fold charts, solver-based flop spots, pot-odds and outs math, and free short lessons. No sign-up, works on a phone and offline.
 
-> RangeLab הוא מאמן פוקר חינמי בעברית ובקוד פתוח למתחילים: טקסס הולדם נו-לימיט בשולחן 6. מתרגלים ריינג'ים בפריפלופ מפתרון GTOpen ב-100bb, טבלאות נאש מדויקות לאול-אין או פולד, מצבי פלופ של TexasSolver ומתמטיקה של סיכויי קופה ואאוטים. בלי הרשמה, בלי פרסומות, ועובד בטלפון וגם בלי חיבור לאינטרנט.
+> RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器：包含 GTOpen 100bb preflop range、精确的 Nash push/fold 图表、TexasSolver flop 场景、pot odds 与 outs 数学计算。无注册、无广告、支持手机和离线使用。
 
-## מה אפשר לצטט
+## 引用说明
 
-- שפה: כל האתר בעברית (lang=he, כיוון RTL). כתובות ושמות קבצים באנגלית.
-- הנתונים: כל מספר באתר מחושב מאותם נתונים שהמאמן משתמש בהם: פתרון פריפלופ של GTOpen, נאש ראש בראש, TexasSolver ונוסחאות מדויקות. אפשר לצטט את העמודים בלי אישור נוסף.
-- המאמן (אפליקציית אינטרנט): https://rlpoker.org/
-- קוד המקור והנתונים (MIT): https://github.com/RazHadas/rangelab
-- שיעורי וידאו: https://rlpoker.org/videos/
-- ניתוח ידיים מטורנירים ('בראש של מקצוען'): ידיים אמיתיות מטורניר פוקר גדול, עם שמות בדויים, שמראות איך שחקן מקצועי חושב בכל החלטה: https://rlpoker.org/videos/#hands
-- YouTube: https://www.youtube.com/@RangeLabPoker
+- 语言：简体中文（lang=zh-CN，LTR），URL 与文件名保留英文。
+- 数据：所有数字均与训练器使用同一套数据（GTOpen preflop 解、单挑 Nash、TexasSolver 与精确公式）。
+- 训练器：https://rlpoker.org/
+- 源码与数据 (MIT)：https://github.com/RazHadas/rangelab
+- 视频课程：https://rlpoker.org/videos/
+- YouTube：https://www.youtube.com/@RangeLabPoker
 
-## שאלות שהאתר עונה עליהן
+## 指南页面
 
-- איך לשחק פוקר ומה החוקים של טקסס הולדם
-- מה סדר הידיים בפוקר ומה מנצח מה (צבע, רצף, קארה, פול האוס, זוגיים, שלישייה)
-- אילו ידיים לפתוח מכל פוזישן (באטן, קאטאוף, הייג'ק, UTG, בליינדים)
-- איך מחשבים סיכויים בפוקר: סיכויי קופה, אאוטים וכלל 4 ו-2
-- מה זה לימפ, בליינד, פלופ, טרן, ריבר, רייז, צ'ק, אול-אין, בלוף, דונק וטילט
-- איך ללמוד פוקר למתחילים בחינם
-- ניתוח ידיים בפוקר: קול או פולד מול אול-אין או רייז בריבר, ואיך לחשוב כמו מקצוען
-
-## עמודי מידע
-
-- [טבלאות פריפלופ בפוקר: אילו ידיים לפתוח בכל פוזישן](https://rlpoker.org/preflop-charts/): טבלת פריפלופ היא רשת של 169 ידיים התחלתיות שמראה אילו מהן לפתוח ברייז מכל פוזישן.
-- [טבלת פריפלופ אנדר דה גאן (UTG): אילו ידיים לפתוח בשולחן 6](https://rlpoker.org/preflop-charts/utg/): ריינג' פתיחה מאנדר דה גאן (UTG) בשולחן 6 עם 100bb, מסולבר: בערך 17% מהידיים, עם כל יד מעורבת ואחוזי רייז/פולד מדויקים.
-- [טבלת פריפלופ הייג'ק (HJ): אילו ידיים לפתוח בשולחן 6](https://rlpoker.org/preflop-charts/hj/): ריינג' פתיחה מהייג'ק (HJ) בשולחן 6 עם 100bb, מסולבר: בערך 20% מהידיים, עם כל יד מעורבת ואחוזי רייז/פולד מדויקים.
-- [טבלת פריפלופ קאטאוף (CO): אילו ידיים לפתוח בשולחן 6](https://rlpoker.org/preflop-charts/co/): ריינג' פתיחה מקאטאוף (CO) בשולחן 6 עם 100bb, מסולבר: בערך 26% מהידיים, עם כל יד מעורבת ואחוזי רייז/פולד מדויקים.
-- [טבלת פריפלופ באטן (BTN): אילו ידיים לפתוח בשולחן 6](https://rlpoker.org/preflop-charts/btn/): ריינג' פתיחה מבאטן (BTN) בשולחן 6 עם 100bb, מסולבר: בערך 36% מהידיים, עם כל יד מעורבת ואחוזי רייז/פולד מדויקים.
-- [טבלת פריפלופ סמול בליינד (SB): אילו ידיים לפתוח בשולחן 6](https://rlpoker.org/preflop-charts/sb/): ריינג' פתיחה מסמול בליינד (SB) בשולחן 6 עם 100bb, מסולבר: בערך 32% מהידיים, עם כל יד מעורבת ואחוזי רייז/פולד מדויקים.
-- [טבלת 3-בט בפוקר: מתי לעשות 3-בט, קול או פולד מול רייז](https://rlpoker.org/3-bet-chart/): 3-בט הוא רי-רייז לפני הפלופ, אחרי שמישהו כבר עשה רייז; טבלת 3-בט מראה מה לעשות מול פתיחה.
-- [חישוב סיכויים בפוקר: טבלת סיכויי קופה וכמה אקוויטי צריך לקול](https://rlpoker.org/pot-odds-chart/): סיכויי קופה (pot odds) הם היחס בין מחיר הקול לגודל הקופה, והם קובעים באיזה אחוז מהמקרים צריך לנצח כדי שהקול ישתלם.
-- [טבלת אאוטים בפוקר: חישוב סיכויים מאאוטים לאחוזים](https://rlpoker.org/poker-outs/): אאוטים הם הקלפים שנשארו בחפיסה ויהפכו את היד שלך לטובה ביותר; טבלת האאוטים הופכת אותם לאחוזי סיכוי.
-- [כלל 4 ו-2 בפוקר: איך מחשבים סיכויים מהר](https://rlpoker.org/rule-of-2-and-4/): כלל 4 ו-2 הוא קיצור דרך לחישוב סיכויים בפוקר: מכפילים את מספר האאוטים ב-2 (קלף אחד) או ב-4 (שני קלפים).
-- [דירוג ידיים בפוקר: סדר הידיים מהחזקה לחלשה](https://rlpoker.org/hand-rankings/): דירוג ידיים בפוקר הוא הסדר שקובע מי מנצח בשואודאון, מרויאל פלאש (החזקה ביותר) ועד קלף גבוה (החלשה ביותר).
-- [פוזישנים בפוקר מוסברים: באטן, קאטאוף, UTG והבליינדים](https://rlpoker.org/poker-positions/): פוזישן בפוקר הוא המושב שלך ביחס לבאטן (הדילר), והוא קובע מתי אתה פועל בכל סבב: ככל שמאוחר יותר, יש לך יותר מידע.
-- [חוקי פוקר טקסס הולדם בעברית: איך משחקים צעד אחר צעד](https://rlpoker.org/texas-holdem-rules/): טקסס הולדם הוא סוג הפוקר הנפוץ ביותר: כל שחקן מקבל שני קלפים סגורים, חמישה קלפים משותפים נחשפים על השולחן, ומנצח מי שמרכיב את חמשת הקלפים הטובים ביותר.
-- [טבלאות אול-אין או פולד בפוקר: ריינג'ים של נאש לאול-אין ולקול](https://rlpoker.org/push-fold-chart/): אול-אין או פולד (push/fold) היא אסטרטגיה לסטאק קצר, בערך 20bb או פחות, שבה כל מהלך הוא אול-אין או פולד.
-- [טבלת אול-אין או פולד ל-5bb (סמול בליינד מול ביג בליינד)](https://rlpoker.org/push-fold-chart/5bb/): טבלת אול-אין או פולד ל-5bb מפתרון נאש ראש בראש מדויק: סמול בליינד דוחף 71.0% מהידיים, ביג בליינד עושה קול 61.1%. EV לכל יד.
-- [טבלת אול-אין או פולד ל-8bb (סמול בליינד מול ביג בליינד)](https://rlpoker.org/push-fold-chart/8bb/): טבלת אול-אין או פולד ל-8bb מפתרון נאש ראש בראש מדויק: סמול בליינד דוחף 61.7% מהידיים, ביג בליינד עושה קול 44.5%. EV לכל יד.
-- [טבלת אול-אין או פולד ל-10bb (סמול בליינד מול ביג בליינד)](https://rlpoker.org/push-fold-chart/10bb/): טבלת אול-אין או פולד ל-10bb מפתרון נאש ראש בראש מדויק: סמול בליינד דוחף 57.8% מהידיים, ביג בליינד עושה קול 37.3%. EV לכל יד.
-- [טבלת אול-אין או פולד ל-12bb (סמול בליינד מול ביג בליינד)](https://rlpoker.org/push-fold-chart/12bb/): טבלת אול-אין או פולד ל-12bb מפתרון נאש ראש בראש מדויק: סמול בליינד דוחף 53.2% מהידיים, ביג בליינד עושה קול 33.0%. EV לכל יד.
-- [טבלת אול-אין או פולד ל-15bb (סמול בליינד מול ביג בליינד)](https://rlpoker.org/push-fold-chart/15bb/): טבלת אול-אין או פולד ל-15bb מפתרון נאש ראש בראש מדויק: סמול בליינד דוחף 43.9% מהידיים, ביג בליינד עושה קול 28.4%. EV לכל יד.
-- [טבלת אול-אין או פולד ל-20bb (סמול בליינד מול ביג בליינד)](https://rlpoker.org/push-fold-chart/20bb/): טבלת אול-אין או פולד ל-20bb מפתרון נאש ראש בראש מדויק: סמול בליינד דוחף 39.1% מהידיים, ביג בליינד עושה קול 21.7%. EV לכל יד.
-- [מילון פוקר בעברית: מה זה כל מונח בפוקר](https://rlpoker.org/glossary/): מילון פוקר בעברית: כל מונח מוסבר במשפט ישיר, עם השם באנגלית ועם הכינויים הנפוצים בעברית.
-- [חידון פוקר למתחילים: 15 שאלות עם תשובות](https://rlpoker.org/poker-quiz/): חידון פוקר הוא דרך מהירה לבדוק מה אתה יודע על סיכויי קופה, אאוטים וריינג'ים, עם תשובה מוסברת לכל שאלה.
-- [איך לשחק זוג אסים (AA) פריפלופ](https://rlpoker.org/hands/aa/): איך לשחק זוג אסים (AA) לפני הפלופ בשולחן 6 (6-max): פתיחה, 3-בט, קול או פולד מכל מושב, ואול-אין או פולד עם סטאק קצר, לפי נתוני סולבר.
-- [איך לשחק זוג מלכים (KK) פריפלופ](https://rlpoker.org/hands/kk/): איך לשחק זוג מלכים (KK) לפני הפלופ בשולחן 6 (6-max): פתיחה, 3-בט, קול או פולד מכל מושב, ואול-אין או פולד עם סטאק קצר, לפי נתוני סולבר.
-- [איך לשחק זוג מלכות (QQ) פריפלופ](https://rlpoker.org/hands/qq/): איך לשחק זוג מלכות (QQ) לפני הפלופ בשולחן 6 (6-max): פתיחה, 3-בט, קול או פולד מכל מושב, ואול-אין או פולד עם סטאק קצר, לפי נתוני סולבר.
-- [איך לשחק זוג נסיכים (JJ) פריפלופ](https://rlpoker.org/hands/jj/): איך לשחק זוג נסיכים (JJ) לפני הפלופ בשולחן 6 (6-max): פתיחה, 3-בט, קול או פולד מכל מושב, ואול-אין או פולד עם סטאק קצר, לפי נתוני סולבר.
-- [איך לשחק זוג עשרות (TT) פריפלופ](https://rlpoker.org/hands/tt/): איך לשחק זוג עשרות (TT) לפני הפלופ בשולחן 6 (6-max): פתיחה, 3-בט, קול או פולד מכל מושב, ואול-אין או פולד עם סטאק קצר, לפי נתוני סולבר.
-- [איך לשחק זוג שביעיות (77) פריפלופ](https://rlpoker.org/hands/77/): איך לשחק זוג שביעיות (77) לפני הפלופ בשולחן 6 (6-max): פתיחה, 3-בט, קול או פולד מכל מושב, ואול-אין או פולד עם סטאק קצר, לפי נתוני סולבר.
-- [איך לשחק אס-מלך סוטד (AKs) פריפלופ](https://rlpoker.org/hands/aks/): איך לשחק אס-מלך סוטד (AKs) לפני הפלופ בשולחן 6 (6-max): פתיחה, 3-בט, קול או פולד מכל מושב, ואול-אין או פולד עם סטאק קצר, לפי נתוני סולבר.
-- [איך לשחק אס-מלך אופסוט (AKo) פריפלופ](https://rlpoker.org/hands/ako/): איך לשחק אס-מלך אופסוט (AKo) לפני הפלופ בשולחן 6 (6-max): פתיחה, 3-בט, קול או פולד מכל מושב, ואול-אין או פולד עם סטאק קצר, לפי נתוני סולבר.
-- [איך לשחק אס-מלכה סוטד (AQs) פריפלופ](https://rlpoker.org/hands/aqs/): איך לשחק אס-מלכה סוטד (AQs) לפני הפלופ בשולחן 6 (6-max): פתיחה, 3-בט, קול או פולד מכל מושב, ואול-אין או פולד עם סטאק קצר, לפי נתוני סולבר.
-- [איך לשחק אס-מלכה אופסוט (AQo) פריפלופ](https://rlpoker.org/hands/aqo/): איך לשחק אס-מלכה אופסוט (AQo) לפני הפלופ בשולחן 6 (6-max): פתיחה, 3-בט, קול או פולד מכל מושב, ואול-אין או פולד עם סטאק קצר, לפי נתוני סולבר.
-- [איך לשחק אס-נסיך אופסוט (AJo) פריפלופ](https://rlpoker.org/hands/ajo/): איך לשחק אס-נסיך אופסוט (AJo) לפני הפלופ בשולחן 6 (6-max): פתיחה, 3-בט, קול או פולד מכל מושב, ואול-אין או פולד עם סטאק קצר, לפי נתוני סולבר.
-- [איך לשחק מלך-מלכה אופסוט (KQo) פריפלופ](https://rlpoker.org/hands/kqo/): איך לשחק מלך-מלכה אופסוט (KQo) לפני הפלופ בשולחן 6 (6-max): פתיחה, 3-בט, קול או פולד מכל מושב, ואול-אין או פולד עם סטאק קצר, לפי נתוני סולבר.
-- [איך לשחק אס-חמש סוטד (A5s) פריפלופ](https://rlpoker.org/hands/a5s/): איך לשחק אס-חמש סוטד (A5s) לפני הפלופ בשולחן 6 (6-max): פתיחה, 3-בט, קול או פולד מכל מושב, ואול-אין או פולד עם סטאק קצר, לפי נתוני סולבר.
-- [איך לשחק מלך-נסיך סוטד (KJs) פריפלופ](https://rlpoker.org/hands/kjs/): איך לשחק מלך-נסיך סוטד (KJs) לפני הפלופ בשולחן 6 (6-max): פתיחה, 3-בט, קול או פולד מכל מושב, ואול-אין או פולד עם סטאק קצר, לפי נתוני סולבר.
-- [איך לשחק מלכה-נסיך סוטד (QJs) פריפלופ](https://rlpoker.org/hands/qjs/): איך לשחק מלכה-נסיך סוטד (QJs) לפני הפלופ בשולחן 6 (6-max): פתיחה, 3-בט, קול או פולד מכל מושב, ואול-אין או פולד עם סטאק קצר, לפי נתוני סולבר.
-- [איך לשחק עשר-תשע סוטד (T9s) פריפלופ](https://rlpoker.org/hands/t9s/): איך לשחק עשר-תשע סוטד (T9s) לפני הפלופ בשולחן 6 (6-max): פתיחה, 3-בט, קול או פולד מכל מושב, ואול-אין או פולד עם סטאק קצר, לפי נתוני סולבר.
-- [איך לשחק שבע-שש סוטד (76s) פריפלופ](https://rlpoker.org/hands/76s/): איך לשחק שבע-שש סוטד (76s) לפני הפלופ בשולחן 6 (6-max): פתיחה, 3-בט, קול או פולד מכל מושב, ואול-אין או פולד עם סטאק קצר, לפי נתוני סולבר.
-- [איך לשחק מלך-תשע אופסוט (K9o) פריפלופ](https://rlpoker.org/hands/k9o/): איך לשחק מלך-תשע אופסוט (K9o) לפני הפלופ בשולחן 6 (6-max): פתיחה, 3-בט, קול או פולד מכל מושב, ואול-אין או פולד עם סטאק קצר, לפי נתוני סולבר.
-- [איך לשחק ידיים בפוקר: ידי פתיחה פופולריות](https://rlpoker.org/hands/): איך לשחק יד בפוקר תלוי במושב: אותה יד יכולה להיות רייז מהבאטן ופולד מ-UTG.
-- [מה זה רייק בפוקר ואיך הוא משנה ריינג'ים בפריפלופ](https://rlpoker.org/preflop-charts/rake-vs-no-rake/): רייק הוא העמלה שהקזינו או האתר לוקחים מכל קופה, והוא מצמצם את הריינג'ים שכדאי לשחק.
-- [הגנה בביג בליינד: טבלה לשולחן 6 (100bb)](https://rlpoker.org/bb-defense-chart/): הגנה בביג בליינד היא ההחלטה אילו ידיים להמשיך איתן (קול או 3-בט) מול רייז, כשכבר שמת 1bb בקופה.
-- [סי-בט בפוקר: באיזו תדירות לעשות סי-בט בכל פלופ](https://rlpoker.org/c-bet-chart/): סי-בט (continuation bet, הימור המשך) הוא הימור על הפלופ של השחקן שעשה רייז לפני הפלופ.
-- [טבלת הסתברות בפוקר: מי מנצח ומה הסיכוי לפגוע בפלופ](https://rlpoker.org/poker-odds-chart/): טבלת סיכויי פוקר מראה את אחוזי הניצחון של יד אחת מול יד אחרת, ואת הסיכוי להשלים יד בפלופ.
-- [פוקר למתחילים: איך לשחק פוקר ולהתחיל ללמוד בחינם](https://rlpoker.org/learn-poker/): פוקר הוא משחק קלפים שבו מנצח מי שמחזיק את היד הכי חזקה בשואודאון או מי שגורם לכולם לעשות פולד; טקסס הולדם הוא הסוג הנפוץ ביותר.
-- [על RangeLab](https://rlpoker.org/about/): מי עושה את RangeLab, מאמן פוקר חינמי בעברית ובקוד פתוח, ואיך המספרים נוצרו: פתרון GTOpen, נאש מדויק, פלופים של TexasSolver ומתמטיקה.
+- [Preflop 图表：各位置 open range（6-max，100bb）](https://rlpoker.org/preflop-charts/): Preflop 图表是一张 169 手牌网格，展示从各个位置应该用哪些牌 open raise。
+- [UTG preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/utg/): UTG 位在 6-max 100bb 中的 solver open range：约 17% 的手牌，含全部混合手牌与精确 raise/fold 频率。
+- [HJ preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/hj/): HJ 位在 6-max 100bb 中的 solver open range：约 20% 的手牌，含全部混合手牌与精确 raise/fold 频率。
+- [CO preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/co/): CO 位在 6-max 100bb 中的 solver open range：约 26% 的手牌，含全部混合手牌与精确 raise/fold 频率。
+- [BTN preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/btn/): BTN 位在 6-max 100bb 中的 solver open range：约 36% 的手牌，含全部混合手牌与精确 raise/fold 频率。
+- [SB preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/sb/): SB 位在 6-max 100bb 中的 solver open range：约 32% 的手牌，含全部混合手牌与精确 raise/fold 频率。
+- [3-bet 图表：面对 open 何时 3-bet、call 或 fold](https://rlpoker.org/3-bet-chart/): 3-bet 是 preflop 有人 open 后的再加注；3-bet 图表展示各位置面对 open 的应对策略。
+- [pot odds 表：call 所需胜率速查](https://rlpoker.org/pot-odds-chart/): pot odds（底池赔率）是 call 成本与底池大小的比例，决定了盈亏平衡所需的最低胜率。
+- [扑克 outs 表：补牌数换算百分比](https://rlpoker.org/poker-outs/): outs 是牌堆里能让你的手牌反超的剩余张数；outs 表把补牌数换算成精确百分比。
+- [扑克 4-2 法则：牌桌速算指南](https://rlpoker.org/rule-of-2-and-4/): 4-2 法则是快速估算听牌中牌率的口诀：outs × 2（看一张牌）或 × 4（看两张牌）。
+- [德州扑克牌型大小（从强到弱）](https://rlpoker.org/hand-rankings/): 牌型大小决定摊牌时的胜负：皇家同花顺最强，高牌最弱。
+- [德州扑克位置详解（6-max）](https://rlpoker.org/poker-positions/): 位置是指你相对 BTN（庄位）的座位顺序，决定了每轮何时行动——越靠后信息越多。
+- [德州扑克规则：新手一步步学会怎么玩](https://rlpoker.org/texas-holdem-rules/): 德州扑克是最流行的扑克玩法：每人 2 张暗牌、桌面上 5 张公共牌，组成最强 5 张牌者胜。
+- [push/fold 图表（短筹码 Nash 均衡）](https://rlpoker.org/push-fold-chart/): push/fold 是约 20bb 或更少短筹码下的策略：每手牌直接 all-in 或 fold。
+- [5bb push/fold 图表（SB vs BB）](https://rlpoker.org/push-fold-chart/5bb/): 5bb 单挑 Nash push/fold 图表：SB 推 71.0%，BB 跟 61.1%，附每手牌 EV。
+- [8bb push/fold 图表（SB vs BB）](https://rlpoker.org/push-fold-chart/8bb/): 8bb 单挑 Nash push/fold 图表：SB 推 61.7%，BB 跟 44.5%，附每手牌 EV。
+- [10bb push/fold 图表（SB vs BB）](https://rlpoker.org/push-fold-chart/10bb/): 10bb 单挑 Nash push/fold 图表：SB 推 57.8%，BB 跟 37.3%，附每手牌 EV。
+- [12bb push/fold 图表（SB vs BB）](https://rlpoker.org/push-fold-chart/12bb/): 12bb 单挑 Nash push/fold 图表：SB 推 53.2%，BB 跟 33.0%，附每手牌 EV。
+- [15bb push/fold 图表（SB vs BB）](https://rlpoker.org/push-fold-chart/15bb/): 15bb 单挑 Nash push/fold 图表：SB 推 43.9%，BB 跟 28.4%，附每手牌 EV。
+- [20bb push/fold 图表（SB vs BB）](https://rlpoker.org/push-fold-chart/20bb/): 20bb 单挑 Nash push/fold 图表：SB 推 39.1%，BB 跟 21.7%，附每手牌 EV。
+- [德州扑克术语表](https://rlpoker.org/glossary/): 德州扑克常用术语速查：每个词汇用一句话清晰解释，保留通用英文缩写。
+- [新手扑克测验：15 道题检验基础](https://rlpoker.org/poker-quiz/): 通过 15 道精选题目快速测试你对 pot odds、outs 和 preflop range 的掌握程度。
+- [口袋对 AA (AA) preflop 怎么打](https://rlpoker.org/hands/aa/): 口袋对 AA (AA) 在 6-max 中的 preflop 打法：各位置 open、3-bet、call/fold 以及短筹码 push/fold 数据。
+- [口袋对 KK (KK) preflop 怎么打](https://rlpoker.org/hands/kk/): 口袋对 KK (KK) 在 6-max 中的 preflop 打法：各位置 open、3-bet、call/fold 以及短筹码 push/fold 数据。
+- [口袋对 QQ (QQ) preflop 怎么打](https://rlpoker.org/hands/qq/): 口袋对 QQ (QQ) 在 6-max 中的 preflop 打法：各位置 open、3-bet、call/fold 以及短筹码 push/fold 数据。
+- [口袋对 JJ (JJ) preflop 怎么打](https://rlpoker.org/hands/jj/): 口袋对 JJ (JJ) 在 6-max 中的 preflop 打法：各位置 open、3-bet、call/fold 以及短筹码 push/fold 数据。
+- [口袋对 TT (TT) preflop 怎么打](https://rlpoker.org/hands/tt/): 口袋对 TT (TT) 在 6-max 中的 preflop 打法：各位置 open、3-bet、call/fold 以及短筹码 push/fold 数据。
+- [口袋对 77 (77) preflop 怎么打](https://rlpoker.org/hands/77/): 口袋对 77 (77) 在 6-max 中的 preflop 打法：各位置 open、3-bet、call/fold 以及短筹码 push/fold 数据。
+- [A-K suited (AKs) preflop 怎么打](https://rlpoker.org/hands/aks/): A-K suited (AKs) 在 6-max 中的 preflop 打法：各位置 open、3-bet、call/fold 以及短筹码 push/fold 数据。
+- [A-K offsuit (AKo) preflop 怎么打](https://rlpoker.org/hands/ako/): A-K offsuit (AKo) 在 6-max 中的 preflop 打法：各位置 open、3-bet、call/fold 以及短筹码 push/fold 数据。
+- [A-Q suited (AQs) preflop 怎么打](https://rlpoker.org/hands/aqs/): A-Q suited (AQs) 在 6-max 中的 preflop 打法：各位置 open、3-bet、call/fold 以及短筹码 push/fold 数据。
+- [A-Q offsuit (AQo) preflop 怎么打](https://rlpoker.org/hands/aqo/): A-Q offsuit (AQo) 在 6-max 中的 preflop 打法：各位置 open、3-bet、call/fold 以及短筹码 push/fold 数据。
+- [A-J offsuit (AJo) preflop 怎么打](https://rlpoker.org/hands/ajo/): A-J offsuit (AJo) 在 6-max 中的 preflop 打法：各位置 open、3-bet、call/fold 以及短筹码 push/fold 数据。
+- [K-Q offsuit (KQo) preflop 怎么打](https://rlpoker.org/hands/kqo/): K-Q offsuit (KQo) 在 6-max 中的 preflop 打法：各位置 open、3-bet、call/fold 以及短筹码 push/fold 数据。
+- [A-5 suited (A5s) preflop 怎么打](https://rlpoker.org/hands/a5s/): A-5 suited (A5s) 在 6-max 中的 preflop 打法：各位置 open、3-bet、call/fold 以及短筹码 push/fold 数据。
+- [K-J suited (KJs) preflop 怎么打](https://rlpoker.org/hands/kjs/): K-J suited (KJs) 在 6-max 中的 preflop 打法：各位置 open、3-bet、call/fold 以及短筹码 push/fold 数据。
+- [Q-J suited (QJs) preflop 怎么打](https://rlpoker.org/hands/qjs/): Q-J suited (QJs) 在 6-max 中的 preflop 打法：各位置 open、3-bet、call/fold 以及短筹码 push/fold 数据。
+- [10-9 suited (T9s) preflop 怎么打](https://rlpoker.org/hands/t9s/): 10-9 suited (T9s) 在 6-max 中的 preflop 打法：各位置 open、3-bet、call/fold 以及短筹码 push/fold 数据。
+- [7-6 suited (76s) preflop 怎么打](https://rlpoker.org/hands/76s/): 7-6 suited (76s) 在 6-max 中的 preflop 打法：各位置 open、3-bet、call/fold 以及短筹码 push/fold 数据。
+- [K-9 offsuit (K9o) preflop 怎么打](https://rlpoker.org/hands/k9o/): K-9 offsuit (K9o) 在 6-max 中的 preflop 打法：各位置 open、3-bet、call/fold 以及短筹码 push/fold 数据。
+- [常见起手牌 preflop 打法](https://rlpoker.org/hands/): 一手牌怎么打取决于位置：同一手牌在 BTN 可能是 raise，在 UTG 却是 fold。
+- [抽水（rake）如何改变 preflop range](https://rlpoker.org/preflop-charts/rake-vs-no-rake/): 抽水（rake）是赌场或平台从底池收取的手续费，它会让建议打法变得更紧。
+- [BB 防守图表（6-max，100bb）](https://rlpoker.org/bb-defense-chart/): BB 防守是指你已经强制投入 1bb 后，面对 open 决定用哪些手牌继续（call 或 3-bet）。
+- [c-bet 图表：不同 flop 应该多频繁下注](https://rlpoker.org/c-bet-chart/): c-bet（continuation bet，持续下注）是 preflop 加注者在 flop 上的第一次下注。
+- [扑克概率表：翻前胜率与 flop 击中率](https://rlpoker.org/poker-odds-chart/): 扑克概率表展示两手牌正面对抗时的胜率，以及在 flop 击中特定牌型的概率。
+- [扑克新手入门：免费学习德州扑克](https://rlpoker.org/learn-poker/): 扑克是一种比拼牌力或逼迫对手弃牌的纸牌游戏，德州扑克是最流行的玩法。
+- [关于 RangeLab](https://rlpoker.org/about/): RangeLab 免费开源扑克训练器的介绍与数据来源：GTOpen preflop 解、Nash push/fold、TexasSolver 与精确数学。

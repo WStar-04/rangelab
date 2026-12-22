@@ -10,7 +10,7 @@ SITE_URL is the one place the site's address lives: canonicals, Open Graph, site
 the app's own <head> (build.py fills {{SITE_URL}} in shell.html) all come from it. To move to a custom domain, change it
 here (or set RANGELAB_SITE_URL) and rebuild; docs/seo/domain-switch.md has the full checklist.
 
-The site is in Hebrew (html lang="he" dir="rtl"); URLs and slugs stay English so search rankings carry over.
+The site is in Simplified Chinese (html lang="zh-CN" dir="ltr"); URLs and slugs stay English.
 
   python app/build_seo.py           build the pages (build.py does this)
   python app/build_seo.py --list    print the files and folders the Pages workflow must copy into the site
@@ -31,17 +31,16 @@ OLD_BASES = ["https://razhadas.github.io/rangelab/"]  # earlier addresses, rewri
 CHANNEL = "https://www.youtube.com/@RangeLabPoker"
 REPO = "https://github.com/RazHadas/rangelab"
 AUTHOR = "Raz Hadas"
-AUTHOR_HE = "רז הדס"
+AUTHOR_HE = "Raz Hadas"
 AUTHOR_URL = "https://github.com/RazHadas"
 ORG_ID = SITE + "#org"
 here = os.path.dirname(os.path.abspath(__file__))
 E = lambda s: html.escape(str(s), quote=True)
 POS = ["UTG", "HJ", "CO", "BTN", "SB"]
-# Seat names in Hebrew, bare (no article). In a sentence prefix them: "מ" + name = from, "ב" + name = at/in.
-SEAT_LONG = {"UTG": "אנדר דה גאן", "HJ": "הייג'ק", "CO": "קאטאוף", "BTN": "באטן", "SB": "סמול בליינד", "BB": "ביג בליינד"}
-SEAT_WHERE = {"UTG": "באנדר דה גאן (UTG)", "HJ": "בהייג'ק (HJ)", "CO": "בקאטאוף (CO)", "BTN": "על הבאטן (BTN)", "SB": "בסמול בליינד (SB)"}
+SEAT_LONG = {"UTG": "UTG", "HJ": "HJ", "CO": "CO", "BTN": "BTN", "SB": "SB", "BB": "BB"}
+SEAT_WHERE = {"UTG": "在 UTG", "HJ": "在 HJ", "CO": "在 CO", "BTN": "在 BTN", "SB": "在 SB"}
 THE = {p: SEAT_LONG[p] for p in SEAT_LONG}
-OPENER = {p: "השחקן ב" + SEAT_LONG[p] for p in SEAT_LONG}
+OPENER = {p: p + " 玩家" for p in SEAT_LONG}
 EXTRA_FILES = ["robots.txt", "llms.txt", "llms-full.txt", "data"]
 
 
@@ -81,7 +80,7 @@ THEME_JS = '<script>try{var t=JSON.parse(localStorage.getItem("rangelab.v1")||"{
 PAGE_CSS = """
 :root{padding:0}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Barlow",system-ui,-apple-system,"Segoe UI","Arial Hebrew",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Barlow","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -105,7 +104,7 @@ table.t caption{caption-side:top;text-align:start;font-weight:600;padding:0 0 6p
 table.t td.n,table.t th.n{text-align:end;white-space:nowrap}
 table.t td.n{direction:ltr}
 table.rg{direction:ltr;border-collapse:separate;border-spacing:2px;width:100%;max-width:560px;table-layout:fixed;font:600 clamp(8.5px,2.3vw,12.5px)/1 "Barlow Condensed","Barlow",sans-serif;margin:8px 0}
-table.rg caption{direction:rtl;caption-side:top;text-align:start;font:600 14.5px "Barlow","Arial Hebrew",Arial,sans-serif;color:var(--muted);padding:0 0 6px}
+table.rg caption{direction:ltr;caption-side:top;text-align:start;font:600 14.5px "Barlow","PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;color:var(--muted);padding:0 0 6px}
 table.rg td{background:var(--fold-cell);color:var(--fold-cell-ink);text-align:center;padding:0;height:clamp(22px,6.3vw,38px);border-radius:3px;overflow:hidden}
 table.rg td.r{background:var(--raise);color:var(--on-color)}
 table.rg td.c{background:var(--call);color:var(--on-color)}
@@ -150,9 +149,8 @@ def ld_json(obj):
     return json.dumps(obj, ensure_ascii=False, indent=1).replace("</", "<\\/")
 
 
-SITE_DESC = ("RangeLab הוא מאמן פוקר חינמי בעברית ובקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6: טבלאות פריפלופ מסולבר, אול-אין או פולד, "
-             "סיכויי קופה ואאוטים, ושיעורים קצרים למתחילים. בלי הרשמה ובלי פרסומות, ועובד בטלפון.")
-KEYWORDS = "פוקר, טקסס הולדם, פוקר למתחילים, איך לשחק פוקר, חוקי פוקר, אימון פוקר, פוקר חינם בעברית"
+SITE_DESC = ("RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器：包含 solver preflop range 图表、push/fold、pot odds 与 outs，以及简短的新手课程。无注册、无广告、支持手机。")
+KEYWORDS = "扑克, 德州扑克, 扑克新手, 德州扑克教学, 扑克规则, 扑克训练, 免费扑克"
 
 
 def org():
@@ -161,7 +159,7 @@ def org():
 
 
 def website():
-    return {"@type": "WebSite", "@id": SITE + "#site", "name": "RangeLab", "alternateName": "RangeLab אימון פוקר", "url": SITE, "inLanguage": "he",
+    return {"@type": "WebSite", "@id": SITE + "#site", "name": "RangeLab", "alternateName": "RangeLab 扑克训练", "url": SITE, "inLanguage": "zh-CN",
             "description": SITE_DESC, "publisher": {"@id": ORG_ID}}
 
 
@@ -191,8 +189,8 @@ def render(p, today):
     page_type = p.get("kind", "WebPage")
     extra = p.get("ld_extra", [])
     graph = [org(), website()] + ([] if any(x.get("@id") == SITE + "about/#raz" for x in extra) else [person()]) + [
-             {"@type": page_type, "@id": url + "#page", "url": url, "name": p["title"], "description": p["desc"], "inLanguage": "he",
-              "keywords": p.get("kw", KEYWORDS), "about": [{"@type": "Thing", "name": n} for n in ["פוקר", "טקסס הולדם"] + p.get("about", [])],
+             {"@type": page_type, "@id": url + "#page", "url": url, "name": p["title"], "description": p["desc"], "inLanguage": "zh-CN",
+              "keywords": p.get("kw", KEYWORDS), "about": [{"@type": "Thing", "name": n} for n in ["扑克", "德州扑克"] + p.get("about", [])],
               **({"abstract": p["define"]} if p.get("define") else {}),
               "speakable": {"@type": "SpeakableSpecification", "cssSelector": [".answer"]},
               "isPartOf": {"@id": SITE + "#site"},
@@ -202,13 +200,13 @@ def render(p, today):
     if p.get("faqs"):
         graph.append(faq_ld(p["faqs"], url))
     graph += p.get("ld_extra", [])
-    nav = (f'<a href="{rel}texas-holdem-rules/">חוקי פוקר</a><a href="{rel}preflop-charts/">טבלאות</a><a href="{rel}pot-odds-chart/">מתמטיקת פוקר</a>'
-           f'<a href="{rel}learn-poker/">ללמוד</a><a href="{rel}#train">המאמן</a>')
+    nav = (f'<a href="{rel}texas-holdem-rules/">扑克规则</a><a href="{rel}preflop-charts/">图表</a><a href="{rel}pot-odds-chart/">扑克数学</a>'
+           f'<a href="{rel}learn-poker/">学习</a><a href="{rel}#train">训练器</a>')
     crumb_html = " &rsaquo; ".join(
         [f'<a href="{rel}">RangeLab</a>'] + [f'<a href="{rel}{u[len(SITE):]}">{E(n)}</a>' for n, u in p.get("trail", [])] + [E(p["crumb"])])
     faq_html = ""
     if p.get("faqs"):
-        faq_html = '<section class="faq" id="faq"><h2>שאלות נפוצות</h2>\n' + "".join(
+        faq_html = '<section class="faq" id="faq"><h2>常见问题</h2>\n' + "".join(
             f"<h3>{E(q)}</h3>\n<p>{E(a)}</p>\n" for q, a in p["faqs"]) + "</section>\n"
     define_html = f'<strong>{p["define"]}</strong> ' if p.get("define") else ""
     cta_html = '<div class="cta">' + "".join(
@@ -216,7 +214,7 @@ def render(p, today):
     foot_links = "".join(f'<li><a href="{rel}{s}/">{E(lbl)}</a></li>' for s, lbl, _ in PAGES if "/" not in s)
     css = FONT_CSS.replace("url(fonts/", "url(" + rel + "fonts/")
     return f"""<!doctype html>
-<html lang="he" dir="rtl">
+<html lang="zh-CN" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -227,7 +225,7 @@ def render(p, today):
 <meta name="author" content="{E(AUTHOR_HE)}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RangeLab">
-<meta property="og:locale" content="he_IL">
+<meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="{E(p["title"])}">
 <meta property="og:description" content="{E(p["desc"])}">
 <meta property="og:url" content="{E(url)}">
@@ -250,18 +248,18 @@ def render(p, today):
 {css}{PAGE_CSS}</style>
 </head>
 <body>
-<header class="bar"><a class="brand" href="{rel}">Range<i>Lab</i></a><nav aria-label="אתר">{nav}</nav></header>
+<header class="bar"><a class="brand" href="{rel}">Range<i>Lab</i></a><nav aria-label="站点导航">{nav}</nav></header>
 <main>
 <p class="crumb">{crumb_html}</p>
 <h1>{E(p["h1"])}</h1>
 <p class="answer">{define_html}{p["answer"]}</p>
 {cta_html}{p["body"]}
-{faq_html}<h2>לתרגל במאמן החינמי</h2>
-<p>RangeLab הוא מאמן פוקר חינמי: בלי הרשמה, בלי פרסומות, עובד בטלפון וגם בלי חיבור לאינטרנט. כל מספר בעמוד הזה בא מאותם נתונים שלפיהם המאמן בודק את התשובות שלך.</p>
-{cta_html}<p class="meta">מאת <a href="{rel}about/">{E(AUTHOR_HE)}</a> &middot; עודכן <bdi dir="ltr">{today}</bdi> &middot; <a href="{rel}about/#method">איך המספרים האלה נוצרו</a></p>
+{faq_html}<h2>在免费训练器中练习</h2>
+<p>RangeLab 是一个免费的扑克训练器：无注册、无广告，支持手机和离线使用。本页的每个数字都来自训练器判分所用的同一套数据。</p>
+{cta_html}<p class="meta">作者：<a href="{rel}about/">{E(AUTHOR_HE)}</a> &middot; 更新于 <bdi dir="ltr">{today}</bdi> &middot; <a href="{rel}about/#method">数据来源与方法</a></p>
 </main>
-<footer class="foot"><nav aria-label="נושאים"><ul>{foot_links}<li><a href="{rel}videos/">שיעורי וידאו</a></li></ul></nav>
-<p>RangeLab הוא מאמן פוקר חינמי בקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6 (6-max). <a href="{rel}">לפתוח את המאמן</a> &middot; <a href="{E(CHANNEL)}">YouTube</a> &middot; <a href="{E(REPO)}">GitHub</a></p></footer>
+<footer class="foot"><nav aria-label="主题"><ul>{foot_links}<li><a href="{rel}videos/">视频课程</a></li></ul></nav>
+<p>RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器。<a href="{rel}">打开训练器</a> &middot; <a href="{E(CHANNEL)}">YouTube</a> &middot; <a href="{E(REPO)}">GitHub</a></p></footer>
 </body>
 </html>
 """
@@ -272,11 +270,11 @@ def legend(items):
     return '<ul class="legend">' + "".join(f'<li style="--k:{k}">{E(t)}</li>' for k, t in items) + "</ul>\n"
 
 
-LEG_RFI = [("var(--raise)", "רייז"), ("linear-gradient(135deg,var(--raise) 50%,var(--fold-cell) 50%)", "מעורב (רייז או פולד)"), ("var(--fold-cell)", "פולד")]
-LEG_SB = [("var(--raise)", "רייז"), ("var(--call)", "לימפ (קול 0.5bb)"), ("linear-gradient(135deg,var(--raise) 50%,var(--call) 50%)", "רייז או לימפ"),
-          ("linear-gradient(135deg,var(--call) 50%,var(--fold-cell) 50%)", "לימפ או פולד"), ("var(--fold-cell)", "פולד")]
-LEG_VS = [("var(--raise)", "3-בט"), ("var(--call)", "קול"), ("linear-gradient(135deg,var(--raise) 50%,var(--call) 50%)", "3-בט או קול"),
-          ("linear-gradient(135deg,var(--raise) 50%,var(--fold-cell) 50%)", "3-בט או פולד"), ("linear-gradient(135deg,var(--call) 50%,var(--fold-cell) 50%)", "קול או פולד"), ("var(--fold-cell)", "פולד")]
+LEG_RFI = [("var(--raise)", "raise"), ("linear-gradient(135deg,var(--raise) 50%,var(--fold-cell) 50%)", "混合（raise 或 fold）"), ("var(--fold-cell)", "fold")]
+LEG_SB = [("var(--raise)", "raise"), ("var(--call)", "limp（补 0.5bb）"), ("linear-gradient(135deg,var(--raise) 50%,var(--call) 50%)", "raise 或 limp"),
+          ("linear-gradient(135deg,var(--call) 50%,var(--fold-cell) 50%)", "limp 或 fold"), ("var(--fold-cell)", "fold")]
+LEG_VS = [("var(--raise)", "3-bet"), ("var(--call)", "call"), ("linear-gradient(135deg,var(--raise) 50%,var(--call) 50%)", "3-bet 或 call"),
+          ("linear-gradient(135deg,var(--raise) 50%,var(--fold-cell) 50%)", "3-bet 或 fold"), ("linear-gradient(135deg,var(--call) 50%,var(--fold-cell) 50%)", "call 或 fold"), ("var(--fold-cell)", "fold")]
 
 
 def cls_rfi(a):
@@ -303,22 +301,22 @@ def rfi_grid(D, p):
     H = D["rfi"][p]["hands"]
     def cell(k):
         r, l, f = H[k]["f"]
-        tip = f"{k}: רייז {r}%" + (f", לימפ {l}%" if l else "") + f", פולד {f}%"
+        tip = f"{k}: raise {r}%" + (f", limp {l}%" if l else "") + f", fold {f}%"
         return cls_rfi(H[k]["a"]), tip
-    return grid(D, cell, f"ריינג' פתיחה מ{SEAT_LONG[p]} ({p}), שולחן 6, 100bb, כולם עשו פולד לפניך")
+    return grid(D, cell, f"{p} open range（6-max，100bb，前面全 fold）")
 
 
 def vs_grid(D, s):
     H = s["hands"]
     def cell(k):
         t, c, f = H[k]["f"]
-        return cls_vs(H[k]["a"]), f"{k}: 3-בט {t}%, קול {c}%, פולד {f}%"
-    return grid(D, cell, f"{SEAT_LONG[s['hero']]} מול פתיחה של {SEAT_LONG[s['opener']]}: 3-בט, קול או פולד")
+        return cls_vs(H[k]["a"]), f"{k}: 3-bet {t}%, call {c}%, fold {f}%"
+    return grid(D, cell, f"{s['hero']} vs {s['opener']} open：3-bet、call 或 fold")
 
 
 def hand_list(keys):
-    """Hand notation always reads left to right, also inside a Hebrew sentence."""
-    return '<bdi dir="ltr">' + ", ".join(keys) + "</bdi>" if keys else "אין"
+    """Hand notation always reads left to right."""
+    return '<bdi dir="ltr">' + ", ".join(keys) + "</bdi>" if keys else "无"
 
 
 def order_keys(D, keys):
@@ -341,9 +339,9 @@ def cards(items, rel):
 # ---------------------------------------------------------------- the pages
 def build_pages(D):
     M = D["meta"]
-    rake = f'{M["rake_pct"]}% רייק עם תקרה של {M["rake_cap"]}bb'
-    src_line = (f'מקור: פתרון פריפלופ של GTOpen לשולחן {M["players"]}, {M["stack"]}bb, שהריץ RangeLab (פתיחה ל-{M["open"][0]}bb, לימפ מותר, {rake}). '
-                f'מהלך שהסולבר משחק לפחות {D["preMix"]}% מהזמן נחשב חלק מהמיקס.')
+    rake = f'{M["rake_pct"]}% 抽水，封顶 {M["rake_cap"]}bb'
+    src_line = (f'数据来源：RangeLab 运行的 GTOpen preflop 解（{M["players"]}-max，{M["stack"]}bb，open {M["open"][0]}bb，允许 limp，{rake}）。'
+                f'Solver 使用频率 ≥ {D["preMix"]}% 的动作计为混合策略。')
     R = D["rfi"]
     op = {p: R[p]["pct"] for p in POS}
     sb_total = R["SB"]["pct"] + R["SB"]["limpPct"]
@@ -353,35 +351,35 @@ def build_pages(D):
         pages.append(kw)
 
     # ---- preflop charts hub
-    rows = [[f'<a href="{p.lower()}/">{SEAT_LONG[p]} ({p})</a>', pct(op[p], 1), pct(R[p]["limpPct"], 1) if R[p]["limpPct"] else "0%",
+    rows = [[f'<a href="{p.lower()}/">{p}</a>', pct(op[p], 1), pct(R[p]["limpPct"], 1) if R[p]["limpPct"] else "0%",
              E(D["seatTip"][p])] for p in POS]
-    body = "<h2>ריינג' פתיחה לפי פוזישן (שולחן 6, 100bb)</h2>\n" + table(
-        ["מושב", "רייז ראשון", "לימפ", "למה"], rows, "איזה חלק מכל 1,326 צירופי הקלפים ההתחלתיים הסולבר פותח כשכולם לפניו עשו פולד", (1, 2))
-    body += f'<p>{E(src_line)} סמול בליינד הוא המושב היחיד שעושה לימפ: הוא עושה רייז ב-{pct(R["SB"]["pct"])} ולימפ ב-{pct(R["SB"]["limpPct"])}, כך שהוא משחק בסך הכול בערך {pct(sb_total)} מהידיים.</p>\n'
-    body += "<h2>איך קוראים טבלת פריפלופ</h2>\n<p>כל טבלה היא רשת של 13 על 13 עם 169 הידיים ההתחלתיות. זוגות ביד (פוקט פייר) יושבים על האלכסון, מ-AA עד 22. ידיים סוטד (s, שני הקלפים מאותה צורה) נמצאות מעל האלכסון, וידיים אופסוט (o) מתחתיו. תא צבעוני הוא יד שמשחקים; תא אפור הוא פולד. הרשת למטה היא של הבאטן. בעמוד של כל מושב יש רשת משלו וטבלה עם כל יד מעורבת ועם האחוזים המדויקים שלה.</p>\n"
+    body = "<h2>各位置 open range（6-max，100bb）</h2>\n" + table(
+        ["位置", "open raise", "limp", "原因"], rows, "前面全 fold 时，solver 从 1,326 种起手牌组合中 open 的比例", (1, 2))
+    body += f'<p>{E(src_line)} SB 是唯一会 limp 的位置：{pct(R["SB"]["pct"])} raise，{pct(R["SB"]["limpPct"])} limp，合计玩约 {pct(sb_total)} 的手牌。</p>\n'
+    body += "<h2>如何阅读 preflop 图表</h2>\n<p>每张图表都是 13×13 的网格，包含全部 169 种起手牌。口袋对位于从 AA 到 22 的对角线上；同花（s）在右上三角，杂色（o）在左下三角。有颜色的格子表示会玩，灰色表示 fold。下图为 BTN 的图表；点击各位置可查看完整网格及混合手牌的精确百分比。</p>\n"
     body += rfi_grid(D, "BTN") + legend(LEG_RFI)
     for p in POS:
         H = R[p]["hands"]
         edge = order_keys(D, [k for k in H if 15 <= H[k]["f"][0] <= 85])[:12]
-        body += f'<h2 id="{p.lower()}">ריינג\' פתיחה מ{SEAT_LONG[p]} ({p})</h2>\n'
-        body += f'<p>פותחים בערך <b>{pct(op[p])}</b> מהידיים. ידיים בקצה (רייז ב-15-85% מהזמן): {hand_list(edge)}. <a href="{p.lower()}/">טבלת {p} המלאה עם כל האחוזים</a>.</p>\n'
-    body += '<p>עוד: <a href="rake-vs-no-rake/">איך רייק משנה את הריינג\'ים האלה</a> &middot; <a href="../hands/">איך לשחק ידיים פופולריות</a> &middot; <a href="../about/#data">להוריד את הטבלאות (CSV/JSON)</a>.</p>\n'
-    body += '<h2>אחרי הפתיחה: מול רייז</h2>\n<p>הטבלאות האלה הן לרייז הראשון בלבד. כשמישהו כבר פתח, צריך ריינג\' הדוק יותר ושונה: ראו את <a href="../3-bet-chart/">טבלאות 3-בט וקול לכל מושב</a>. עם 20bb או פחות, השתמשו ב<a href="../push-fold-chart/">טבלאות אול-אין או פולד (push/fold)</a>.</p>\n'
-    P(slug="preflop-charts", crumb="טבלאות פריפלופ", nav="טבלאות פריפלופ",
-      title="טבלאות פריפלופ בפוקר: אילו ידיים לפתוח מכל מושב",
-      desc=f"טבלאות פריפלופ חינמיות לשולחן 6 מסולבר ב-100bb: מה לפתוח מ-UTG ({pct(op['UTG'])}), HJ, CO, באטן ({pct(op['BTN'])}) וסמול בליינד, ברשתות 13x13 עם אחוזים מדויקים.",
-      h1="טבלאות פריפלופ בפוקר: אילו ידיים לפתוח בכל פוזישן",
-      define="טבלת פריפלופ היא רשת של 169 ידיים התחלתיות שמראה אילו מהן לפתוח ברייז מכל פוזישן.",
-      about=["פריפלופ", "ריינג' פתיחה"], kw="טבלת פריפלופ, טבלת ידיים בפוקר, אילו ידיים לשחק בפוקר, ריינג' פתיחה, פוזישנים",
-      answer=(f"במשחקי קאש בשולחן 6 עם 100bb, ככל שמוקדם יותר תורך לפעול, כך פותחים פחות ידיים. סולבר פותח בערך {pct(op['UTG'])} מהידיים מ-UTG, "
-              f"{pct(op['HJ'])} מהייג'ק, {pct(op['CO'])} מקאטאוף ו-{pct(op['BTN'])} מהבאטן. סמול בליינד עושה רייז ב-{pct(R['SB']['pct'])} "
-              f"ולימפ ב-{pct(R['SB']['limpPct'])}. משאר המושבים לא עושים לימפ."),
-      body=body, cta=[("לתרגל את הריינג'ים בחינם", "#train"), ("לפתוח את הטבלאות האינטראקטיביות", "#charts")],
-      faqs=[("מה זה טבלת פריפלופ בפוקר?", "טבלת פריפלופ מראה, למושב אחד ולמצב אחד, אילו מ-169 הידיים ההתחלתיות לעשות להן רייז, קול או פולד לפני הפלופ. היא מצוירת כרשת של 13 על 13: זוגות על האלכסון, ידיים סוטד מעליו, ידיים אופסוט מתחתיו."),
-            ("אילו ידיים כדאי לפתוח בפוקר מכל פוזישן בשולחן 6?", f"לפתוח בערך {pct(op['UTG'])} מהידיים מ-UTG, {pct(op['HJ'])} מהייג'ק, {pct(op['CO'])} מקאטאוף ו-{pct(op['BTN'])} מהבאטן, לפי פתרון של שולחן 6 עם 100bb. סמול בליינד עושה רייז ב-{pct(R['SB']['pct'])} ולימפ ב-{pct(R['SB']['limpPct'])}."),
-            ("האם טבלאות הפריפלופ האלה הן GTO?", f"הן מגיעות מהרצה של סולבר GTOpen (שולחן 6, 100bb, פתיחה ל-2.5bb, {rake}). הסולבר מעריך את הפלופ לפי אומדן של מימוש האקוויטי ולא פותר כל פלופ, ולכן מיקסים קרובים הם בקירוב. עם זאת, הריינג'ים הם פלט של סולבר ולא נבחרו ביד."),
-            ("האם כדאי לעשות לימפ בפריפלופ?", f"רק מסמול בליינד. בפתרון הזה אף מושב אחר לא עושה לימפ. סמול בליינד עושה לימפ בערך ב-{pct(R['SB']['limpPct'])} מהידיים כי הוא פועל כמעט אחרון וכבר שם חצי ביג בליינד."),
-            ("איך לשנן טבלאות פריפלופ?", "ללמוד מושב אחד בכל פעם, מתחילים מהבאטן ומ-UTG, ואז לתרגל ידיים בקצה של כל ריינג' עד שעונים בלי לחשוב. התרגילים החינמיים של RangeLab נותנים בעיקר ידיים גבוליות ובודקים כל תשובה מול הטבלה.")],
+        body += f'<h2 id="{p.lower()}">{p} open range</h2>\n'
+        body += f'<p>大约 open <b>{pct(op[p])}</b> 的手牌。边缘手牌（15–85% 频率 raise）：{hand_list(edge)}。<a href="{p.lower()}/">查看 {p} 完整图表及百分比</a>。</p>\n'
+    body += '<p>更多：<a href="rake-vs-no-rake/">抽水如何改变 range</a> &middot; <a href="../hands/">常见起手牌怎么打</a> &middot; <a href="../about/#data">下载图表数据 (CSV/JSON)</a>。</p>\n'
+    body += '<h2>Open 之后：面对 raise</h2>\n<p>本页图表仅适用于无人 open 时的首次加注。面对他人 open 请查看 <a href="../3-bet-chart/">各位置 3-bet 与 call 图表</a>；20bb 或更少请查看 <a href="../push-fold-chart/">push/fold 图表</a>。</p>\n'
+    P(slug="preflop-charts", crumb="Preflop 图表", nav="Preflop 图表",
+      title="Preflop 图表：各位置应该 open 哪些手牌（6-max）",
+      desc=f"免费 6-max 100bb preflop solver 图表：UTG ({pct(op['UTG'])})、HJ、CO、BTN ({pct(op['BTN'])}) 与 SB 的 13×13 open 网格及精确频率。",
+      h1="Preflop 图表：各位置 open range（6-max，100bb）",
+      define="Preflop 图表是一张 169 手牌网格，展示从各个位置应该用哪些牌 open raise。",
+      about=["preflop", "open range"], kw="preflop 图表, 起手牌表, open range, 6-max, 扑克位置",
+      answer=(f"在 6-max 100bb 现金局中，越靠前的位置 open 越紧。solver 在 UTG open 约 {pct(op['UTG'])}，"
+              f"HJ 约 {pct(op['HJ'])}，CO 约 {pct(op['CO'])}，BTN 约 {pct(op['BTN'])}。"
+              f"SB 约 {pct(R['SB']['pct'])} raise、{pct(R['SB']['limpPct'])} limp，其他位置基本不 limp。"),
+      body=body, cta=[("免费练习 preflop range", "#train"), ("打开互动图表", "#charts")],
+      faqs=[("什么是 preflop 图表？", "Preflop 图表展示某个位置在特定场景下，169 种起手牌各自应该 raise、call 还是 fold。它以 13×13 网格呈现：对子在对角线上，同花在右上，杂色在左下。"),
+            ("6-max 各位置应该 open 多少手牌？", f"根据 6-max 100bb solver 解：UTG 约 {pct(op['UTG'])}，HJ 约 {pct(op['HJ'])}，CO 约 {pct(op['CO'])}，BTN 约 {pct(op['BTN'])}；SB 约 {pct(R['SB']['pct'])} raise 加 {pct(R['SB']['limpPct'])} limp。"),
+            ("这些图表是 GTO 吗？", f"它们来自 GTOpen solver 计算（6-max，100bb，open 2.5bb，{rake}）。它通过翻后胜率实现率估计而非逐 flop 求解，因此边缘混合频次为近似值，但整体 range 是 solver 输出而非人工手写。"),
+            ("Preflop 应该 limp 吗？", f"仅在 SB。本解中其他位置基本不 limp；SB 因为身后只剩 BB 且已投入 0.5bb，约 {pct(R['SB']['limpPct'])} 的手牌选择 limp。"),
+            ("如何记住 preflop 图表？", "建议一次专注一个位置，从 BTN 和 UTG 开始，重点练习每个 range 的边缘手牌直到形成直觉。RangeLab 的训练器会优先抽考边缘手牌。")],
       ld_extra=[])
 
     # ---- per-position subpages
@@ -392,187 +390,175 @@ def build_pages(D):
         limps = order_keys(D, [k for k in H if H[k]["a"] == "L"])
         body = rfi_grid(D, p) + legend(LEG_SB if p == "SB" else LEG_RFI)
         body += f"<p>{E(src_line)}</p>\n"
-        body += f"<h2>תמיד רייז מ{THE[p]}</h2>\n<p>ידיים שהסולבר עושה איתן רייז ב-100% מהזמן: {hand_list(pure)}</p>\n"
+        body += f"<h2>{p} 位 100% raise 的手牌</h2>\n<p>solver 总是 raise 的手牌：{hand_list(pure)}</p>\n"
         if limps:
-            body += f"<h2>ידיים לעשות איתן לימפ מסמול בליינד</h2>\n<p>{hand_list(limps)}</p>\n"
+            body += f"<h2>SB 位 limp 的手牌</h2>\n<p>{hand_list(limps)}</p>\n"
         if mixed:
             mrows = [[k, f'{H[k]["f"][0]}%'] + ([f'{H[k]["f"][1]}%'] if p == "SB" else []) + [f'{H[k]["f"][2]}%'] for k in mixed]
-            body += f"<h2>ידיים מעורבות וידיים שברובן רייז</h2>\n<p>הסולבר מחלק את הידיים האלה בין כמה מהלכים. RangeLab סופר כנכון כל מהלך שמשחקים אותו {D['preMix']}% מהזמן או יותר.</p>\n"
-            body += table(["יד", "רייז"] + (["לימפ"] if p == "SB" else []) + ["פולד"], mrows, f"{p}: ידיים מעורבות וכמה פעמים משתמשים בכל מהלך", (1, 2, 3))
+            body += f"<h2>混合手牌与高频率 raise 手牌</h2>\n<p>solver 会在多个动作间按比例分配以下手牌。RangeLab 将使用频率 ≥ {D['preMix']}% 的动作都判为正确。</p>\n"
+            body += table(["手牌", "raise"] + (["limp"] if p == "SB" else []) + ["fold"], mrows, f"{p}：混合手牌与各动作频率", (1, 2, 3))
         defs = [s for s in D["vs"] if s["opener"] == p]
         if defs:
-            drows = [[f'{SEAT_LONG[s["hero"]]} ({s["hero"]})', pct(s["three"]), pct(s["call"]), pct(s["defend"])] for s in defs]
-            body += f"<h2>כש{OPENER[p]} פותח: איך המושבים שאחריו מגיבים</h2>\n" + table(
-                ["מושב אחריו", "3-בט", "קול", "סך ההגנה"], drows, f"איזה חלק מכל הידיים כל מושב משחק מול פתיחה מ-{p}", (1, 2, 3))
-            body += '<p>רשתות מלאות לכל מצב: <a href="../../3-bet-chart/">טבלאות ריינג\' 3-בט</a>.</p>\n'
+            drows = [[f'{s["hero"]}', pct(s["three"]), pct(s["call"]), pct(s["defend"])] for s in defs]
+            body += f"<h2>当 {p} open 时：身后位置如何应对</h2>\n" + table(
+                ["身后位置", "3-bet", "call", "总防守"], drows, f"面对 {p} open 时的应对比例", (1, 2, 3))
+            body += '<p>完整面对 open 网格：<a href="../../3-bet-chart/">3-bet 图表</a>。</p>\n'
         others = " &middot; ".join(f'<a href="../{q.lower()}/">{q}</a>' for q in POS if q != p)
-        body += f"<h2>מושבים אחרים</h2>\n<p>{others} &middot; <a href=\"../\">כל הפוזישנים בעמוד אחד</a></p>\n"
+        body += f"<h2>其他位置</h2>\n<p>{others} &middot; <a href=\"../\">查看全部位置</a></p>\n"
         n_pure = len(pure)
-        title = f"אילו ידיים לפתוח מ{SEAT_LONG[p]}? טבלת פריפלופ {p}"
+        title = f"{p} open 哪些手牌？{p} preflop 图表"
         if p == "SB":
-            ans = (f"מסמול בליינד בשולחן 6 עם 100bb, כשכולם עושים פולד לפניך, סולבר עושה רייז בערך ב-{pct(R['SB']['pct'])} מהידיים ולימפ בערך ב-"
-                   f"{pct(R['SB']['limpPct'])}, כלומר משחק בסך הכול בערך {pct(sb_total)}. זה המושב היחיד שעושה לימפ, כי נשאר רק ביג בליינד וכבר יש לך חצי ביג בליינד בקופה.")
+            ans = (f"在 6-max 100bb 中，前面全 fold 到 SB 时，solver 约 {pct(R['SB']['pct'])} raise、约 {pct(R['SB']['limpPct'])} limp，"
+                   f"合计玩约 {pct(sb_total)} 的手牌。SB 是唯一会大量 limp 的位置，因为身后只剩 BB 且已投入 0.5bb。")
         else:
-            ans = (f"מ{THE[p]} ({p}) בשולחן 6 עם 100bb, פותחים ברייז בערך {pct(op[p])} מהידיים כשכולם לפניך עושים פולד. "
-                   f"{n_pure} סוגי ידיים תמיד ברייז, {len(mixed)} מעורבות, וכל השאר פולד. {D['seatTip'][p][0].upper() + D['seatTip'][p][1:]} כך נראה הריינג' (range) הרגיל לפתיחה מהמושב הזה.")
-        faqs = [(f"כמה אחוזים מהידיים צריך לפתוח מ{THE[p]}?", f"בערך {pct(op[p])} מכל הידיים ההתחלתיות בשולחן 6 עם 100bb, לפי הפתרון של GTOpen ב-RangeLab" + (f", ועוד בערך {pct(R['SB']['limpPct'])} כלימפ." if p == "SB" else ".")),
-                (f"האם לעשות לימפ מ{THE[p]}?", "כן: סמול בליינד הוא המושב היחיד שבו הסולבר עושה לימפ עם חלק גדול מהידיים." if p == "SB" else "לא. הסולבר עושה מהמושב הזה רייז או פולד. לימפ מכניס את הבליינדים בזול וגם מוותר על היוזמה."),
-                (f"האם A5s היא רייז מ{THE[p]}?", f"בפתרון משחקים את A5s כך: רייז {H['A5s']['f'][0]}%" + (f", לימפ {H['A5s']['f'][1]}%" if H['A5s']['f'][1] else "") + f", פולד {H['A5s']['f'][2]}%. A5s היא פתיחה פופולרית: היא חוסמת אסים ויכולה להשלים סטרייט נמוך (A-2-3-4-5).")]
-        P(slug="preflop-charts/" + p.lower(), crumb=p, nav="טבלת " + p, trail=[("טבלאות פריפלופ", SITE + "preflop-charts/")],
+            ans = (f"在 6-max 100bb 中，前面全 fold 到 {p} 时，大约 open {pct(op[p])} 的手牌。"
+                   f"其中 {n_pure} 类手牌总是 raise，{len(mixed)} 类为混合策略，其余 fold。{D['seatTip'][p]}")
+        faqs = [(f"{p} 位应该 open 多少比例的手牌？", f"在 6-max 100bb 解中，约 {pct(op[p])}" + (f"，另加约 {pct(R['SB']['limpPct'])} limp。" if p == "SB" else "。")),
+                (f"{p} 位可以 limp 吗？", "可以：SB 是 solver 唯一会大量 limp 的位置。" if p == "SB" else "不建议。solver 在该位置只用 raise 或 fold，limp 会让盲注便宜入池并放弃主动权。"),
+                (f"{p} 位拿 A5s 要 raise 吗？", f"在 solver 解中 A5s：raise {H['A5s']['f'][0]}%" + (f"，limp {H['A5s']['f'][1]}%" if H['A5s']['f'][1] else "") + f"，fold {H['A5s']['f'][2]}%。")]
+        P(slug="preflop-charts/" + p.lower(), crumb=p, nav=f"{p} 图表", trail=[("Preflop 图表", SITE + "preflop-charts/")],
           title=title,
-          desc=f"ריינג' פתיחה מ{SEAT_LONG[p]} ({p}) בשולחן 6 עם 100bb, מסולבר: בערך {pct(op[p])} מהידיים, עם כל יד מעורבת ואחוזי רייז/פולד מדויקים.",
-          h1=f"טבלת פריפלופ {SEAT_LONG[p]} ({p}): אילו ידיים לפתוח בשולחן 6", answer=ans, body=body, faqs=faqs,
-          cta=[(f"לתרגל פתיחות מ-{p} בחינם", "#train"), ("לפתוח את הטבלה האינטראקטיבית", "#charts")])
+          desc=f"{p} 位在 6-max 100bb 中的 solver open range：约 {pct(op[p])} 的手牌，含全部混合手牌与精确 raise/fold 频率。",
+          h1=f"{p} preflop 图表：6-max open range", answer=ans, body=body, faqs=faqs,
+          cta=[(f"免费练习 {p} open", "#train"), ("打开互动图表", "#charts")])
 
     # ---- 3-bet chart (facing an open)
-    rows = [[f'<a href="#{s["id"].lower()}">{s["hero"]} מול {s["opener"]}</a>', pct(s["three"], 1), pct(s["call"], 1), pct(s["defend"], 1)] for s in D["vs"]]
-    body = "<h2>אחוזי 3-בט, קול והגנה לכל מצב</h2>\n" + table(
-        ["המושב שלך מול הפותח", "3-בט", "קול", "הגנה"], rows, "איזה חלק מכל הידיים משחקים מול רייז פתיחה ל-2.5bb", (1, 2, 3))
-    body += f"<p>{E(src_line)} 3-בטים הולכים ל-3 פעמים הפתיחה בפוזישן ול-4 פעמים בלי פוזישן.</p>\n"
+    rows = [[f'<a href="#{s["id"].lower()}">{s["hero"]} vs {s["opener"]}</a>', pct(s["three"], 1), pct(s["call"], 1), pct(s["defend"], 1)] for s in D["vs"]]
+    body = "<h2>各场景 3-bet、call 与防守比例</h2>\n" + table(
+        ["你的位置 vs open 位置", "3-bet", "call", "总防守"], rows, "面对 2.5bb open 时的手牌占比", (1, 2, 3))
+    body += f"<p>{E(src_line)} 3-bet 尺度：有利位置 3 倍 open，不利位置 4 倍 open。</p>\n"
     bvb = {s["id"]: s for s in D["vs"]}
-    body += "<h2>למה רוב המושבים עושים 3-בט או פולד, וביג בליינד עושה קול</h2>\n<p>מחוץ לבליינדים, קול על פתיחה משאיר מאחוריך שחקנים שעדיין יכולים לעשות סקוויז, ולכן הסולבר ברוב המקרים עושה רי-רייז או פולד. לביג בליינד כבר יש 1bb בקופה והוא סוגר את הפעולה, ולכן המחיר טוב והוא עושה הרבה קולים: מול פתיחה מהבאטן הוא מגן בערך על " + pct(bvb["BB_vs_BTN"]["defend"]) + " מהידיים.</p>\n"
+    body += "<h2>为什么大多数位置 3-bet 或 fold，而 BB 大量 call</h2>\n<p>不在盲注位时，call 会把身后可能 squeeze 的玩家留在池里，因此 solver 大多选择 3-bet 或 fold。BB 已投入 1bb 且关闭行动，赔率好，因此面对 BTN open 会防守约 " + pct(bvb["BB_vs_BTN"]["defend"]) + " 的手牌。</p>\n"
     for s in D["vs"]:
         H = s["hands"]
         threes = order_keys(D, [k for k in H if H[k]["f"][0] >= 50])
         calls = order_keys(D, [k for k in H if H[k]["f"][1] >= 50])
-        body += f'<h2 id="{s["id"].lower()}">{SEAT_LONG[s["hero"]]} מול פתיחה מ{SEAT_LONG[s["opener"]]}</h2>\n'
-        body += f'<p>3-בט בערך ב-{pct(s["three"])}, ' + (f'קול בערך ב-{pct(s["call"])}' if s["call"] >= 1 else "כמעט אף פעם לא קול") + f', ופולד בכל השאר. ברובן 3-בט: {hand_list(threes)}.' + (f" ברובן קול: {hand_list(calls)}." if calls else "") + "</p>\n"
-        body += f"<details><summary>להציג את הרשת של {s['hero']} מול {s['opener']}</summary>\n" + vs_grid(D, s) + legend(LEG_VS) + "</details>\n"
-    P(slug="3-bet-chart", crumb="טבלאות 3-בט", nav="טבלאות 3-בט",
-      title="טבלת 3-בט בפוקר: מה לעשות מול רייז, לפי מושב",
-      desc=f"טבלאות 3-בט חינמיות לשולחן 6, לכל 15 המצבים: מתי 3-בט, קול או פולד מול פתיחה. ביג בליינד מול באטן מגן על {pct(bvb['BB_vs_BTN']['defend'])}. נתוני סולבר.",
-      h1="טבלת 3-בט בפוקר: מתי לעשות 3-בט, קול או פולד מול רייז",
-      define="3-בט הוא רי-רייז לפני הפלופ, אחרי שמישהו כבר עשה רייז; טבלת 3-בט מראה מה לעשות מול פתיחה.",
-      about=["3-בט"], kw="3-בט, טבלת 3-בט, מה זה 3-בט בפוקר, מול רייז, רי-רייז",
-      answer=(f"מול רייז פתיחה בשולחן 6, רוב המושבים עושים 3-בט או פולד: הבאטן עושה 3-בט בערך ב-{pct(bvb['BTN_vs_CO']['three'])} מול פתיחה מקאטאוף וכמעט אף פעם לא קול. "
-              f"ביג בליינד שונה: הוא סוגר את הפעולה כשכבר יש לו 1bb בקופה, ולכן מול פתיחה מהבאטן הוא עושה קול בערך ב-{pct(bvb['BB_vs_BTN']['call'])} ו-3-בט בערך ב-{pct(bvb['BB_vs_BTN']['three'])}."),
-      body=body, cta=[("לתרגל מול רייז בחינם", "#train"), ("לפתוח את הטבלאות האינטראקטיביות", "#charts")],
-      faqs=[("מה זה 3-בט בפוקר?", "3-בט הוא הרי-רייז הראשון לפני הפלופ: הבליינדים נחשבים ההימור הראשון, רייז הפתיחה הוא השני, והרי-רייז הוא השלישי."),
-            ("כמה אחוזים מהידיים צריך לעשות איתם 3-בט?", "זה תלוי במושבים. בפתרון הזה של שולחן 6 עם 100bb זה נע מבערך " + pct(min(s["three"] for s in D["vs"])) + " עד בערך " + pct(max(s["three"] for s in D["vs"])) + " מכל הידיים: הכי הרבה כשביג בליינד מול פתיחה מסמול בליינד, והכי מעט מול פתיחות ממושבים מוקדמים."),
-            ("למה ביג בליינד עושה כל כך הרבה קולים?", "הוא כבר שילם 1bb והוא האחרון לפעול, ולכן המחיר טוב ואף אחד לא יכול לעשות רי-רייז מאחוריו. מול פתיחה מהבאטן הוא צריך לנצח רק בערך ב-27% מהזמן כדי לעשות קול על רייז ל-2.5bb."),
-            ("האם כדאי לעשות קול על פתיחה מהבאטן?", f"לעיתים רחוקות. מול פתיחה מקאטאוף הסולבר עושה קול מהבאטן רק בערך ב-{pct(bvb['BTN_vs_CO']['call'], 1)} מהידיים ו-3-בט בערך ב-{pct(bvb['BTN_vs_CO']['three'])}. קולים מזמינים את הבליינדים לעשות סקוויז.")])
+        body += f'<h2 id="{s["id"].lower()}">{s["hero"]} vs {s["opener"]} open</h2>\n'
+        body += f'<p>约 {pct(s["three"])} 做 3-bet，' + (f'约 {pct(s["call"])} 做 call' if s["call"] >= 1 else "几乎不 call") + f'，其余 fold。主要 3-bet：{hand_list(threes)}。' + (f"主要 call：{hand_list(calls)}。" if calls else "") + "</p>\n"
+        body += f"<details><summary>展开 {s['hero']} vs {s['opener']} 网格</summary>\n" + vs_grid(D, s) + legend(LEG_VS) + "</details>\n"
+    P(slug="3-bet-chart", crumb="3-bet 图表", nav="3-bet 图表",
+      title="3-bet 图表：各位置面对 open 怎么打（6-max）",
+      desc=f"免费 6-max 15 个场景的 3-bet 图表：面对 open 时何时 3-bet、call 或 fold。BB vs BTN 防守 {pct(bvb['BB_vs_BTN']['defend'])}。",
+      h1="3-bet 图表：面对 open 何时 3-bet、call 或 fold",
+      define="3-bet 是 preflop 有人 open 后的再加注；3-bet 图表展示各位置面对 open 的应对策略。",
+      about=["3-bet"], kw="3-bet, 3-bet 图表, 面对 open, 3-bet range",
+      answer=(f"在 6-max 面对 open 时，非盲注位大多 3-bet 或 fold：BTN 对 CO open 约 {pct(bvb['BTN_vs_CO']['three'])} 做 3-bet，几乎不 call。"
+              f"BB 则不同：已投入 1bb 且关闭行动，面对 BTN open 约 {pct(bvb['BB_vs_BTN']['call'])} call，约 {pct(bvb['BB_vs_BTN']['three'])} 3-bet。"),
+      body=body, cta=[("免费练习面对 raise", "#train"), ("打开互动图表", "#charts")],
+      faqs=[("什么是 3-bet？", "3-bet 是 preflop 的第一次再加注：盲注算第 1 注，open 是第 2 注，再加注就是 3-bet。"),
+            ("通常应该用多少手牌做 3-bet？", "取决于位置：在 6-max 100bb 解中，范围从约 " + pct(min(s["three"] for s in D["vs"])) + " 到 " + pct(max(s["three"] for s in D["vs"])) + "（BB vs SB 最高，面对早位 open 最低）。"),
+            ("为什么 BB 会 call 这么多？", "BB 已投入 1bb 且关闭行动，身后无人能再加注。面对 2.5bb 的 BTN open 只需要约 27% 胜率就能回本。"),
+            ("BTN 面对 CO open 应该多 call 吗？", f"很少。solver 在 BTN 对 CO open 只 call 约 {pct(bvb['BTN_vs_CO']['call'], 1)}，其余选择 3-bet（约 {pct(bvb['BTN_vs_CO']['three'])}）或 fold。")])
 
     # ---- pot odds chart
     B = D["betSizes"]
-    frac_name = {0.25: "¼ קופה", 0.33: "⅓ קופה", 0.5: "½ קופה", 0.66: "⅔ קופה", 0.75: "¾ קופה", 1: "קופה", 1.5: "1.5× קופה (הימור גדול)", 2: "2× קופה (הימור גדול)"}
+    frac_name = {0.25: "¼ 底池", 0.33: "⅓ 底池", 0.5: "½ 底池", 0.66: "⅔ 底池", 0.75: "¾ 底池", 1: "满池", 1.5: "1.5× 底池（超池）", 2: "2× 底池（超池）"}
     rows = []
     for b in B:
         f = b["exact"]
         rows.append([frac_name[b["f"]], f"{(1 + f) / f:.1f} : 1".replace(".0 :", " :"), f"{b['price']}%", f"{f / (1 + 2 * f) * 100:.1f}%", f"{1 / (1 + f) * 100:.0f}%"])
-    body = "<h2>טבלת סיכויי קופה (pot odds) לפי גודל הימור</h2>\n" + table(
-        ["גודל ההימור", "סיכויי קופה", "אקוויטי נדרש", "מדויק", "הגנה מינימלית (MDF)"], rows,
-        "האקוויטי שצריך כדי לעשות קול = ההימור ÷ (הקופה + ההימור + הקול שלך). MDF = הקופה ÷ (הקופה + ההימור).", (1, 2, 3, 4))
-    body += "<h2>איך מחשבים סיכויי קופה</h2>\n<ol><li>מחברים את הקופה אחרי שעשית קול: הקופה, ההימור שלהם והקול שלך.</li><li>מחלקים את הקול שלך בסכום הזה.</li><li>עושים קול אם הסיכוי שלך לנצח (אקוויטי) גבוה מהתוצאה, ופולד אם הוא נמוך ממנה.</li></ol>\n"
-    body += "<p><b>דוגמה מהמאמן:</b> הקופה היא 24bb והיריב מהמר 16bb, שני שלישים מהקופה. אחרי הקול הקופה היא 24 + 16 + 16 = 56bb, ולכן צריך 16 ÷ 56 = 29%. פלאש דרו שיראה גם את הטרן וגם את הריבר פוגע בערך ב-35%, כך שהקול משתלם אם בטוח רואים את שני הקלפים.</p>\n"
-    body += "<p><b>בפריפלופ:</b> הבאטן עושה רייז ל-2.5bb וסמול בליינד עושה פולד. הקופה היא 4bb וביג בליינד צריך לשים עוד 1.5bb. אחרי הקול הקופה היא 5.5bb, ולכן הוא צריך 1.5 ÷ 5.5 = 27%.</p>\n"
-    body += '<h2>סיכויי קופה מול אקוויטי, אאוטים וסיכויים עתידיים</h2>\n<p>סיכויי קופה הם המחיר; אקוויטי הוא הסיכוי שלך לנצח. כדי להפוך דרו לאקוויטי, סופרים <a href="../poker-outs/">אאוטים</a> ומשתמשים ב<a href="../rule-of-2-and-4/">כלל 4 ו-2</a>. כשתנצח ביותר צ\'יפים אחרי שתפגע (סיכויים עתידיים, implied odds), אפשר לעשות קול גם קצת מתחת למחיר.</p>\n'
-    howto = {"@type": "HowTo", "name": "איך מחשבים סיכויי קופה בפוקר", "totalTime": "PT1M", "step": [
-        {"@type": "HowToStep", "position": 1, "name": "למצוא את הקופה הסופית", "text": "מחברים את הקופה, ההימור של היריב והקול שלך."},
-        {"@type": "HowToStep", "position": 2, "name": "לחלק", "text": "מחלקים את הקול שלך בקופה הסופית. התוצאה היא האקוויטי הנדרש."},
-        {"@type": "HowToStep", "position": 3, "name": "להשוות", "text": "עושים קול אם הסיכוי שלך לנצח גבוה מהאקוויטי הנדרש, אחרת פולד."}]}
-    P(slug="pot-odds-chart", crumb="טבלת סיכויי קופה", nav="סיכויי קופה",
-      title="חישוב סיכויים בפוקר: טבלת סיכויי קופה לפי הימור",
-      desc="איך מחשבים סיכויים בפוקר: טבלת סיכויי קופה (pot odds) עם האקוויטי הנדרש לכל גודל הימור, מ-¼ קופה (17%) עד קופה (33%), נוסחה ודוגמאות.",
-      h1="חישוב סיכויים בפוקר: טבלת סיכויי קופה וכמה אקוויטי צריך לקול",
-      define="סיכויי קופה (pot odds) הם היחס בין מחיר הקול לגודל הקופה, והם קובעים באיזה אחוז מהמקרים צריך לנצח כדי שהקול ישתלם.",
-      about=["סיכויי קופה", "הסתברות"], kw="סיכויים בפוקר, חישוב סיכויים בפוקר, טבלת סיכויים בפוקר, סיכויי קופה, pot odds, אקוויטי",
-      answer=("סיכויי קופה אומרים באיזה אחוז מהמקרים צריך לנצח כדי שהקול לא יפסיד: מחלקים את הקול שלך בקופה אחרי שעשית קול. "
-              "מול הימור של רבע קופה צריך 17%, שליש 20%, חצי 25%, שני שלישים 29%, שלושה רבעים 30% והימור בגודל הקופה 33%. "
-              "גודל הקופה לא משנה, רק ההימור ביחס אליה."),
-      body=body, cta=[("לתרגל סיכויי קופה בחינם", "#math"), ("לקרוא את השיעור על סיכויי קופה", "#learn/pot-odds")],
-      faqs=[("איך מחשבים סיכויים בפוקר?", "מחשבים סיכויים בפוקר בשני שלבים. קודם סיכויי קופה: הקול שלך חלקי הקופה אחרי הקול, וזה האקוויטי שצריך. אחר כך הסיכוי לפגוע בדרו: אאוטים כפול 2 לקלף אחד, או כפול 4 לשני קלפים. אם הסיכוי לפגוע גדול מהאקוויטי הנדרש, הקול משתלם."),
-            ("מה זה סיכויי קופה (pot odds) בפוקר?", "סיכויי קופה משווים את העלות של קול לקופה שאפשר לזכות בה. באחוזים הם הקול שלך חלקי הקופה אחרי שעשית קול: החלק מהזמן שצריך לנצח כדי שהקול לא יפסיד."),
-            ("מהי נוסחת סיכויי הקופה?", "אקוויטי נדרש = קול ÷ (קופה + הימור + קול). להימור שהוא שבר f מהקופה זה f ÷ (1 + 2f): הימור של חצי קופה דורש 0.5 ÷ 2 = 25%."),
-            ("אילו סיכויי קופה צריך כדי לעשות קול על פלאש דרו?", "לפלאש דרו יש 9 אאוטים: בערך 19% לפגוע בקלף הבא ובערך 35% עד הריבר אם רואים את שני הקלפים. קלף אחד מצדיק קול רק על הימורים של עד בערך רבע קופה. כשרואים את שני הקלפים (למשל מול אול-אין) אפשר לעשות קול גם על הימור בגודל הקופה."),
-            ("מה ההבדל בין סיכויי קופה לסיכויים עתידיים?", "סיכויי קופה משתמשים רק בצ'יפים שיש עכשיו בקופה. סיכויים עתידיים (implied odds) מוסיפים את הצ'יפים שמצפים לזכות בהם בסבבים הבאים כשפוגעים, ולכן יש דרואים שהם קול גם כשסיכויי הקופה קצת קצרים."),
-            ("מהו MDF?", "הגנה מינימלית (minimum defense frequency): קופה ÷ (קופה + הימור), החלק מהריינג' שצריך להמשיך איתו כדי שבלוף לא ירוויח אוטומטית. מול הימור של חצי קופה זה 67%.")],
+    body = "<h2>按押注比例查 pot odds</h2>\n" + table(
+        ["下注尺度", "底池赔率", "所需胜率", "精确值", "最小防守频率 (MDF)"], rows,
+        "call 所需胜率 = 下注 ÷ (底池 + 下注 + 你的 call)。MDF = 底池 ÷ (底池 + 下注)。", (1, 2, 3, 4))
+    body += "<h2>如何计算 pot odds</h2>\n<ol><li>算出 call 后的总底池：原底池 + 对手下注 + 你的 call。</li><li>用你的 call 除以这个总底池。</li><li>如果真实胜率高于结果就 call，否则 fold。</li></ol>\n"
+    body += "<p><b>例子：</b>底池 24bb，对手下注 16bb（2/3 底池）。call 后总底池 24 + 16 + 16 = 56bb，所需胜率 16 ÷ 56 = 29%。如果对手 all-in 且你是同花听牌（看两张牌约 35%），call 盈利。</p>\n"
+    body += "<p><b>Preflop 例子：</b>BTN open 到 2.5bb，SB fold。当前底池 4bb，BB 再补 1.5bb。总底池 5.5bb，所需胜率 1.5 ÷ 5.5 = 27%。</p>\n"
+    body += '<h2>pot odds 与 equity、outs、潜在赔率</h2>\n<p>pot odds 是“价格”，equity 是“赢率”。用 <a href="../poker-outs/">outs 表</a> 和 <a href="../rule-of-2-and-4/">4-2 法则</a> 可以快速把听牌换算成赢率。若击中后还能额外赢到筹码（潜在赔率 implied odds），可以略低于赔率线跟注。</p>\n'
+    P(slug="pot-odds-chart", crumb="pot odds 表", nav="pot odds",
+      title="pot odds 表：不同下注尺度需要多少胜率",
+      desc="pot odds 对照表：从 ¼ 底池 (17%) 到满池 (33%) 的所需胜率、MDF、公式与例题。",
+      h1="pot odds 表：call 所需胜率速查",
+      define="pot odds（底池赔率）是 call 成本与底池大小的比例，决定了盈亏平衡所需的最低胜率。",
+      about=["pot odds", "概率"], kw="pot odds, 底池赔率, 扑克概率, 所需胜率, MDF",
+      answer=("pot odds 告诉你至少要赢多少次才不亏：你的 call ÷ call 后的总底池。"
+              "面对 1/4 底池需要 17%，1/3 需要 20%，半池 25%，2/3 需要 29%，3/4 需要 30%，满池 33%。"),
+      body=body, cta=[("免费练习 pot odds", "#math"), ("阅读 pot odds 课程", "#learn/pot-odds")],
+      faqs=[("如何计算 pot odds？", "两步：先算所需胜率 = 你的 call ÷ call 后的总底池；再用 outs × 2（一张牌）或 × 4（两张牌）估算中牌率。若中牌率 > 所需胜率则 call 划算。"),
+            ("pot odds 的公式是什么？", "对于 f 倍底池的下注，所需胜率 = f ÷ (1 + 2f)。例如半池下注 f = 0.5，0.5 ÷ 2 = 25%。"),
+            ("同花听牌需要什么 pot odds？", "9 outs 下一张牌约 19%，看两张牌约 35%。单看一张牌时仅适合跟约 1/4 池；若对手 all-in 看两张牌，连满池也可以 call。"),
+            ("pot odds 和潜在赔率有什么区别？", "pot odds 只计算当前池里的筹码；潜在赔率（implied odds）还会加上击中后预计能在后续街赢到的额外筹码。"),
+            ("什么是 MDF？", "最小防守频率（Minimum Defense Frequency）= 底池 ÷ (底池 + 下注)。半池下注时约为 67%。")],
       ld_extra=[])
 
     # ---- outs
     rows = []
     for o in range(1, 21):
         ex = next((x["label"] for x in D["outs"] if x["outs"] == o), "")
-        rows.append([str(o), E(ex[0].upper() + ex[1:]) if ex else "", pct(turn_only(o), 1), pct(river_only(o), 1), pct(flop_to_river(o), 1),
+        rows.append([str(o), E(ex) if ex else "", pct(turn_only(o), 1), pct(river_only(o), 1), pct(flop_to_river(o), 1),
                      f"{odds_against(turn_only(o)):.1f} : 1"])
-    body = "<h2>טבלת אאוטים: מאאוטים לאחוזים</h2>\n" + table(
-        ["אאוטים", "דרו לדוגמה", "פלופ ← טרן", "טרן ← ריבר", "פלופ ← ריבר (שני קלפים)", "סיכויים נגד (קלף אחד)"], rows,
-        "הסיכוי המדויק לפגוע. קלף אחד: אאוטים ÷ 47 בפלופ, אאוטים ÷ 46 בטרן. שני קלפים: 1 − (47−אאוטים)(46−אאוטים) ÷ (47×46).", (2, 3, 4, 5))
-    body += "<h2>איך סופרים אאוטים</h2>\n<p>אאוטים הם הקלפים שעוד לא נראו והופכים את היד שלך לטובה ביותר. סופרים כל קלף שמשלים את הדרו, ולא סופרים אותו קלף פעמיים:</p>\n<ul>"
+    body = "<h2>outs 表：补牌数换算百分比</h2>\n" + table(
+        ["outs", "常见听牌", "flop → turn", "turn → river", "flop → river（两张）", "赔率（单张）"], rows,
+        "精确中牌率。单张：flop 除 47，turn 除 46；两张：1 − (47−outs)(46−outs) ÷ (47×46)。", (2, 3, 4, 5))
+    body += "<h2>如何数 outs</h2>\n<p>outs 是能让你成最佳牌的剩余牌张，不要重复计算：</p>\n<ul>"
     for x in D["outs"]:
-        body += f"<li>{E(x['label'][0].upper() + x['label'][1:])}: <b>{x['outs']}</b> אאוטים</li>"
-    body += "</ul>\n<p>לפלאש דרו יש 9 אאוטים כי 13 קלפים מהצורה פחות ה-4 שרואים נשארים 9. לסטרייט דרו אופן-אנדד כמו 9-8-7-6 יש 8: ארבע עשירות וארבע חמישיות. מורידים אאוטים שגם נותנים ליריב יד טובה יותר, כמו קלף פלאש שמזווג את הבורד.</p>\n"
-    body += '<p>כדי להחליט אם לעשות קול, משווים את הסיכוי לפגוע ל<a href="../pot-odds-chart/">סיכויי הקופה</a>, או מעריכים מהר עם <a href="../rule-of-2-and-4/">כלל 4 ו-2</a>.</p>\n'
-    body += (f'<h2 id="flush-draw">האם לעשות קול עם פלאש דרו?</h2>\n<p>פלאש דרו פוגע ב-{pct(turn_only(9), 1)} בטרן וב-{pct(river_only(9), 1)} בריבר. '
-             f"אם היריב יכול להמר שוב בטרן, אתה משלם על קלף אחד, ולכן משווים את {pct(turn_only(9), 1)} למחיר. מול אול-אין רואים את שני הקלפים: {pct(flop_to_river(9), 1)}. "
-             "סופרים רק אאוטים נקיים: קלף פלאש שמזווג את הבורד יכול לתת ליריב פול האוס.</p>\n")
-    frows = [[frac_name[b["f"]], f"{b['price']}%", "קול" if turn_only(9) >= b["price"] else "פולד, אלא אם יש סיכויים עתידיים",
-              "קול" if flop_to_river(9) >= b["price"] else "פולד"] for b in B]
-    body += table(["גודל ההימור", "אקוויטי נדרש", f"קלף אחד ({pct(turn_only(9), 1)})", f"אול-אין, שני קלפים ({pct(flop_to_river(9), 1)})"], frows,
-                  "פלאש דרו בפלופ: קול או פולד לפי המספרים בלבד", (1,))
-    P(slug="poker-outs", crumb="טבלת אאוטים", nav="טבלת אאוטים",
-      title="טבלת אאוטים בפוקר: חישוב סיכויים בפלופ, טרן וריבר",
-      desc="טבלת אאוטים מ-1 עד 20: הסיכוי המדויק לפגוע בטרן, בריבר או בשניהם, עם סיכויים נגד, דרואים נפוצים ואיך סופרים אאוטים.",
-      h1="טבלת אאוטים בפוקר: חישוב סיכויים מאאוטים לאחוזים",
-      define="אאוטים הם הקלפים שנשארו בחפיסה ויהפכו את היד שלך לטובה ביותר; טבלת האאוטים הופכת אותם לאחוזי סיכוי.",
-      about=["אאוטים"], kw="אאוטים בפוקר, טבלת אאוטים, מה זה אאוטים, חישוב סיכויים בפוקר, פלאש דרו, סטרייט דרו",
-      answer=(f"אאוטים הם הקלפים שנשארו וישלימו לך יד. כשנשאר קלף אחד לבוא, הסיכוי שלך הוא אאוטים ÷ 47 בפלופ או אאוטים ÷ 46 בטרן. "
-              f"פלאש דרו עם 9 אאוטים פוגע ב-{pct(turn_only(9), 1)} בטרן, ב-{pct(river_only(9), 1)} בריבר, וב-{pct(flop_to_river(9), 1)} אם רואים את שני הקלפים. "
-              f"סטרייט דרו עם 8 אאוטים פוגע ב-{pct(flop_to_river(8), 1)} עד הריבר."),
-      body=body, cta=[("לתרגל אאוטים בחינם", "#math"), ("לקרוא את שיעור המתמטיקה המהירה", "#learn/quick-math")],
-      faqs=[("מה זה אאוטים בפוקר?", "אאוטים הם הקלפים שנשארו בחפיסה ויהפכו את היד שלך לטובה ביותר. סופרים כל קלף שמשלים את הדרו פעם אחת: 9 אאוטים לפלאש דרו (צבע), 8 לסטרייט דרו אופן-אנדד (רצף) ו-4 לגאטשוט."),
-            ("כמה אאוטים יש לפלאש דרו?", f"תשעה: 13 קלפים מהצורה פחות ארבעת הקלפים שרואים. הוא פוגע ב-{pct(turn_only(9), 1)} בקלף הבא מהפלופ וב-{pct(flop_to_river(9), 1)} עד הריבר אם רואים את שני הקלפים."),
-            ("כמה אאוטים יש לסטרייט דרו אופן-אנדד?", f"שמונה, למשל עשר או חמש עם 9-8-7-6. הוא פוגע ב-{pct(turn_only(8), 1)} בטרן וב-{pct(flop_to_river(8), 1)} עד הריבר."),
-            ("כמה אאוטים יש לגאטשוט?", f"ארבעה: דרגה אחת באמצע, כמו 7 עבור 9-8-6-5. זה {pct(turn_only(4), 1)} לקלף אחד ו-{pct(flop_to_river(4), 1)} כשנשארים שני קלפים."),
-            ("איך הופכים אאוטים לאחוזים?", "במדויק: מחלקים את האאוטים בקלפים שלא נראו (47 בפלופ, 46 בטרן) לקלף אחד. במהירות: מכפילים את האאוטים ב-2 לקלף אחד, או ב-4 לשני קלפים (כלל 4 ו-2).")])
+        body += f"<li>{E(x['label'])}：<b>{x['outs']}</b> outs</li>"
+    body += "</ul>\n<p>同时要扣除可能让对手反超的“脏 outs”，比如会让牌面配对形成葫芦的同花牌。</p>\n"
+    body += '<p>决策时把中牌率与 <a href="../pot-odds-chart/">pot odds 表</a> 对比，或用 <a href="../rule-of-2-and-4/">4-2 法则</a> 快速估算。</p>\n'
+    body += (f'<h2 id="flush-draw">同花听牌应该 call 吗？</h2>\n<p>同花听牌 turn 中牌率 {pct(turn_only(9), 1)}，river 中牌率 {pct(river_only(9), 1)}。'
+             f"如果对手 turn 还能下注，只看单张 {pct(turn_only(9), 1)}；对手 all-in 时看两张 {pct(flop_to_river(9), 1)}。</p>\n")
+    frows = [[frac_name[b["f"]], f"{b['price']}%", "call" if turn_only(9) >= b["price"] else "fold（除非有潜在赔率）",
+              "call" if flop_to_river(9) >= b["price"] else "fold"] for b in B]
+    body += table(["下注尺度", "所需胜率", f"单张 ({pct(turn_only(9), 1)})", f"all-in 两张 ({pct(flop_to_river(9), 1)})"], frows,
+                  "Flop 同花听牌：纯数学 call / fold", (1,))
+    P(slug="poker-outs", crumb="outs 表", nav="outs 表",
+      title="扑克 outs 表：flop、turn、river 中牌率",
+      desc="1–20 张 outs 对照表：turn、river 与两张全看的精确中牌率、赔率以及常见听牌。",
+      h1="扑克 outs 表：补牌数换算百分比",
+      define="outs 是牌堆里能让你的手牌反超的剩余张数；outs 表把补牌数换算成精确百分比。",
+      about=["outs"], kw="outs, 补牌表, 同花听牌, 顺子听牌, 扑克概率",
+      answer=(f"剩一张牌时，中牌率 = outs ÷ 47（flop）或 ÷ 46（turn）。"
+              f"同花听牌（9 outs）在 turn 中牌率 {pct(turn_only(9), 1)}，river {pct(river_only(9), 1)}，看两张 {pct(flop_to_river(9), 1)}；"
+              f"两头顺听牌（8 outs）看两张约 {pct(flop_to_river(8), 1)}。"),
+      body=body, cta=[("免费练习 outs", "#math"), ("阅读速算课程", "#learn/quick-math")],
+      faqs=[("什么是 outs？", "剩余牌堆中能让你反超成最佳牌的牌张。常见：同花听牌 9 outs，两头顺 8 outs，卡顺 4 outs。"),
+            ("同花听牌有多少 outs？", f"9 张：13 张同花色减去已见的 4 张。下一张约 {pct(turn_only(9), 1)}，看两张约 {pct(flop_to_river(9), 1)}。"),
+            ("两头顺听牌有多少 outs？", f"8 张（例如 9-8-7-6 需要 T 或 5）。turn 约 {pct(turn_only(8), 1)}，看两张约 {pct(flop_to_river(8), 1)}。"),
+            ("卡顺听牌有多少 outs？", f"4 张。单张约 {pct(turn_only(4), 1)}，看两张约 {pct(flop_to_river(4), 1)}。"),
+            ("如何把 outs 换成百分比？", "精确：单张除以 47/46；快速估算：单张 × 2，两张 × 4（4-2 法则）。")])
 
     # ---- rule of 2 and 4
     rows = []
     for o in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]:
         rows.append([str(o), f"{2 * o}%", pct(turn_only(o), 1), f"{4 * o}%", pct(flop_to_river(o), 1), f"{4 * o - flop_to_river(o):+.1f}"])
-    body = "<h2>כלל 4 ו-2 מול הסיכויים המדויקים</h2>\n" + table(
-        ["אאוטים", "כלל ×2", "מדויק, קלף אחד", "כלל ×4", "מדויק, שני קלפים", "טעות של ×4 (נקודות אחוז)"], rows,
-        "קלף אחד: מהפלופ לטרן (אאוטים ÷ 47). שני קלפים: מהפלופ לריבר, כשרואים את שניהם.", (1, 2, 3, 4, 5))
-    body += "<h2>מתי להשתמש ב-×4 ומתי ב-×2</h2>\n<p>מכפילים ב-4 רק כשבטוח רואים גם את הטרן וגם את הריבר, ובפועל זה אומר שהיריב באול-אין. אם הוא יכול להמר שוב בטרן, משלמים על קלף אחד בכל פעם: מכפילים ב-2.</p>\n"
-    body += "<h2>דוגמאות</h2>\n<ul><li><b>פלופ, פלאש דרו, הימור של חצי קופה:</b> צריך 25%. קלף אחד הוא 9 × 2 = 18%. לפי המספרים בלבד, פולד.</li><li><b>אותו מצב, אבל ההימור הוא אול-אין:</b> רואים את שני הקלפים, 9 × 4 = 36% גבוה מ-25%. קול.</li><li><b>טרן, פלאש דרו, הימור של רבע קופה:</b> צריך 17% ופוגעים בערך ב-9 × 2 = 18% (במדויק " + pct(river_only(9), 1) + "). קול.</li><li><b>גאטשוט מול הימור של שני שלישים:</b> 4 × 2 = 8% מול 29%. פולד.</li></ul>\n"
-    body += f"<p>הקיצור ×4 מעריך יתר על המידה דרואים גדולים: עם 15 אאוטים הוא נותן 60% בעוד שהמספר המדויק הוא {pct(flop_to_river(15), 1)}. תיקון נפוץ הוא להפחית (אאוטים − 8) מתוצאת ה-×4 כשיש יותר מ-8 אאוטים.</p>\n"
-    howto = {"@type": "HowTo", "name": "איך משתמשים בכלל 4 ו-2", "totalTime": "PT1M", "step": [
-        {"@type": "HowToStep", "position": 1, "name": "לספור אאוטים", "text": "סופרים את הקלפים שלא נראו ומשלימים את היד, למשל 9 לפלאש דרו."},
-        {"@type": "HowToStep", "position": 2, "name": "להכפיל", "text": "מכפילים ב-2 כשנשאר קלף אחד לבוא, או ב-4 אם בטוח רואים גם את הטרן וגם את הריבר."},
-        {"@type": "HowToStep", "position": 3, "name": "להשוות למחיר", "text": "עושים קול אם התוצאה גבוהה מהאקוויטי שסיכויי הקופה דורשים, אחרת פולד."}]}
-    P(slug="rule-of-2-and-4", crumb="כלל 4 ו-2", nav="כלל 4 ו-2",
-      title="כלל 4 ו-2 בפוקר: חישוב סיכויים מהיר, נבדק במדויק",
-      desc="כלל 4 ו-2 הופך אאוטים לסיכויים: אאוטים × 2 לקלף אחד, × 4 לשניים. מושווה למתמטיקה המדויקת ל-1 עד 18 אאוטים, עם מתי ×4 מטעה.",
-      h1="כלל 4 ו-2 בפוקר: איך מחשבים סיכויים מהר",
-      define="כלל 4 ו-2 הוא קיצור דרך לחישוב סיכויים בפוקר: מכפילים את מספר האאוטים ב-2 (קלף אחד) או ב-4 (שני קלפים).",
-      about=["כלל 4 ו-2", "אאוטים"], kw="כלל 4 ו-2, חישוב סיכויים בפוקר, כלל 2 ו-4, אאוטים, איך לחשב סיכויים",
-      answer=(f"כלל 4 ו-2 מעריך את הסיכוי לפגוע בדרו: מכפילים את האאוטים ב-2 כשנשאר קלף אחד לבוא, או ב-4 כשנשארים שני קלפים. "
-              f"פלאש דרו (9 אאוטים) הוא בערך 18% לקלף אחד ו-36% לשניים. המספרים המדויקים הם {pct(turn_only(9), 1)} ו-{pct(flop_to_river(9), 1)}. משתמשים ב-×4 רק כשבטוח רואים את שני הקלפים."),
-      body=body, cta=[("לתרגל קול או פולד בחינם", "#math"), ("לקרוא את שיעור המתמטיקה המהירה", "#learn/quick-math")],
-      faqs=[("מה זה כלל 4 ו-2 בפוקר?", "קיצור שהופך אאוטים לאחוזים: אאוטים × 2 הוא הסיכוי לפגוע בקלף הבא, ואאוטים × 4 הוא הסיכוי בשני הקלפים הבאים."),
-            ("האם כלל 4 ו-2 מדויק?", f"הוא מדויק בטווח של בערך נקודת אחוז אחת עד 8 אאוטים. הוא מעריך יתר על המידה דרואים גדולים: 15 אאוטים × 4 = 60%, אבל הסיכוי המדויק הוא {pct(flop_to_river(15), 1)}."),
-            ("מתי להשתמש בכלל ×4?", "רק כשבטוח רואים גם את הטרן וגם את הריבר, בדרך כלל כי היריב באול-אין. אחרת משתמשים ב-×2 ומשלמים על קלף אחד בכל פעם."),
-            ("האם זה כלל 2 ו-4 או כלל 4 ו-2?", "שני השמות מתארים את אותו קיצור: ×4 בפלופ כשנשארים שני קלפים, ×2 כשנשאר קלף אחד.")],
+    body = "<h2>4-2 法则 vs 精确概率</h2>\n" + table(
+        ["outs", "×2 法则", "精确单张", "×4 法则", "精确两张", "×4 误差（百分点）"], rows,
+        "单张：flop 到 turn（outs ÷ 47）。两张：保证看到 turn 和 river。", (1, 2, 3, 4, 5))
+    body += "<h2>何时用 ×4，何时用 ×2</h2>\n<p>只有确定能看到两张牌（通常是对手 all-in）时才乘 4。若对手 turn 还能下注，就只能乘 2。</p>\n"
+    body += "<h2>例子</h2>\n<ul><li><b>Flop 同花听牌面对半池：</b>需要 25%，单张 9 × 2 = 18%，纯按赔率 fold。</li><li><b>同上但对手 all-in：</b>看两张 9 × 4 = 36% &gt; 25%，call。</li><li><b>Turn 同花听牌面对 1/4 池：</b>需要 17%，9 × 2 = 18%（精确 " + pct(river_only(9), 1) + "），call。</li><li><b>卡顺面对 2/3 池：</b>4 × 2 = 8% vs 29%，fold。</li></ul>\n"
+    body += f"<p>对于大听牌 ×4 会略微高估：15 outs 时给出 60%，精确值为 {pct(flop_to_river(15), 1)}。常见修正是在超过 8 outs 时减去 (outs − 8)。</p>\n"
+    P(slug="rule-of-2-and-4", crumb="4-2 法则", nav="4-2 法则",
+      title="扑克 4-2 法则：快速心算胜率与误差对照",
+      desc="4-2 法则把 outs 快速换算成胜率：单张 ×2，两张 ×4。附 1–18 outs 精确误差对照表。",
+      h1="扑克 4-2 法则：牌桌速算指南",
+      define="4-2 法则是快速估算听牌中牌率的口诀：outs × 2（看一张牌）或 × 4（看两张牌）。",
+      about=["4-2 法则", "outs"], kw="4-2 法则, 2-4 法则, 扑克心算, outs",
+      answer=(f"剩一张牌用 outs × 2，确定看两张牌用 outs × 4。例如同花听牌（9 outs）约 18%（单张）/ 36%（两张），"
+              f"精确值为 {pct(turn_only(9), 1)} 和 {pct(flop_to_river(9), 1)}。"),
+      body=body, cta=[("免费练习 call 或 fold", "#math"), ("阅读速算课程", "#learn/quick-math")],
+      faqs=[("什么是 4-2 法则？", "把 outs 快速换成百分比的口诀：单张 × 2，两张 × 4。"),
+            ("4-2 法则准确吗？", f"8 outs 以内误差在 1 个百分点左右。大听牌会略高估：15 outs × 4 = 60%，精确值为 {pct(flop_to_river(15), 1)}。"),
+            ("什么时候用 ×4？", "仅在确定能看到 turn 和 river（如对手 all-in）时使用，否则只用 ×2。"),
+            ("叫 2-4 法则还是 4-2 法则？", "都是同一个口诀：flop 看两张 ×4，单张 ×2。")],
       ld_extra=[])
 
     # ---- hand rankings
     C = math.comb
-    counts = [("רויאל פלאש", "A♠ K♠ Q♠ J♠ T♠", "A, K, Q, J, 10 מאותה צורה", 4),
-              ("סטרייט פלאש (רצף צבע)", "9♥ 8♥ 7♥ 6♥ 5♥", "חמישה ברצף, צורה אחת", 10 * 4 - 4),
-              ("פור אוף א קיינד (קארה, רביעייה)", "Q♣ Q♦ Q♥ Q♠ 7♦", "ארבעה קלפים מדרגה אחת", 13 * 48),
-              ("פול האוס", "K♠ K♦ K♥ 4♣ 4♠", "שלישייה ועוד זוג", 13 * C(4, 3) * 12 * C(4, 2)),
-              ("פלאש (צבע)", "A♦ J♦ 8♦ 5♦ 2♦", "חמישה מאותה צורה, לא ברצף", C(13, 5) * 4 - 40),
-              ("סטרייט (רצף)", "T♣ 9♦ 8♠ 7♥ 6♣", "חמישה ברצף, צורות מעורבות", 10 * 4 ** 5 - 40),
-              ("שלישייה (טריפס)", "7♠ 7♦ 7♥ K♣ 2♦", "שלושה קלפים מדרגה אחת", 13 * C(4, 3) * C(12, 2) * 16),
-              ("שני זוגות (זוגיים)", "J♠ J♦ 5♥ 5♣ A♦", "שני זוגות שונים", C(13, 2) * 36 * 44),
-              ("זוג", "9♠ 9♥ A♦ Q♣ 4♠", "שני קלפים מדרגה אחת", 13 * 6 * C(12, 3) * 64),
-              ("קלף גבוה", "A♠ Q♦ 9♣ 6♥ 3♠", "אף אחד מהנ\"ל", (C(13, 5) - 10) * (4 ** 5 - 4))]
+    counts = [("皇家同花顺", "A♠ K♠ Q♠ J♠ T♠", "同花色的 A-K-Q-J-T", 4),
+              ("同花顺", "9♥ 8♥ 7♥ 6♥ 5♥", "五张同花色且连续", 10 * 4 - 4),
+              ("四条", "Q♣ Q♦ Q♥ Q♠ 7♦", "四张相同点数", 13 * 48),
+              ("葫芦", "K♠ K♦ K♥ 4♣ 4♠", "三条加一对", 13 * C(4, 3) * 12 * C(4, 2)),
+              ("同花", "A♦ J♦ 8♦ 5♦ 2♦", "五张同花色不连续", C(13, 5) * 4 - 40),
+              ("顺子", "T♣ 9♦ 8♠ 7♥ 6♣", "五张连续不同花", 10 * 4 ** 5 - 40),
+              ("三条", "7♠ 7♦ 7♥ K♣ 2♦", "三张相同点数", 13 * C(4, 3) * C(12, 2) * 16),
+              ("两对", "J♠ J♦ 5♥ 5♣ A♦", "两组不同的对子", C(13, 2) * 36 * 44),
+              ("一对", "9♠ 9♥ A♦ Q♣ 4♠", "两张相同点数", 13 * 6 * C(12, 3) * 64),
+              ("高牌", "A♠ Q♦ 9♣ 6♥ 3♠", "以上皆非", (C(13, 5) - 10) * (4 ** 5 - 4))]
     total = C(52, 5)
     assert sum(c[3] for c in counts) == total
     rows = [[f"{i + 1}. {n}", f'<bdi dir="ltr">{E(ex)}</bdi>', E(d), f"{c:,}", f"{c / total * 100:.4f}%" if c / total < 0.01 else f"{c / total * 100:.2f}%"] for i, (n, ex, d, c) in enumerate(counts)]
-    body = "<h2>טבלת דירוג הידיים בפוקר</h2>\n" + table(["יד", "דוגמה", "מה זה", "צירופים של 5 קלפים", "הסתברות"], rows,
-                                                         f"מהטובה ביותר לגרועה ביותר. הספירות מדויקות ליד אקראית של חמישה קלפים (מתוך {total:,}).", (3, 4))
-    body += "<p>שמות נפוצים בעברית: פלאש נקרא גם <b>צבע</b>, סטרייט נקרא גם <b>רצף</b>, פור אוף א קיינד נקרא <b>קארה</b> (או רביעייה), ושני זוגות נקראים גם <b>זוגיים</b>.</p>\n"
-    body += "<h2>שוברי שוויון</h2>\n<ul><li>לצורות אין דירוג: שתי ידיים שוות מתחלקות בקופה.</li><li>אותו סוג יד: הדרגות הגבוהות מנצחות (פלאש עם מלך גבוה מנצח פלאש עם מלכה גבוהה).</li><li>אותו זוג: הקיקר, הקלף הגבוה ביותר שלך שלא בזוג, מכריע.</li><li>בטקסס הולדם משחקים את חמשת הקלפים הטובים ביותר מבין שני הקלפים שלך וחמשת קלפי הבורד, ולכן הבורד יכול לשחק לשני השחקנים.</li><li>האס משחק גבוה או נמוך: A-2-3-4-5 הוא הסטרייט הנמוך ביותר, T-J-Q-K-A הגבוה ביותר.</li></ul>\n"
+    body = "<h2>扑克牌型大小对照表</h2>\n" + table(["牌型", "示例", "说明", "5 张组合数", "概率"], rows,
+                                                         f"从最强到最弱（随机 5 张牌，共 {total:,} 种组合）。", (3, 4))
+    body += "<h2>平局判定（比大小规则）</h2>\n<ul><li>花色不分大小：完全相同的两手牌平分底池。</li><li>同牌型比点数：如 K 高同花大于 Q 高同花。</li><li>同对子比 kicker（踢脚牌）：最大单张决定胜负。</li><li>德州扑克从 2 张底牌 + 5 张公共牌中选出最强 5 张。</li><li>A 既可作最大也可作最小：A-2-3-4-5 最小顺，T-J-Q-K-A 最大顺。</li></ul>\n"
     # preflop tiers from the solver's opening ranges
     tiers = {p: [] for p in ["UTG", "HJ", "CO", "BTN"]}
     rest = []
@@ -586,155 +572,153 @@ def build_pages(D):
     trows = []
     for i, p in enumerate(["UTG", "HJ", "CO", "BTN"]):
         n = sum(D["combos"][k] for k in tiers[p])
-        trows.append([f"דרג {i + 1}: נפתחות מ{SEAT_LONG[p]}", hand_list(tiers[p]), f"{n / 1326 * 100:.1f}%"])
-    body += "<h2>דירוג ידיים בפריפלופ: ידי הפתיחה הטובות ביותר</h2>\n<p>לפני הפלופ יש 169 ידיים התחלתיות שונות. דירוג שימושי הוא המושב המוקדם ביותר שממנו סולבר של שולחן 6 פותח יד לפחות חצי מהזמן: הידיים שמספיק חזקות לפתיחה ראשונה מאנדר דה גאן הן הטובות ביותר, וכל מושב מאוחר יותר מוסיף ידיים חלשות יותר. ידיים בגבול קרובות זו לזו והסולבר מערבב אותן (למשל זוגות קטנים מאנדר דה גאן), ולכן דרגים שכנים כמעט שווים.</p>\n"
-    body += table(["דרג", "ידיים", "חלק מכל הידיים"], trows, "דרגי ידיים התחלתיות מפתרון הפריפלופ של RangeLab לשולחן 6 עם 100bb", (2,))
-    body += f'<p>{len(rest)} סוגי הידיים הנותרים הם פולד גם מהבאטן (סמול בליינד משחק חלק מהן). ראו את <a href="../preflop-charts/">טבלאות הפריפלופ</a> לרשתות המלאות. לחוקי המשחק המלאים: <a href="../texas-holdem-rules/">חוקי פוקר טקסס הולדם</a>.</p>\n'
-    P(slug="hand-rankings", crumb="דירוג ידיים", nav="דירוג ידיים",
-      title="דירוג ידיים בפוקר: סדר הידיים המנצחות, טבלה וסיכויים",
-      desc="דירוג ידיים בפוקר, מרויאל פלאש עד קלף גבוה, עם השמות בעברית (צבע, רצף, קארה, זוגיים), דוגמאות וסיכויים מדויקים. מה מנצח בפוקר?",
-      h1="דירוג ידיים בפוקר: סדר הידיים מהחזקה לחלשה",
-      define="דירוג ידיים בפוקר הוא הסדר שקובע מי מנצח בשואודאון, מרויאל פלאש (החזקה ביותר) ועד קלף גבוה (החלשה ביותר).",
-      about=["דירוג ידיים", "סדר ידיים מנצחות"], kw="דירוג ידיים בפוקר, סדר ידיים בפוקר, סדר ידיים מנצחות בפוקר, חוזק ידיים בפוקר, טבלת פוקר ידיים, מה מנצח בפוקר, צבע, רצף, קארה",
-      answer=("מהחזקה לחלשה: רויאל פלאש, סטרייט פלאש, פור אוף א קיינד (קארה), פול האוס, פלאש (צבע), סטרייט (רצף), שלישייה, שני זוגות (זוגיים), "
-              "זוג וקלף גבוה. פלאש מנצח סטרייט, ופול האוס מנצח פלאש. צורות אף פעם לא שוברות שוויון; הקלפים הגבוהים או הקיקר שוברים."),
-      body=body, cta=[("ללמוד את היסודות בחינם", "#learn/basics"), ("לבחון את עצמך: מי מנצח?", "#math")],
-      faqs=[("מה סדר הידיים בפוקר?", "סדר הידיים בפוקר, מהחזקה לחלשה: רויאל פלאש, סטרייט פלאש, פור אוף א קיינד (קארה), פול האוס, פלאש (צבע), סטרייט (רצף), שלישייה, שני זוגות (זוגיים), זוג וקלף גבוה. היד שגבוהה יותר ברשימה מנצחת בשואודאון."),
-            ("מה מנצח בפוקר: צבע או רצף?", f"צבע (פלאש) מנצח רצף (סטרייט). פלאש נדיר יותר: {counts[4][3]:,} פלאשים של חמישה קלפים מול {counts[5][3]:,} סטרייטים, ולכן הוא מדורג גבוה יותר."),
-            ("מה מנצח בפוקר: פול האוס או צבע?", "פול האוס (שלישייה ועוד זוג) מנצח צבע (פלאש), כי הוא מדורג מעליו."),
-            ("מה מנצח בפוקר: זוגיים או שלישייה?", "שלישייה מנצחת שני זוגות (זוגיים). שלישייה היא שלושה קלפים מאותה דרגה, והיא מדורגת מעל שני זוגות."),
-            ("מהי היד ההתחלתית הטובה ביותר בטקסס הולדם?", "זוג אסים (AA). כל מושב פותח אותה, והיא רייז מכל פוזישן בפתרון ש-RangeLab משתמש בו."),
-            ("מה מנצח קארה (פור אוף א קיינד)?", "רק סטרייט פלאש, ורויאל פלאש שהוא הסטרייט פלאש הגבוה ביותר."),
-            ("האם צורות חשובות בדירוג ידיים בפוקר?", "לא. בטקסס הולדם כל הצורות שוות; שתי ידיים זהות בצורות שונות מתחלקות בקופה.")])
+        trows.append([f"第 {i + 1} 梯队：从 {p} 起 open", hand_list(tiers[p]), f"{n / 1326 * 100:.1f}%"])
+    body += "<h2>Preflop 起手牌分级</h2>\n<p>按 6-max solver 最早 open 位置划分（≥ 50% 频率 raise）：能从 UTG open 的属于第一梯队，越靠后位置补充越弱的手牌。</p>\n"
+    body += table(["梯队", "手牌", "占全部手牌比例"], trows, "基于 RangeLab 6-max 100bb preflop 解", (2,))
+    body += f'<p>其余 {len(rest)} 类手牌在 BTN 也选择 fold（SB 会玩其中一部分）。详见 <a href="../preflop-charts/">Preflop 图表</a> 与 <a href="../texas-holdem-rules/">德州扑克规则</a>。</p>\n'
+    P(slug="hand-rankings", crumb="牌型大小", nav="牌型大小",
+      title="德州扑克牌型大小顺序表与概率",
+      desc="德州扑克牌型排行：从皇家同花顺到高牌，附示例、组合数、概率与平局比大小规则。",
+      h1="德州扑克牌型大小（从强到弱）",
+      define="牌型大小决定摊牌时的胜负：皇家同花顺最强，高牌最弱。",
+      about=["牌型大小", "起手牌"], kw="牌型大小, 德州扑克牌型, 同花顺, 葫芦, 同花, 顺子",
+      answer=("从强到弱：皇家同花顺、同花顺、四条、葫芦、同花、顺子、三条、两对、一对、高牌。"
+              "同花大于顺子，葫芦大于同花。花色永远不分大小，平局比较点数或 kicker。"),
+      body=body, cta=[("免费学习基础课程", "#learn/basics"), ("测测胜率估算", "#math")],
+      faqs=[("德州扑克牌型顺序是什么？", "从强到弱：皇家同花顺、同花顺、四条、葫芦、同花、顺子、三条、两对、一对、高牌。"),
+            ("同花和顺子哪个大？", f"同花大于顺子。同花更稀有（{counts[4][3]:,} 种 vs 顺子 {counts[5][3]:,} 种）。"),
+            ("葫芦和同花哪个大？", "葫芦（三条加一对）大于同花。"),
+            ("三条和两对哪个大？", "三条大于两对。"),
+            ("德州扑克最强起手牌是什么？", "口袋对 A（AA），在所有位置都是最强 open 牌。"),
+            ("什么牌能赢四条？", "只有同花顺（含皇家同花顺）。"),
+            ("花色影响牌型大小吗？", "不影响，德州扑克中四种花色完全平等。")])
 
     # ---- positions
     order_pre = ["UTG", "HJ", "CO", "BTN", "SB", "BB"]
     rows = []
     for i, p in enumerate(order_pre):
         post = ["SB", "BB", "UTG", "HJ", "CO", "BTN"].index(p) + 1
-        opn = pct(op[p]) + (f" + {pct(R['SB']['limpPct'])} לימפ" if p == "SB" else "") if p in op else "— (מגן במקום)"
-        rows.append([f"{SEAT_LONG[p]} ({p})", str(i + 1), str(post), opn, E(D["seatTip"][p][0].upper() + D["seatTip"][p][1:])])
-    body = "<h2>6 הפוזישנים בשולחן של 6 שחקנים</h2>\n" + table(
-        ["פוזישן", "פועל בפריפלופ", "פועל אחרי הפלופ", "פותח (סולבר)", "מה זה אומר"], rows,
-        "סדר הפעולה וריינג' הפתיחה לפי מושב, שולחן 6, 100bb", (1, 2))
-    body += "<h2>למה פוזישן חשוב</h2>\n<p>לפעול אחרון אומר שרואים מה היריב עושה לפני שמחליטים, בכל סבב אחרי הפלופ. המידע הזה שווה כל כך הרבה שאותה יד יכולה להיות רייז מהבאטן ופולד מאנדר דה גאן. בגלל זה גם סמול בליינד, שפועל ראשון אחרי הפלופ, פותח פחות מהבאטן למרות שנשאר מאחוריו רק שחקן אחד.</p>\n"
-    body += "<h2>פוזישנים בשולחן מלא (9 שחקנים)</h2>\n<p>בשולחן מלא יש שלושה מושבים מוקדמים לפני הייג'ק: UTG, UTG+1 ו-UTG+2 (נקראים גם פוזישן מוקדם ואמצעי). ארבעת המושבים האחרונים נשארים עם אותם שמות: הייג'ק, קאטאוף, באטן ואחריהם הבליינדים. הטבלאות של RangeLab הן לשולחן 6, וזה זהה לשולחן מלא אחרי ששלושת השחקנים הראשונים עשו פולד.</p>\n"
-    P(slug="poker-positions", crumb="פוזישנים בפוקר", nav="פוזישנים",
-      title="פוזישנים בפוקר: באטן, קאטאוף, בליינד ועוד (שולחן 6)",
-      desc=f"פוזישנים בפוקר בשולחן 6: מה זה באטן, UTG, הייג'ק, קאטאוף ובליינדים, סדר הפעולה, וכמה ידיים סולבר פותח מכל אחד ({pct(op['UTG'])} עד {pct(op['BTN'])}).",
-      h1="פוזישנים בפוקר מוסברים: באטן, קאטאוף, UTG והבליינדים",
-      define="פוזישן בפוקר הוא המושב שלך ביחס לבאטן (הדילר), והוא קובע מתי אתה פועל בכל סבב: ככל שמאוחר יותר, יש לך יותר מידע.",
-      about=["פוזישן", "באטן"], kw="פוזישנים בפוקר, מה זה באטן בפוקר, מה זה בליינד, UTG, קאטאוף, הייג'ק, מושבים בפוקר",
-      answer=(f"בשולחן 6 הפוזישנים, לפי סדר הפעולה בפריפלופ, הם: אנדר דה גאן (UTG), הייג'ק (HJ), קאטאוף (CO), באטן (BTN), סמול בליינד (SB) וביג בליינד (BB). "
-              f"אחרי הפלופ הבליינדים פועלים ראשונים והבאטן אחרון, ולכן הוא המושב הטוב ביותר: סולבר פותח שם {pct(op['BTN'])} מהידיים לעומת {pct(op['UTG'])} מ-UTG."),
-      body=body, cta=[("לתרגל כל מושב בחינם", "#train"), ("לקרוא את שיעור הפוזישן", "#learn/position")],
-      faqs=[("מה זה באטן בפוקר?", "באטן (BTN) הוא מושב הדילר, שמסומן בכפתור שעובר שחקן אחד שמאלה בכל יד. הוא פועל אחרון בכל סבב אחרי הפלופ ולכן הוא המושב הטוב ביותר בשולחן."),
-            ("מה זה סמול בליינד וביג בליינד?", "הבליינדים הם הימורי חובה שמניחים לפני שהקלפים מחולקים: סמול בליינד (SB) מניח 0.5bb וביג בליינד (BB) מניח 1bb. הם המושבים משמאל לבאטן, והם פועלים ראשונים אחרי הפלופ."),
-            ("מהו הפוזישן הטוב ביותר בפוקר?", "הבאטן. הוא פועל אחרון בכל סבב אחרי הפלופ, ולכן הוא פותח הכי הרבה ידיים: בערך " + pct(op["BTN"]) + " בפתרון של שולחן 6."),
-            ("מה זה UTG בפוקר?", "אנדר דה גאן (Under the Gun): השחקן הראשון שפועל לפני הפלופ, מיד משמאל לביג בליינד. כשחמישה שחקנים עוד פועלים אחריו, הוא משחק את הריינג' ההדוק ביותר."),
-            ("מהם הייג'ק וקאטאוף?", "קאטאוף הוא המושב ממש לפני הבאטן; הייג'ק הוא המושב שלפני הקאטאוף. בשולחן 6 הם המושב השני והשלישי לפעול."),
-            ("מי פועל ראשון אחרי הפלופ?", "סמול בליינד, או השחקן הראשון שעדיין ביד משמאלו. הבאטן פועל אחרון.")])
+        opn = pct(op[p]) + (f" + {pct(R['SB']['limpPct'])} limp" if p == "SB" else "") if p in op else "—（防守位）"
+        rows.append([p, str(i + 1), str(post), opn, E(D["seatTip"][p])])
+    body = "<h2>6-max 牌桌的 6 个位置</h2>\n" + table(
+        ["位置", "preflop 顺序", "flop 后顺序", "open 频率（solver）", "说明"], rows,
+        "行动顺序与 open range（6-max，100bb）", (1, 2))
+    body += "<h2>为什么位置如此重要</h2>\n<p>靠后行动意味着你能先看到对手怎么做再做决定，这在 flop 后每条街都是巨大优势。因此同一手牌在 BTN 可能是 raise，在 UTG 却是 fold。</p>\n"
+    body += "<h2>9 人满员桌位置</h2>\n<p>满员桌在 HJ 之前多了三个早位：UTG、UTG+1、UTG+2。后面几个位置名称不变（HJ、CO、BTN、SB、BB）。RangeLab 的 6-max 图表等价于满员桌前三人 fold 后的局面。</p>\n"
+    P(slug="poker-positions", crumb="位置", nav="位置",
+      title="德州扑克位置详解：UTG、HJ、CO、BTN、SB、BB",
+      desc=f"6-max 德州扑克位置说明：行动顺序、各位置优势以及 solver open 频率（{pct(op['UTG'])} 到 {pct(op['BTN'])}）。",
+      h1="德州扑克位置详解（6-max）",
+      define="位置是指你相对 BTN（庄位）的座位顺序，决定了每轮何时行动——越靠后信息越多。",
+      about=["位置", "BTN"], kw="扑克位置, UTG, HJ, CO, BTN, SB, BB, 6-max",
+      answer=(f"6-max 按 preflop 行动顺序为：UTG、HJ、CO、BTN、SB、BB。"
+              f"Flop 后盲注位先行动、BTN 最后行动，因此 BTN 是最佳位置（solver open {pct(op['BTN'])}，而 UTG 仅 {pct(op['UTG'])}）。"),
+      body=body, cta=[("免费练习各位置 open", "#train"), ("阅读位置课程", "#learn/position")],
+      faqs=[("什么是 BTN？", "BTN（Button，庄位）每手牌顺时针移动一位，在 flop 后每条街最后行动，是全桌最佳位置。"),
+            ("什么是 SB 和 BB？", "SB（0.5bb）和 BB（1bb）是发牌前强制投入的盲注，位于 BTN 左侧，flop 后最先行动。"),
+            ("哪个位置最好？", f"BTN。因为 flop 后全程最后行动，可以 open 最宽的 range（约 {pct(op['BTN'])}）。"),
+            ("什么是 UTG？", "UTG（枪口位）是 preflop 第一个行动的位置，身后还有 5 名玩家，因此只玩最紧的 range。"),
+            ("HJ 和 CO 在哪里？", "CO 在 BTN 前一位，HJ 在 CO 前一位。"),
+            ("Flop 后谁先行动？", "SB（或仍在底池中最靠 BTN 左侧的玩家）最先行动，BTN 最后行动。")])
 
     # ---- Texas Hold'em rules
     rank_rows = [[f"{i + 1}. {n}", f'<bdi dir="ltr">{E(ex)}</bdi>', E(d)] for i, (n, ex, d, _) in enumerate(counts)]
-    body = "<h2>מה צריך כדי לשחק</h2>\n<p>משחקים עם חפיסה רגילה של 52 קלפים, בלי ג'וקרים, ועם צ'יפים. סביב שולחן יושבים בין שניים לעשרה שחקנים: בשולחן 6 (6-max) עד שישה, ובשולחן מלא עד תשעה או עשרה. בגרסה הנפוצה, <b>נו-לימיט</b>, אפשר להמר בכל סכום עד כל הצ'יפים שלך (אול-אין). כל מי שנשאר ביד מתחרה על <b>הקופה</b>, כל הצ'יפים שהימרו עד עכשיו.</p>\n"
-    body += "<h2>הבאטן והבליינדים</h2>\n<p>לפני כל יד מסמנים מי הדילר עם <b>באטן</b> (BTN), כפתור שעובר בכל יד מקום אחד שמאלה. שני השחקנים שמשמאל לבאטן מניחים <b>בליינדים</b>, הימורי חובה שיוצרים קופה לפני שמישהו קיבל קלפים.</p>\n"
-    body += table(["מושב", "מה עושה לפני החלוקה", "מתי פועל"], [
-        ["באטן (BTN)", "לא מניח כלום, הוא הדילר", "אחרון אחרי הפלופ"],
-        ["סמול בליינד (SB)", "מניח 0.5bb (חצי ביג בליינד)", "ראשון אחרי הפלופ"],
-        ["ביג בליינד (BB)", "מניח 1bb (ביג בליינד אחד)", "אחרון לפני הפלופ"]], "הבאטן והבליינדים בכל יד")
-    body += '<p>סדר הישיבה משפיע על הכול: <a href="../poker-positions/">פוזישנים בפוקר</a> מסביר למה הבאטן המושב הטוב ביותר.</p>\n'
-    body += "<h2>איך מחלקים</h2>\n<p>הדילר מחלק לכל שחקן שני קלפים סגורים, <b>קלפי יד</b> (hole cards), אחד אחד, החל מהסמול בליינד. רק אתה רואה את הקלפים שלך. אחר כך נחשפים על השולחן חמישה <b>קלפים משותפים</b> (הבורד), שכולם משתמשים בהם.</p>\n"
-    body += "<h2>ארבעת סבבי ההימורים</h2>\n" + table(["סבב", "מה נחשף", "מי פועל ראשון"], [
-        ["1. פריפלופ", "אין עדיין קלפים משותפים", "אנדר דה גאן (UTG), השחקן משמאל לביג בליינד. הביג בליינד פועל אחרון"],
-        ["2. פלופ", "שלושה קלפים משותפים", "השחקן הראשון משמאל לבאטן שעדיין ביד"],
-        ["3. טרן", "קלף משותף רביעי", "אותו סדר"],
-        ["4. ריבר", "קלף משותף חמישי ואחרון", "אותו סדר"]], "בכל סבב מתחיל סבב הימורים חדש")
-    body += "<p>לפני הפלופ, הטרן והריבר מחלקים קלף שרוף (מושלך בלי להסתכל). סבב ההימורים נגמר כשכל השחקנים שנשארו שמו אותו סכום בקופה, או כשכולם עושים פולד חוץ מאחד: הוא לוקח את הקופה בלי להראות קלפים.</p>\n"
-    body += "<h2>מה אפשר לעשות כשמגיע התור שלך</h2>\n" + table(["פעולה", "מה זה", "מתי אפשר"], [
-        ["פולד (fold)", "לוותר על היד ולהפסיד את מה ששמת", "תמיד"],
-        ["צ'ק (check)", "לעבור את התור בלי להמר", "רק אם אף אחד לא הימר בסבב"],
-        ["בט (bet)", "להמר צ'יפים", "רק אם אף אחד לא הימר בסבב"],
-        ["קול (call)", "לשלם את ההימור הקיים", "כשיש הימור לפניך"],
-        ["רייז (raise)", "להעלות את ההימור הקיים", "כשיש הימור לפניך; ברוב המשחקים לפחות בגודל ההימור האחרון"],
-        ["אול-אין (all-in)", "להמר את כל הצ'יפים", "תמיד"]], "ששת המהלכים בטקסס הולדם")
-    body += "<h2>שואודאון: מי מנצח</h2>\n<p>אם יותר משחקן אחד נשאר אחרי הריבר, יש <b>שואודאון</b> והשחקנים מראים קלפים. השחקן שעשה את ההימור או הרייז האחרון מראה ראשון. כל שחקן בונה את <b>חמשת הקלפים הטובים ביותר</b> מתוך שבעה: שני קלפי היד שלו וחמשת הקלפים המשותפים, בכל שילוב. אפשר להשתמש בשני קלפי יד, באחד או באף אחד (אז הבורד כולו משחק). היד החזקה ביותר לוקחת את הקופה, ואם שתי ידיים שוות הקופה מתחלקת.</p>\n"
-    body += "<h2>סדר הידיים בפוקר, מהחזקה לחלשה</h2>\n" + table(["יד", "דוגמה", "מה זה"], rank_rows, "בעברית נפוצים גם: צבע (פלאש), רצף (סטרייט), קארה (פור אוף א קיינד), זוגיים (שני זוגות)")
-    body += '<p>הסדר המלא, ההסתברויות ושוברי השוויון נמצאים בעמוד <a href="../hand-rankings/">דירוג ידיים בפוקר</a>.</p>\n'
-    body += "<h2>מה לומדים אחרי החוקים</h2>\n<p>החוקים לוקחים כמה דקות; ההחלטות הן החלק הקשה. מתחילים לומדים קודם אילו ידיים לשחק מכל מושב, ואז סיכויי קופה ואאוטים.</p>\n"
-    body += '<ul><li><a href="../learn-poker/">פוקר למתחילים: מסלול הלימוד המלא</a></li><li><a href="../poker-positions/">פוזישנים בפוקר</a></li><li><a href="../hand-rankings/">דירוג ידיים בפוקר</a></li><li><a href="../glossary/">מילון פוקר בעברית</a></li><li><a href="../preflop-charts/">טבלאות פריפלופ: אילו ידיים לפתוח</a></li></ul>\n'
-    steps = [("מניחים בליינדים", "הסמול בליינד (0.5bb) והביג בליינד (1bb) מניחים הימורי חובה, והבאטן מסמן את הדילר."),
-             ("מחלקים שני קלפים לכל שחקן", "כל שחקן מקבל שני קלפים סגורים, ומתחיל סבב הימורים ראשון (פריפלופ)."),
-             ("הפלופ", "נחשפים שלושה קלפים משותפים ומתחיל סבב הימורים."),
-             ("הטרן", "נחשף קלף משותף רביעי ומתחיל סבב הימורים."),
-             ("הריבר", "נחשף קלף משותף חמישי ואחרון ומתחיל סבב הימורים אחרון."),
-             ("שואודאון", "השחקנים שנשארו מראים קלפים, והיד הטובה ביותר מחמישה קלפים לוקחת את הקופה.")]
-    howto = {"@type": "HowTo", "name": "איך משחקים יד של פוקר טקסס הולדם", "inLanguage": "he", "step": [
+    body = "<h2>游戏准备</h2>\n<p>使用不含大小王的 52 张扑克牌和筹码，通常 2–10 人游玩（6-max 最多 6 人）。最常见的<b>无限注（No-Limit）</b>规则允许随时下注至全部筹码（all-in）。</p>\n"
+    body += "<h2>BTN 与盲注</h2>\n<p>每手牌由 <b>BTN</b> 标记庄家位置，顺时针轮转。左侧两名玩家强制下<b>盲注</b>形成初始底池。</p>\n"
+    body += table(["位置", "发牌前操作", "行动特点"], [
+        ["BTN", "不放盲注，庄家位", "flop 后最后行动"],
+        ["SB", "强制投入 0.5bb", "flop 后最先行动"],
+        ["BB", "强制投入 1bb", "preflop 最后行动"]], "每手牌的 BTN 与盲注")
+    body += '<p>座位顺序决定策略，详见 <a href="../poker-positions/">扑克位置详解</a>。</p>\n'
+    body += "<h2>发牌与四条街</h2>\n<p>每名玩家发 2 张暗牌（底牌），随后分三次发出 5 张公共牌（board）。</p>\n"
+    body += table(["街", "发出公共牌", "谁先行动"], [
+        ["1. Preflop", "无公共牌", "UTG（BB 左侧）先动，BB 最后动"],
+        ["2. Flop", "3 张公共牌", "BTN 左侧仍在池中的第一位"],
+        ["3. Turn", "第 4 张公共牌", "同上"],
+        ["4. River", "第 5 张公共牌", "同上"]], "德州扑克四轮下注")
+    body += "<h2>你的可选动作</h2>\n" + table(["动作", "说明", "何时可用"], [
+        ["fold", "弃牌，放弃底池", "随时"],
+        ["check", "过牌，不下注", "本轮无人下注时"],
+        ["bet", "率先下注", "本轮无人下注时"],
+        ["call", "跟注，匹配当前下注", "本轮已有人下注时"],
+        ["raise", "加注，投入更多筹码", "本轮已有人下注时"],
+        ["all-in", "全下全部筹码", "随时"]], "六种基本动作")
+    body += "<h2>摊牌（Showdown）</h2>\n<p>若 river 下注结束后仍有两名及以上玩家，则亮牌比大小。每人从“2 张底牌 + 5 张公共牌”中选出最强 5 张组合，牌力最大者赢下底池，相同则平分。</p>\n"
+    body += "<h2>牌型大小（从强到弱）</h2>\n" + table(["牌型", "示例", "说明"], rank_rows, "完整概率与平局规则见牌型大小页")
+    body += '<p>查看完整概率与平局规则：<a href="../hand-rankings/">德州扑克牌型大小</a>。</p>\n'
+    body += '<h2>下一步学什么</h2>\n<ul><li><a href="../learn-poker/">新手学习路线</a></li><li><a href="../poker-positions/">位置详解</a></li><li><a href="../hand-rankings/">牌型大小</a></li><li><a href="../glossary/">术语表</a></li><li><a href="../preflop-charts/">Preflop 图表</a></li></ul>\n'
+    steps = [("下盲注", "SB 下 0.5bb，BB 下 1bb，BTN 标记庄位。"),
+             ("发底牌", "每人发两张暗牌，开始 preflop 下注。"),
+             ("Flop", "发出 3 张公共牌并下注。"),
+             ("Turn", "发出第 4 张公共牌并下注。"),
+             ("River", "发出第 5 张公共牌并下注。"),
+             ("摊牌", "剩余玩家亮牌，最强 5 张组合赢下底池。")]
+    howto = {"@type": "HowTo", "name": "如何玩一手德州扑克", "inLanguage": "zh-CN", "step": [
         {"@type": "HowToStep", "position": i + 1, "name": n, "text": t} for i, (n, t) in enumerate(steps)]}
-    P(slug="texas-holdem-rules", crumb="חוקי פוקר טקסס הולדם", nav="חוקי פוקר", trail=[("ללמוד פוקר", SITE + "learn-poker/")],
-      title="חוקי פוקר טקסס הולדם: מדריך מלא למתחילים",
-      desc="חוקי פוקר טקסס הולדם בעברית: בליינדים, חלוקת קלפים, ארבעה סבבי הימורים, פולד, קול ורייז, שואודאון וסדר הידיים. איך לשחק פוקר, צעד אחר צעד.",
-      h1="חוקי פוקר טקסס הולדם בעברית: איך משחקים צעד אחר צעד",
-      define="טקסס הולדם הוא סוג הפוקר הנפוץ ביותר: כל שחקן מקבל שני קלפים סגורים, חמישה קלפים משותפים נחשפים על השולחן, ומנצח מי שמרכיב את חמשת הקלפים הטובים ביותר.",
-      about=["חוקי פוקר", "איך לשחק פוקר"], kw="חוקי פוקר, חוקי פוקר טקסס הולדם, טקסס הולדם חוקים, חוקי פוקר בעברית, איך לשחק פוקר, פוקר למתחילים",
-      answer=("משחקים בארבעה סבבי הימורים: פריפלופ, פלופ (שלושה קלפים משותפים), טרן וריבר (קלף נוסף בכל אחד). בתחילת היד שני שחקנים מניחים בליינדים, וכל שחקן מקבל שני קלפים סגורים. "
-              "בכל תור אפשר לעשות פולד, צ'ק, קול, בט או רייז. מי שנשאר לשואודאון מרכיב את חמשת הקלפים הטובים ביותר משבעה, והיד הגבוהה ביותר לוקחת את הקופה."),
-      body=body, cta=[("לתרגל טקסס הולדם בחינם", "#train"), ("ללמוד את היסודות בשיעור", "#learn/basics")], ld_extra=[howto],
-      faqs=[("איך משחקים טקסס הולדם?", "כל שחקן מקבל שני קלפים סגורים, ונחשפים חמישה קלפים משותפים: שלושה בפלופ, אחד בטרן ואחד בריבר. אחרי כל שלב יש סבב הימורים. מי שנשאר בסוף מרכיב את חמשת הקלפים הטובים ביותר משבעה, והיד הגבוהה ביותר מנצחת ולוקחת את הקופה."),
-            ("כמה קלפים מקבל כל שחקן בטקסס הולדם?", "שניים, סגורים, שרק הוא רואה. חמשת הקלפים האחרים משותפים וחשופים על השולחן. בשואודאון כל שחקן משחק את חמשת הקלפים הטובים ביותר מתוך שבעת הקלפים האלה."),
-            ("מה זה בליינד בפוקר?", "בליינד הוא הימור חובה שמניחים לפני שהקלפים מחולקים. שני השחקנים משמאל לבאטן מניחים אותו: סמול בליינד מניח חצי ביג בליינד (0.5bb) וביג בליינד מניח אחד (1bb). הוא יוצר קופה שיש על מה להילחם עליה."),
-            ("מה ההבדל בין קול לרייז בפוקר?", "קול הוא לשלם את אותו סכום כמו ההימור הקיים, בלי להעלות. רייז הוא להעלות את ההימור: משלמים אותו ומוסיפים עוד, וכל השחקנים שנשארו צריכים להחליט שוב."),
-            ("מה מנצח בפוקר?", "היד עם הדירוג הגבוה ביותר: רויאל פלאש, סטרייט פלאש, פור אוף א קיינד (קארה), פול האוס, פלאש (צבע), סטרייט (רצף), שלישייה, שני זוגות (זוגיים), זוג וקלף גבוה. אם הדירוג זהה, הקלפים הגבוהים או הקיקר מכריעים."),
-            ("מה זה נו-לימיט בפוקר?", "נו-לימיט (no-limit) אומר שאפשר להמר כל סכום עד כל הצ'יפים שיש לך, גם בלי תקרה. ההימור הגדול ביותר נקרא אול-אין. זו הגרסה הנפוצה ביותר של טקסס הולדם, והיא מה ש-RangeLab מלמד.")])
+    P(slug="texas-holdem-rules", crumb="德州扑克规则", nav="扑克规则", trail=[("学习扑克", SITE + "learn-poker/")],
+      title="德州扑克规则：新手完整入门指南",
+      desc="德州扑克规则中文讲解：盲注、发牌、四条街下注、fold/call/raise、摊牌与牌型大小。",
+      h1="德州扑克规则：新手一步步学会怎么玩",
+      define="德州扑克是最流行的扑克玩法：每人 2 张暗牌、桌面上 5 张公共牌，组成最强 5 张牌者胜。",
+      about=["扑克规则", "德州扑克"], kw="德州扑克规则, 扑克规则, 怎么玩德州扑克, 新手入门",
+      answer=("一手德州扑克分为四轮下注：preflop、flop（3 张公共牌）、turn（第 4 张）和 river（第 5 张）。"
+              "每轮可选择 fold、check、call、bet 或 raise。摊牌时从 7 张牌中选最强 5 张赢下底池。"),
+      body=body, cta=[("免费练习德州扑克", "#train"), ("从基础课程开始", "#learn/basics")], ld_extra=[howto],
+      faqs=[("德州扑克怎么玩？", "每人发 2 张暗牌，依次发出 3+1+1 张公共牌，每阶段进行一轮下注。最后剩余玩家用最强 5 张组合比大小。"),
+            ("每人发几张牌？", "每人 2 张暗牌，外加桌面 5 张共享公共牌。"),
+            ("什么是盲注？", "发牌前强制下的赌注：SB 0.5bb，BB 1bb，用来形成初始底池。"),
+            ("call 和 raise 有什么区别？", "call 是跟上当前下注额；raise 是进一步提高下注额，其他人必须重新决策。"),
+            ("牌型大小怎么排？", "皇家同花顺 > 同花顺 > 四条 > 葫芦 > 同花 > 顺子 > 三条 > 两对 > 一对 > 高牌。"),
+            ("什么是无限注（No-Limit）？", "可以随时下注任意金额直至全部筹码（all-in），没有单轮上限。")])
 
     # ---- push/fold hub + per-stack pages
     N = D["nash"]
     rows = [[f'<a href="{st}bb/">{st}bb</a>', pct(N[str(st)]["push"]["pct"], 1), pct(N[str(st)]["call"]["pct"], 1)] for st in D["stacks"]]
-    body = "<h2>ריינג'ים של אול-אין או פולד לפי גודל סטאק</h2>\n" + table(["סטאק אפקטיבי", "אול-אין של סמול בליינד", "קול של ביג בליינד"], rows,
-                                                             "איזה חלק מכל הידיים, שיווי משקל נאש ראש בראש, סמול בליינד מול ביג בליינד, בלי אנטים", (1, 2))
-    body += "<p>איך חישבנו: האקוויטי באול-אין של כל יד התחלתית מול כל יד אחרת (עם הסרת קלפים), ואז fictitious play עד ששום שחקן לא יכול להרוויח משינוי של יד אחת. המאמן שומר את ה-EV של כל מהלך לכל יד; ידיים שנמצאות עד 0.08bb מאפס נבדקות כנכונות עם כל אחד משני המהלכים.</p>\n"
-    body += "<h2>מגבלות</h2>\n<p>הטבלאות האלה מדויקות למצב שהן מתארות: סמול בליינד מול ביג בליינד, כולם האחרים עשו פולד, בלי אנטים. אנטים מרחיבים את שני הריינג'ים, יותר שחקנים מאחור מצמצמים את הדוחף, וקפיצות פרסים בטורניר (ICM) יכולות להפוך את המהלך הנכון להדוק יותר ממה שמוצג.</p>\n"
-    body += "<h2>טבלאות לפי סטאק</h2>\n<p>" + " &middot; ".join(f'<a href="{st}bb/">טבלת אול-אין או פולד ל-{st}bb</a>' for st in D["stacks"]) + "</p>\n"
-    P(slug="push-fold-chart", crumb="טבלאות אול-אין או פולד", nav="אול-אין או פולד",
-      title="טבלת אול-אין או פולד בפוקר: ריינג'ים של נאש, 5-20bb",
-      desc=f"טבלאות אול-אין או פולד (push/fold) מחישוב נאש ראש בראש: סמול בליינד דוחף {pct(N['10']['push']['pct'])} ב-10bb, ביג בליינד עושה קול {pct(N['10']['call']['pct'])}. רשתות ל-5, 8, 10, 12, 15 ו-20bb.",
-      h1="טבלאות אול-אין או פולד בפוקר: ריינג'ים של נאש לאול-אין ולקול",
-      define="אול-אין או פולד (push/fold) היא אסטרטגיה לסטאק קצר, בערך 20bb או פחות, שבה כל מהלך הוא אול-אין או פולד.",
-      about=["אול-אין", "סטאק קצר"], kw="אול אין בפוקר, push fold, טבלת אול-אין או פולד, סטאק קצר, נאש",
-      answer=(f"עם סטאק קצר, המהלך הטוב ביותר של סמול בליינד כשכולם עושים לפניו פולד הוא לרוב אול-אין או פולד. בפתרון נאש מדויק ראש בראש בלי אנטים, "
-              f"סמול בליינד דוחף {pct(N['10']['push']['pct'])} מהידיים ב-10bb ו-{pct(N['20']['push']['pct'])} ב-20bb, "
-              f"וביג בליינד עושה קול ב-{pct(N['10']['call']['pct'])} וב-{pct(N['20']['call']['pct'])}. ככל שהסטאק קצר יותר, דוחפים יותר ידיים."),
-      body=body, cta=[("לתרגל אול-אין או פולד בחינם", "#train"), ("לקרוא את שיעור הסטאק הקצר", "#learn/push-fold")],
-      faqs=[("מהי טבלת אול-אין או פולד?", "טבלה שמראה עם אילו ידיים לעשות אול-אין (push) או פולד כשהסטאק קצר, ועם אילו ידיים לעשות קול על אול-אין. הטבלאות של RangeLab הן שיווי משקל נאש ראש בראש, סמול בליינד מול ביג בליינד."),
-            ("מתי לשחק אול-אין או פולד?", "בדרך כלל בערך ב-15bb או פחות, ועד 20bb זה יכול להיות צמוד. רייז רגיל היה מחייב חלק גדול מהסטאק בכל מקרה, ואול-אין אומר שאי אפשר לבלף אותך אחר כך ביד."),
-            ("למה ביג בליינד עושה קול בפחות ידיים ממה שסמול בליינד דוחף?", "הדוחף יכול לקחת את הבליינדים מיד כשביג בליינד עושה פולד. מי שעושה קול מסכן את כל הסטאק בלי האפשרות הזו, ולכן הוא צריך יד חזקה יותר."),
-            ("האם הטבלאות האלה מתאימות לטורנירים?", "הן chip-EV מדויק לקרב הבליינדים ראש בראש בלי אנטים. עם אנטים, יותר שחקנים מאחור או קפיצות פרסים (ICM) הריינג'ים הנכונים משתנים, ולכן כדאי להתייחס אליהן כנקודת פתיחה.")])
+    body = "<h2>各筹码深度 push/fold 范围</h2>\n" + table(["有效筹码", "SB all-in", "BB call"], rows,
+                                                             "单挑 Nash 均衡（SB vs BB，无 ante）的手牌占比", (1, 2))
+    body += "<p>计算方法：枚举每对起手牌的精确 all-in 胜率，通过 fictitious play 求解至任何一方无法通过单手调整获利。EV 距 0 不足 0.08bb 的边缘牌在训练器中两个动作均判正确。</p>\n"
+    body += "<h2>适用范围说明</h2>\n<p>图表精确对应“SB vs BB、前面全 fold、无 ante”场景。有 ante 会让双方更宽，多人未弃牌会更紧，锦标赛 ICM 压力也会让策略更紧。</p>\n"
+    body += "<h2>按筹码查看</h2>\n<p>" + " &middot; ".join(f'<a href="{st}bb/">{st}bb push/fold 图表</a>' for st in D["stacks"]) + "</p>\n"
+    P(slug="push-fold-chart", crumb="push/fold 图表", nav="push/fold",
+      title="push/fold 图表：5–20bb 精确 Nash 均衡范围",
+      desc=f"单挑 Nash push/fold 图表：10bb SB 推 {pct(N['10']['push']['pct'])}，BB 跟 {pct(N['10']['call']['pct'])}。涵盖 5/8/10/12/15/20bb。",
+      h1="push/fold 图表（短筹码 Nash 均衡）",
+      define="push/fold 是约 20bb 或更少短筹码下的策略：每手牌直接 all-in 或 fold。",
+      about=["all-in", "短筹码"], kw="push/fold, 短筹码, all-in 表, Nash 均衡, 扑克图表",
+      answer=(f"筹码很短时，SB 面对全 fold 的最佳选择通常是 all-in 或 fold。精确单挑 Nash 解（无 ante）中，"
+              f"10bb SB 推 {pct(N['10']['push']['pct'])}，20bb 推 {pct(N['20']['push']['pct'])}；"
+              f"BB 分别 call {pct(N['10']['call']['pct'])} 和 {pct(N['20']['call']['pct'])}。"),
+      body=body, cta=[("免费练习 push/fold", "#train"), ("阅读短筹码课程", "#learn/push-fold")],
+      faqs=[("什么是 push/fold 图表？", "展示短筹码时用哪些牌直接 all-in（push）或 fold，以及面对 all-in 时用哪些牌 call 的参考表。"),
+            ("什么时候用 push/fold？", "通常在 15bb 或更少时（20bb 以内也常适用）。常规加注已套池大半，all-in 可以最大化施压并避免翻后被诈唬。"),
+            ("为什么 BB 的 call range 比 SB push 紧？", "push 方有机会让对手弃牌直接收盲；call 方没有弃牌率，必须承担全下摊牌风险。"),
+            ("适合锦标赛吗？", "这是精确的 chip-EV 单挑盲注战解。若有 ante 或 ICM 奖金压力，需在此基础上适当调整。")])
     for st in D["stacks"]:
         s = str(st)
         def pf_cell(role):
             def cell(k):
                 ev = N[s][role]["ev"][k]
                 c = ("r" if role == "push" else "c") if ev >= 0.08 else "" if ev <= -0.08 else ("m" if role == "push" else "cf")
-                return c, f"{k}: EV של {'אול-אין' if role == 'push' else 'קול'} {ev:+.2f}bb מול פולד"
+                return c, f"{k}: {'all-in' if role == 'push' else 'call'} EV {ev:+.2f}bb (vs fold)"
             return cell
         edge = {role: order_keys(D, [k for k, v in N[s][role]["ev"].items() if abs(v) < 0.08]) for role in ("push", "call")}
-        body = f"<h2>סמול בליינד: אול-אין או פולד ב-{st}bb</h2>\n" + grid(D, pf_cell("push"), f"ריינג' אול-אין של סמול בליינד ב-{st}bb (אול-אין כשכולם עושים פולד לפניו)")
-        body += legend([("var(--raise)", "אול-אין"), ("linear-gradient(135deg,var(--raise) 50%,var(--fold-cell) 50%)", "כל אחד מהם (עד 0.08bb)"), ("var(--fold-cell)", "פולד")])
-        body += f"<p>לדחוף בערך <b>{pct(N[s]['push']['pct'], 1)}</b> מהידיים. ידיים גבוליות ב-{st}bb: {hand_list(edge['push'])}.</p>\n"
-        body += f"<h2>ביג בליינד: קול או פולד מול אול-אין ב-{st}bb</h2>\n" + grid(D, pf_cell("call"), f"ריינג' הקול של ביג בליינד ב-{st}bb מול אול-אין של סמול בליינד")
-        body += legend([("var(--call)", "קול"), ("linear-gradient(135deg,var(--call) 50%,var(--fold-cell) 50%)", "כל אחד מהם (עד 0.08bb)"), ("var(--fold-cell)", "פולד")])
-        body += f"<p>לעשות קול בערך עם <b>{pct(N[s]['call']['pct'], 1)}</b> מהידיים. ידיים גבוליות ב-{st}bb: {hand_list(edge['call'])}.</p>\n"
-        body += "<h2>גדלי סטאק אחרים</h2>\n<p>" + " &middot; ".join(f'<a href="../{x}bb/">{x}bb</a>' for x in D["stacks"] if x != st) + ' &middot; <a href="../">כל הסטאקים</a></p>\n'
+        body = f"<h2>SB：在 {st}bb all-in 或 fold</h2>\n" + grid(D, pf_cell("push"), f"{st}bb SB push range（前面全 fold）")
+        body += legend([("var(--raise)", "all-in"), ("linear-gradient(135deg,var(--raise) 50%,var(--fold-cell) 50%)", "边缘（±0.08bb）"), ("var(--fold-cell)", "fold")])
+        body += f"<p>推约 <b>{pct(N[s]['push']['pct'], 1)}</b> 的手牌。临界手牌：{hand_list(edge['push'])}。</p>\n"
+        body += f"<h2>BB：面对 {st}bb all-in call 或 fold</h2>\n" + grid(D, pf_cell("call"), f"{st}bb BB call range（vs SB all-in）")
+        body += legend([("var(--call)", "call"), ("linear-gradient(135deg,var(--call) 50%,var(--fold-cell) 50%)", "边缘（±0.08bb）"), ("var(--fold-cell)", "fold")])
+        body += f"<p>跟注约 <b>{pct(N[s]['call']['pct'], 1)}</b> 的手牌。临界手牌：{hand_list(edge['call'])}。</p>\n"
+        body += "<h2>其他筹码深度</h2>\n<p>" + " &middot; ".join(f'<a href="../{x}bb/">{x}bb</a>' for x in D["stacks"] if x != st) + ' &middot; <a href="../">全部深度</a></p>\n'
         ev = N[s]
-        P(slug=f"push-fold-chart/{st}bb", crumb=f"{st}bb", nav=f"אול-אין או פולד {st}bb", trail=[("טבלאות אול-אין או פולד", SITE + "push-fold-chart/")],
-          title=f"טבלת אול-אין או פולד ל-{st}bb: ריינג'ים של נאש",
-          desc=f"טבלת אול-אין או פולד ל-{st}bb מפתרון נאש ראש בראש מדויק: סמול בליינד דוחף {pct(ev['push']['pct'], 1)} מהידיים, ביג בליינד עושה קול {pct(ev['call']['pct'], 1)}. EV לכל יד.",
-          h1=f"טבלת אול-אין או פולד ל-{st}bb (סמול בליינד מול ביג בליינד)",
-          answer=(f"עם {st} ביג בליינדים, כשכולם עושים פולד לסמול בליינד, שיווי משקל נאש דוחף בערך {pct(ev['push']['pct'], 1)} מהידיים וביג בליינד עושה קול "
-                  f"על האול-אין בערך עם {pct(ev['call']['pct'], 1)}. זה chip-EV מדויק ראש בראש בלי אנטים; הרשתות למטה מראות כל יד, עם ה-EV שלה מול פולד."),
-          body=body, cta=[("לתרגל אול-אין או פולד בחינם", "#train"), ("לפתוח את הטבלה האינטראקטיבית", "#charts")],
-          faqs=[(f"עם אילו ידיים לדחוף ב-{st}bb?", f"מסמול בליינד, {pct(ev['push']['pct'], 1)} מהידיים עם EV חיובי ברשת למעלה; ידיים שמופיעות כגבוליות נמצאות עד 0.08bb מפולד."),
-                (f"עם אילו ידיים ביג בליינד עושה קול ב-{st}bb?", f"בערך {pct(ev['call']['pct'], 1)} מהידיים: התאים הירוקים. מי שעושה קול צריך יד חזקה יותר מהדוחף, כי הוא לא יכול לזכות בבליינדים בלי שואודאון.")])
+        P(slug=f"push-fold-chart/{st}bb", crumb=f"{st}bb", nav=f"{st}bb push/fold", trail=[("push/fold 图表", SITE + "push-fold-chart/")],
+          title=f"{st}bb push/fold 图表：Nash 均衡范围",
+          desc=f"{st}bb 单挑 Nash push/fold 图表：SB 推 {pct(ev['push']['pct'], 1)}，BB 跟 {pct(ev['call']['pct'], 1)}，附每手牌 EV。",
+          h1=f"{st}bb push/fold 图表（SB vs BB）",
+          answer=(f"有效筹码 {st}bb、前面全 fold 到 SB 时，Nash 均衡建议推约 {pct(ev['push']['pct'], 1)} 的手牌，"
+                  f"BB 用约 {pct(ev['call']['pct'], 1)} 跟注。这是精确的 chip-EV 解（无 ante）。"),
+          body=body, cta=[("免费练习 push/fold", "#train"), ("打开互动图表", "#charts")],
+          faqs=[(f"{st}bb SB 推哪些牌？", f"网格中 EV 为正的 {pct(ev['push']['pct'], 1)} 手牌；双色边缘牌 EV 距 0 不足 0.08bb。"),
+                (f"{st}bb BB 跟哪些牌？", f"网格中约 {pct(ev['call']['pct'], 1)} 的绿色手牌，因为跟注方无法不摊牌直接赢盲注。")])
 
     # ---- glossary
     G = D["glossary"]
@@ -742,7 +726,7 @@ def build_pages(D):
     body, terms, cur, gdef = "", [], None, {}
     for row in G:
         t, d = row[0], row[1]
-        key = row[2] if len(row) > 2 and row[2] else t   # English key keeps the old #g-... anchors
+        key = row[2] if len(row) > 2 and row[2] else t
         if d is None:
             if cur is not None:
                 body += "</dl>\n"
@@ -750,55 +734,55 @@ def build_pages(D):
             cur = t
             continue
         plain_d = re.sub(r"<[^>]+>", "", d)
-        body += f'<dt id="{gid(key)}">{E(t)}<a href="#{gid(key)}" aria-label="קישור אל {E(t)}">#</a></dt><dd>{d}</dd>\n'
+        body += f'<dt id="{gid(key)}">{E(t)}<a href="#{gid(key)}" aria-label="链接到 {E(t)}">#</a></dt><dd>{d}</dd>\n'
         terms.append({"@type": "DefinedTerm", "@id": SITE + "glossary/#" + gid(key), "name": t, "termCode": key, "alternateName": [key] if key != t else [],
-                      "description": plain_d, "inLanguage": "he", "url": SITE + "glossary/#" + gid(key), "inDefinedTermSet": SITE + "glossary/#terms"})
+                      "description": plain_d, "inLanguage": "zh-CN", "url": SITE + "glossary/#" + gid(key), "inDefinedTermSet": SITE + "glossary/#terms"})
         gdef[key] = (t, plain_d)
     body += "</dl>\n"
     n_terms = len(terms)
-    GLOSS_FAQ = [("limp", "לימפ"), ("blind", "בליינד"), ("BB", "ביג בליינד"), ("flop", "פלופ"), ("turn", "טרן"), ("river", "ריבר"), ("raise", "רייז"), ("check", "צ'ק"),
-                 ("all-in", "אול-אין"), ("bluff", "בלוף"), ("donk bet", "דונק"), ("tilt", "טילט"), ("flush", "פלאש (צבע)"), ("straight", "סטרייט (רצף)"),
-                 ("four of a kind", "קארה (פור אוף א קיינד)"), ("bb", "bb"), ("GTO", "GTO"), ("c-bet", "סי-בט")]
-    P(slug="glossary", crumb="מילון מונחים", nav="מילון מונחים",
-      title="מילון פוקר בעברית: מה זה לימפ, בליינד, ריבר ועוד",
-      desc=f"מילון פוקר בעברית: {n_terms} מונחים עם הסבר קצר ושם באנגלית. מה זה לימפ, בליינד, פלופ, ריבר, רייז, צ'ק, בלוף, אול-אין, פלאש (צבע), קארה ועוד.",
-      h1="מילון פוקר בעברית: מה זה כל מונח בפוקר",
-      define="מילון פוקר בעברית: כל מונח מוסבר במשפט ישיר, עם השם באנגלית ועם הכינויים הנפוצים בעברית.",
-      about=["מונחי פוקר"], kw="מילון פוקר, מה זה לימפ בפוקר, מה זה בליינד, מה זה ריבר, מה זה פלופ, מה זה טילט, מה זה דונק, מה זה אול אין, מונחי פוקר בעברית",
-      answer=(f"מילון הפוקר הזה מסביר {n_terms} מונחים שמתחילים פוגשים ראשונים: המושבים (UTG, הייג'ק, קאטאוף, באטן, בליינדים), מהלכים כמו לימפ, רייז, צ'ק ואול-אין, "
-              "הסבבים (פלופ, טרן, ריבר), שמות ידיים כמו פלאש (צבע), סטרייט (רצף) וקארה, והמתמטיקה: סיכויי קופה, אאוטים ואקוויטי. לכל מונח יש קישור משלו."),
-      body=body, cta=[("לפתוח את המאמן", "#train"), ("להתחיל את השיעור הראשון", "#learn/basics")],
-      faqs=[(f"מה זה {lbl} בפוקר?", gdef[k][1]) for k, lbl in GLOSS_FAQ if k in gdef],
-      ld_extra=[{"@type": "DefinedTermSet", "@id": SITE + "glossary/#terms", "name": "מילון הפוקר של RangeLab", "hasDefinedTerm": terms}])
+    GLOSS_FAQ = [("limp", "limp"), ("blind", "盲注"), ("BB", "BB"), ("flop", "flop"), ("turn", "turn"), ("river", "river"), ("raise", "raise"), ("check", "check"),
+                 ("all-in", "all-in"), ("bluff", "诈唬"), ("donk bet", "donk bet"), ("tilt", "上头 (tilt)"), ("flush", "同花"), ("straight", "顺子"),
+                 ("four of a kind", "四条"), ("bb", "bb"), ("GTO", "GTO"), ("c-bet", "c-bet")]
+    P(slug="glossary", crumb="术语表", nav="术语表",
+      title="德州扑克术语表：新手必懂词汇速查",
+      desc=f"收录 {n_terms} 个常用德州扑克术语：UTG、BTN、SB、BB、open、3-bet、c-bet、limp、pot odds、outs、GTO、EV 等简洁解释。",
+      h1="德州扑克术语表",
+      define="德州扑克常用术语速查：每个词汇用一句话清晰解释，保留通用英文缩写。",
+      about=["扑克术语"], kw="扑克术语, 德州扑克词汇, bb, btn, open, 3-bet, c-bet, GTO, EV",
+      answer=(f"本术语表涵盖新手最先遇到的 {n_terms} 个概念：位置（UTG/HJ/CO/BTN/SB/BB）、动作（open/limp/call/fold/check/raise/all-in）、"
+              "四条街（preflop/flop/turn/river）、牌型与数学计算（pot odds/outs/equity）。"),
+      body=body, cta=[("打开训练器", "#train"), ("开始第一节课", "#learn/basics")],
+      faqs=[(f"什么是 {lbl}？", gdef[k][1]) for k, lbl in GLOSS_FAQ if k in gdef],
+      ld_extra=[{"@type": "DefinedTermSet", "@id": SITE + "glossary/#terms", "name": "RangeLab 扑克术语表", "hasDefinedTerm": terms}])
 
     # ---- quiz
     def rfi_q(p, k):
         r, l, f = R[p]["hands"][k]["f"]
-        a = "רייז" if r >= 50 else "לימפ" if l >= 50 else "פולד"
-        return (f"אתה {SEAT_WHERE[p]}, כולם עשו פולד לפניך, עם 100bb. יש לך {k}. רייז או פולד?",
-                ["רייז", "פולד"] + (["לימפ"] if p == "SB" else []), a, f"הסולבר משחק {k} מ-{p}: רייז {r}%" + (f", לימפ {l}%" if l else "") + f", פולד {f}%.")
+        a = "raise" if r >= 50 else "limp" if l >= 50 else "fold"
+        return (f"你{SEAT_WHERE[p]}，前面全 fold，有效筹码 100bb，持有 {k}。raise 还是 fold？",
+                ["raise", "fold"] + (["limp"] if p == "SB" else []), a, f"solver 在 {p} 位对 {k}：raise {r}%" + (f"，limp {l}%" if l else "") + f"，fold {f}%。")
     def vs_q(sid, k):
         s = next(x for x in D["vs"] if x["id"] == sid)
         t, c, f = s["hands"][k]["f"]
-        best = max([("3-בט", t), ("קול", c), ("פולד", f)], key=lambda x: x[1])[0]
-        return (f"{OPENER[s['opener']]} פותח ל-2.5bb ואתה ב{SEAT_LONG[s['hero']]} עם {k}. 3-בט, קול או פולד?",
-                ["3-בט", "קול", "פולד"], best, f"הסולבר: 3-בט {t}%, קול {c}%, פולד {f}%.")
+        best = max([("3-bet", t), ("call", c), ("fold", f)], key=lambda x: x[1])[0]
+        return (f"{OPENER[s['opener']]} open 到 2.5bb，你在 {s['hero']} 持有 {k}。3-bet、call 还是 fold？",
+                ["3-bet", "call", "fold"], best, f"solver：3-bet {t}%，call {c}%，fold {f}%。")
     def pf_q(st, role, k):
         ev = N[str(st)][role]["ev"][k]
-        act = "אול-אין" if role == "push" else "קול"
-        q = (f"יש לך {st}bb, כולם עשו פולד אליך בסמול בליינד עם {k}. אול-אין או פולד?" if role == "push"
-             else f"יש לך {st}bb, סמול בליינד עושה אול-אין ואתה בביג בליינד עם {k}. קול או פולד?")
-        return (q, [act, "פולד"], act if ev > 0 else "פולד", f"EV של נאש ל{act} מול פולד: {ev:+.2f}bb.")
+        act = "all-in" if role == "push" else "call"
+        q = (f"你持有 {st}bb，在 SB 面对全 fold，手牌 {k}。all-in 还是 fold？" if role == "push"
+             else f"有效筹码 {st}bb，SB all-in，你在 BB 持有 {k}。call 还是 fold？")
+        return (q, [act, "fold"], act if ev > 0 else "fold", f"Nash {act} EV（相对 fold）：{ev:+.2f}bb。")
     qs = []
     for b, opts in [(B[2], ["17%", "25%", "33%", "50%"]), (B[5], ["25%", "33%", "40%", "50%"]), (B[3], ["20%", "25%", "29%", "40%"])]:
-        qs.append((f"היריב מהמר {b['label']}. כמה אקוויטי צריך כדי לעשות קול?", opts, f"{b['price']}%",
-                   f"הימור ÷ (קופה + הימור + קול) = {b['exact']:.2f} ÷ {1 + 2 * b['exact']:.2f} = {b['price']}%."))
-    qs.append(("יש לך פלאש דרו בפלופ והיריב באול-אין. באיזה אחוז בערך תפגע עד הריבר?", ["19%", "26%", "35%", "45%"],
-               "35%", f"מדויק: {pct(flop_to_river(9), 1)}. כלל ×4: 9 × 4 = 36%."))
-    qs.append(("בטרן יש לך סטרייט דרו אופן-אנדד. באיזה אחוז בערך תפגע בריבר?", ["9%", "17%", "24%", "32%"],
-               "17%", f"מדויק: 8 ÷ 46 = {pct(river_only(8), 1)}. כלל ×2: 8 × 2 = 16%."))
-    qs.append(("פלופ: יש לך גאטשוט ואתה מול הימור של שני שלישים מהקופה (לא אול-אין). קול או פולד לפי המספרים?", ["קול", "פולד"],
-               "פולד", f"צריך 29%; גאטשוט פוגע בערך ב-4 × 2 = 8% בקלף הבא (במדויק {pct(turn_only(4), 1)})."))
+        qs.append((f"对手下注 {b['label']}，call 至少需要多少胜率？", opts, f"{b['price']}%",
+                   f"下注 ÷ (底池 + 下注 + call) = {b['exact']:.2f} ÷ {1 + 2 * b['exact']:.2f} = {b['price']}%。"))
+    qs.append(("Flop 同花听牌，对手 all-in。到 river 中牌概率大约是多少？", ["19%", "26%", "35%", "45%"],
+               "35%", f"精确值：{pct(flop_to_river(9), 1)}。4-2 法则：9 × 4 = 36%。"))
+    qs.append(("Turn 两头顺听牌，river 中牌概率大约是多少？", ["9%", "17%", "24%", "32%"],
+               "17%", f"精确值：8 ÷ 46 = {pct(river_only(8), 1)}。4-2 法则：8 × 2 = 16%。"))
+    qs.append(("Flop 卡顺听牌面对 2/3 底池下注（非 all-in），纯按数学应该 call 还是 fold？", ["call", "fold"],
+               "fold", f"需要 29%；卡顺下一张牌仅 4 × 2 = 8%（精确 {pct(turn_only(4), 1)}）。"))
     for p, k in [("UTG", "A5s"), ("BTN", "K8o"), ("CO", "22"), ("HJ", "QJo")]:
         qs.append(rfi_q(p, k))
     for sid, k in [("BB_vs_BTN", "A2o"), ("BB_vs_BTN", "J4s"), ("BTN_vs_CO", "AQo")]:
@@ -806,25 +790,25 @@ def build_pages(D):
     for st, role, k in [(10, "push", "K7o"), (10, "call", "A7o")]:
         qs.append(pf_q(st, role, k))
     assert len(qs) == 15, len(qs)
-    body = "<p>חמש עשרה שאלות למתחילים על סיכויי קופה, אאוטים וריינג'ים בפריפלופ. בוחרים תשובה ואז פותחים את התשובה כדי לבדוק. כל תשובה באה ממתמטיקה מדויקת או מנתוני הסולבר שהמאמן משתמש בהם.</p>\n"
+    body = "<p>15 道新手测验题，涵盖 pot odds、outs 和 preflop range。先选择答案，再展开查看解析。</p>\n"
     for i, (q, opts, a, why) in enumerate(qs):
-        body += f'<div class="q"><h3>{i + 1}. {E(q)}</h3><ol type="A">' + "".join(f"<li>{E(o)}</li>" for o in opts) + f"</ol><details><summary>להציג את התשובה</summary><p><b>{E(a)}.</b> {E(why)}</p></details></div>\n"
-    body += '<p>רוצים עוד? המאמן שואל אינסוף שאלות כאלה ובודק כל אחת: <a href="../#math">סיכויי קופה ואאוטים</a>, <a href="../#train">תרגילי פריפלופ ואול-אין או פולד</a>.</p>\n'
-    quiz_ld = {"@type": "Quiz", "name": "חידון פוקר חינמי למתחילים", "about": {"@type": "Thing", "name": "אסטרטגיית פוקר: סיכויי קופה, אאוטים, ריינג'ים בפריפלופ"},
-               "educationalLevel": "מתחילים", "hasPart": [{"@type": "Question", "name": q, "eduQuestionType": "ברירה מרובה",
+        body += f'<div class="q"><h3>{i + 1}. {E(q)}</h3><ol type="A">' + "".join(f"<li>{E(o)}</li>" for o in opts) + f"</ol><details><summary>显示答案</summary><p><b>{E(a)}。</b>{E(why)}</p></details></div>\n"
+    body += '<p>还想练更多？训练器提供无限题目：<a href="../#math">pot odds 与 outs</a>、<a href="../#train">preflop 与 push/fold 练习</a>。</p>\n'
+    quiz_ld = {"@type": "Quiz", "name": "新手免费扑克测验", "about": {"@type": "Thing", "name": "扑克策略：pot odds、outs、preflop range"},
+               "educationalLevel": "新手", "hasPart": [{"@type": "Question", "name": q, "eduQuestionType": "单选题",
                                                               "suggestedAnswer": [{"@type": "Answer", "text": o} for o in opts if o != a],
-                                                              "acceptedAnswer": {"@type": "Answer", "text": f"{a}. {why}"}} for q, opts, a, why in qs]}
-    P(slug="poker-quiz", crumb="חידון פוקר", nav="חידון פוקר",
-      title="חידון פוקר חינמי למתחילים: 15 שאלות עם תשובות",
-      desc="חידון פוקר חינמי עם תשובות: סיכויי קופה, אאוטים, כלל 4 ו-2, ריינג'ים בפריפלופ ואול-אין או פולד. כל תשובה נבדקה מול מתמטיקה מדויקת או נתוני סולבר.",
-      h1="חידון פוקר למתחילים: 15 שאלות עם תשובות",
-      define="חידון פוקר הוא דרך מהירה לבדוק מה אתה יודע על סיכויי קופה, אאוטים וריינג'ים, עם תשובה מוסברת לכל שאלה.",
-      about=["חידון פוקר"], kw="חידון פוקר, חידון פוקר למתחילים, שאלות על פוקר, תרגול פוקר, אימון פוקר",
-      answer=("בודקים את יסודות הפוקר עם 15 שאלות חינמיות: כמה אקוויטי צריך לכל גודל הימור, באיזה אחוז דרואים פוגעים, אילו ידיים לפתוח מכל מושב, מתי לעשות 3-בט ומתי לדחוף עם סטאק קצר. "
-              "כל תשובה נבדקה מול מתמטיקה מדויקת או נתוני הסולבר במאמן של RangeLab, שיש בו אינסוף שאלות כאלה."),
-      body=body, cta=[("לפתוח את החידון האינסופי", "#math"), ("לתרגל מצבי פריפלופ", "#train")], kind="WebPage",
-      faqs=[("האם החידון הזה חינמי?", "כן. החידון והמאמן של RangeLab חינמיים, בלי הרשמה ובלי פרסומות."),
-            ("מאיפה באות התשובות?", "שאלות המתמטיקה משתמשות בנוסחאות מדויקות. תשובות הפריפלופ באות מפתרון GTOpen של RangeLab לשולחן 6 עם 100bb, ותשובות האול-אין או פולד מחישוב נאש ראש בראש מדויק.")],
+                                                              "acceptedAnswer": {"@type": "Answer", "text": f"{a}。{why}"}} for q, opts, a, why in qs]}
+    P(slug="poker-quiz", crumb="扑克测验", nav="扑克测验",
+      title="新手扑克测验：15 道附解析题目",
+      desc="免费扑克测验：涵盖 pot odds、outs、4-2 法则、preflop range 与 push/fold，每题附精确答案与 solver 数据。",
+      h1="新手扑克测验：15 道题检验基础",
+      define="通过 15 道精选题目快速测试你对 pot odds、outs 和 preflop range 的掌握程度。",
+      about=["扑克测验"], kw="扑克测验, 扑克练习, pot odds, outs, preflop",
+      answer=("用 15 道免费题目自测基础：不同下注尺度的所需胜率、听牌中牌率、各位置 open range、3-bet 防守以及短筹码 push/fold。"
+              "全部答案均经精确公式或 solver 数据验证。"),
+      body=body, cta=[("打开无限测验", "#math"), ("练习 preflop 场景", "#train")], kind="WebPage",
+      faqs=[("测验免费吗？", "完全免费，无注册、无广告。"),
+            ("答案依据是什么？", "数学题采用精确概率公式；preflop 题来自 6-max 100bb GTOpen 解；push/fold 题来自精确单挑 Nash 解。")],
       ld_extra=[quiz_ld])
 
     # ---- more pages: static lessons, hands, rake, BB defense, c-bets, odds, data files (build_seo_more.py)
@@ -840,62 +824,60 @@ def build_pages(D):
             m = re.search(r"<title>([^<]*)</title>", open(f, encoding="utf-8").read())
             vids.append((slug, html.unescape(m.group(1)).replace(" | RangeLab", "") if m else slug))
     lessons = [l for l in D["lessons"] if l["hasBody"]]
-    body = "<h2>איך לשחק פוקר: מסלול למתחילים, צעד אחר צעד</h2>\n<ol><li><b>החוקים והמילים:</b> <a href=\"../texas-holdem-rules/\">חוקי פוקר טקסס הולדם</a>, <a href=\"../hand-rankings/\">דירוג ידיים</a>, <a href=\"../poker-positions/\">פוזישנים</a> וה<a href=\"../glossary/\">מילון</a>.</li>"
-    body += "<li><b>פריפלופ:</b> ללמוד את <a href=\"../preflop-charts/\">ריינג'י הפתיחה לפי פוזישן</a>, ואז מה לעשות <a href=\"../3-bet-chart/\">מול רייז</a>.</li>"
-    body += "<li><b>מתמטיקת פוקר:</b> <a href=\"../pot-odds-chart/\">סיכויי קופה</a>, <a href=\"../poker-outs/\">אאוטים</a> ו<a href=\"../rule-of-2-and-4/\">כלל 4 ו-2</a>.</li>"
-    body += "<li><b>סטאקים קצרים:</b> <a href=\"../push-fold-chart/\">טבלאות אול-אין או פולד</a>.</li><li><b>לבדוק את עצמך:</b> <a href=\"../poker-quiz/\">חידון הפוקר</a>, ואז לתרגל במאמן.</li></ol>\n"
-    body += ("<h2>טיפים לפוקר למתחילים</h2>\n<ul><li><b>פוזישן קודם:</b> משחקים יותר ידיים מהבאטן ופחות מ-UTG.</li>"
-             "<li><b>בלי לימפ:</b> שחקנים טובים כמעט תמיד פותחים ברייז או עושים פולד.</li>"
-             "<li><b>פולד זה בסדר:</b> רוב הידיים ההתחלתיות לא שוות משחק, בעיקר ממושבים מוקדמים.</li>"
-             "<li><b>מחשבים לפני קול:</b> משווים את הסיכוי לפגוע ל<a href=\"../pot-odds-chart/\">סיכויי הקופה</a>.</li>"
-             "<li><b>מתרגלים:</b> החלטה אחת מתרגלת כל פעם עדיפה על קריאה בלבד.</li></ul>\n")
-    body += f"<h2>כל {len(lessons)} השיעורים</h2>\n<p>בכל שיעור יש ידיים לדוגמה מנתוני הסולבר, כלל אצבע ושאלת בדיקה, והוא נפתח במאמן החינמי עם תרגיל.</p>\n"
+    body = "<h2>新手学习路线（一步步来）</h2>\n<ol><li><b>规则与术语：</b><a href=\"../texas-holdem-rules/\">德州扑克规则</a>、<a href=\"../hand-rankings/\">牌型大小</a>、<a href=\"../poker-positions/\">位置详解</a>和<a href=\"../glossary/\">术语表</a>。</li>"
+    body += "<li><b>Preflop：</b>学习<a href=\"../preflop-charts/\">各位置 open range</a>，以及<a href=\"../3-bet-chart/\">面对 raise 怎么办</a>。</li>"
+    body += "<li><b>扑克数学：</b><a href=\"../pot-odds-chart/\">pot odds</a>、<a href=\"../poker-outs/\">outs</a> 和 <a href=\"../rule-of-2-and-4/\">4-2 法则</a>。</li>"
+    body += "<li><b>短筹码：</b><a href=\"../push-fold-chart/\">push/fold 图表</a>。</li><li><b>自我检验：</b>完成<a href=\"../poker-quiz/\">扑克测验</a>，然后去训练器实战。</li></ol>\n"
+    body += ("<h2>给新手的核心建议</h2>\n<ul><li><b>重视位置：</b>在 BTN 多玩，在 UTG 紧玩。</li>"
+             "<li><b>少 limp：</b>除了 SB 之外，优先 raise 或 fold。</li>"
+             "<li><b>学会弃牌：</b>大多数起手牌都不值得玩，尤其是早位。</li>"
+             "<li><b>先算赔率再 call：</b>把中牌率与 <a href=\"../pot-odds-chart/\">pot odds</a> 对比。</li>"
+             "<li><b>多动手练习：</b>互动练习远胜于单纯阅读。</li></ul>\n")
+    body += f"<h2>全部 {len(lessons)} 节课程</h2>\n<p>每节课都配有 solver 例手、经验法则和随堂检测题。</p>\n"
     have = {l["id"] for l in static_lessons}
     body += cards([((f"learn/{l['id']}/" if l["id"] in have else f"#learn/{l['id']}"), l["title"], l["blurb"]) for l in lessons], "../")
-    body += "<h2>עוד טבלאות ומדריכים</h2>\n" + cards([("hands/", "ידיים התחלתיות", "איך לשחק AA, AK, JJ, 76s ועוד, מושב אחרי מושב."), ("bb-defense-chart/", "הגנה בביג בליינד", "כמה רחב להגן מול כל פתיחה."),
-                                                  ("c-bet-chart/", "טבלת סי-בט", "באיזו תדירות לעשות סי-בט בכל פלופ, מ-1,755 פלופים שנפתרו."), ("poker-odds-chart/", "טבלת סיכויי פוקר", "יריבויות בפריפלופ וסיכויים בפלופ, במדויק."),
-                                                  ("preflop-charts/rake-vs-no-rake/", "עם רייק ובלי רייק", "מה רייק משנה בריינג'ים בפריפלופ.")], "../")
+    body += "<h2>更多图表与指南</h2>\n" + cards([("hands/", "起手牌", "AA、AK、JJ、76s 等常见起手牌的各位置打法。"), ("bb-defense-chart/", "BB 防守", "面对各位置 open 应该防守多宽。"),
+                                                  ("c-bet-chart/", "c-bet 图表", "基于 1,755 个已求解 flop 的 c-bet 频率表。"), ("poker-odds-chart/", "扑克概率表", "翻前对局胜率与 flop 击中率。"),
+                                                  ("preflop-charts/rake-vs-no-rake/", "抽水 vs 无抽水", "抽水如何改变 preflop range。")], "../")
     if vids:
-        body += "<h2>שיעורי וידאו</h2>\n" + cards([(f"videos/{s}/", t, "סרטון, מספרים מרכזיים ותמלול") for s, t in vids], "../")
-    body += "<h2>עמודי מידע</h2>\n" + cards([(q["slug"] + "/", q["nav"], q["desc"]) for q in pages if "/" not in q["slug"]] + [("about/", "על RangeLab", "מי עושה את RangeLab ואיך כל מספר נוצר.")], "../")
-    P(slug="learn-poker", crumb="ללמוד פוקר", nav="ללמוד פוקר",
-      title="פוקר למתחילים: איך לשחק פוקר וללמוד בחינם",
-      desc=f"פוקר למתחילים: איך לשחק פוקר ולהתחיל ללמוד בחינם. קורס פוקר אונליין עם {len(lessons)} שיעורים קצרים, וידאו, טבלאות וחידונים. בלי הרשמה.",
-      h1="פוקר למתחילים: איך לשחק פוקר ולהתחיל ללמוד בחינם",
-      define="פוקר הוא משחק קלפים שבו מנצח מי שמחזיק את היד הכי חזקה בשואודאון או מי שגורם לכולם לעשות פולד; טקסס הולדם הוא הסוג הנפוץ ביותר.",
-      about=["קורס פוקר", "ללמוד פוקר"], kw="פוקר למתחילים, איך לשחק פוקר, איך לומדים לשחק פוקר, קורס פוקר למתחילים, קורס פוקר אונליין, קורס פוקר חינם, איך לשחק פוקר טוב, טיפים לפוקר",
-      answer=(f"כדי ללמוד פוקר כמתחילים, מתחילים מדירוג ידיים ופוזישנים, ואז לומדים אילו ידיים לשחק מכל מושב, ואז את המתמטיקה הבסיסית: סיכויי קופה ואאוטים. "
-              f"RangeLab מלמד את זה בחינם, עם {len(lessons)} שיעורים אינטראקטיביים קצרים, שיעורי וידאו ותרגילים שבודקים כל תשובה מול נתוני סולבר."),
-      body=body, cta=[("להתחיל את השיעור הראשון", "#learn/basics"), ("לפתוח את המאמן", "#train")],
-      faqs=[("איך לשחק פוקר למתחילים?", "מתחילים מטקסס הולדם: כל שחקן מקבל שני קלפים סגורים, חמישה קלפים משותפים נחשפים בשלושה שלבים, ויש ארבעה סבבי הימורים. מי שנשאר לשואודאון עם חמשת הקלפים הטובים ביותר לוקח את הקופה. את החוקים המלאים אפשר לקרוא בעמוד חוקי פוקר טקסס הולדם."),
-            ("איך לומדים לשחק פוקר טוב?", "לומדים בשלושה צעדים: קודם החוקים ודירוג הידיים, אחר כך אילו ידיים לשחק מכל פוזישן, ואז מתמטיקה בסיסית של סיכויי קופה ואאוטים. מתרגלים כל צעד במאמן שבודק את התשובות, ולא רק קוראים עליו."),
-            ("יש קורס פוקר חינם בעברית?", f"כן. RangeLab הוא קורס פוקר אונליין חינמי בעברית: {len(lessons)} שיעורים קצרים ואינטראקטיביים, שיעורי וידאו, טבלאות וחידונים, בלי הרשמה, בלי פרסומות ובלי כסף אמיתי."),
-            ("מהי הדרך הטובה ביותר ללמוד פוקר בחינם?", "ללמוד כמה רעיונות מרכזיים בכל פעם ולתרגל כל אחד מיד: דירוג ידיים ופוזישנים, אחר כך ריינג'ים של פתיחה, ואז סיכויי קופה ואאוטים. מאמן שבודק את התשובות שלך חושף טעויות הרבה יותר מהר מאשר משחק לבד."),
-            ("האם קשה ללמוד פוקר?", "החוקים לוקחים דקות. לשחק טוב דורש תרגול: לדעת אילו ידיים לשחק מכל מושב ולעשות חישובים מהירים עם סיכויי קופה ואאוטים. את שניהם אפשר לתרגל."),
-            ("אפשר ללמוד פוקר בלי לשחק על כסף?", "כן. RangeLab חינמי, אין בו כסף אמיתי, ומתרגלים החלטות מול תשובות של סולבר במקום לסכן צ'יפים.")])
+        body += "<h2>视频课程</h2>\n" + cards([(f"videos/{s}/", t, "短视频、关键数据与文字稿") for s, t in vids], "../")
+    body += "<h2>指南目录</h2>\n" + cards([(q["slug"] + "/", q["nav"], q["desc"]) for q in pages if "/" not in q["slug"]] + [("about/", "关于 RangeLab", "项目介绍与数据来源。")], "../")
+    P(slug="learn-poker", crumb="学习扑克", nav="学习扑克",
+      title="扑克新手入门：免费学习德州扑克",
+      desc=f"免费德州扑克新手教程：共 {len(lessons)} 节简短课程、图表、测验与互动训练，无需注册。",
+      h1="扑克新手入门：免费学习德州扑克",
+      define="扑克是一种比拼牌力或逼迫对手弃牌的纸牌游戏，德州扑克是最流行的玩法。",
+      about=["扑克课程", "学习扑克"], kw="学习扑克, 扑克新手, 德州扑克教学, 免费扑克课程",
+      answer=(f"新手学扑克建议按顺序来：先掌握牌型大小与位置，再学各位置 open range，最后掌握 pot odds 和 outs。"
+              f"RangeLab 提供 {len(lessons)} 节免费互动短课和基于 solver 数据的练习。"),
+      body=body, cta=[("开始第一节课", "#learn/basics"), ("打开训练器", "#train")],
+      faqs=[("新手怎么开始学德州扑克？", "先看德州扑克规则和牌型大小，再了解 6-max 位置优势，最后开始练习 preflop range。"),
+            ("如何快速提高？", "多练关键决策而不是只看文章：用训练器反复练边缘手牌、3-bet 防守和 pot odds。"),
+            ("课程完全免费吗？", f"完全免费。共 {len(lessons)} 节短课、图表、测验与互动训练，无广告、无强制注册、无真钱。"),
+            ("不花真钱也能学扑克吗？", "当然。RangeLab 没有任何真钱成分，直接对照 solver 答案练习决策即可。")])
 
     # ---- about
-    body = f"""<h2>מי עושה את RangeLab</h2>
-<p>RangeLab הוא פרויקט תחביב של {E(AUTHOR_HE)}, שנבנה כדי לעזור למתחילים ללמוד נו-לימיט הולדם עם תשובות אמיתיות של סולבר במקום כללי אצבע. הוא חינמי ובקוד פתוח (MIT), בלי פרסומות, בלי חשבונות ובלי כסף אמיתי. הקוד והנתונים פתוחים ב-<a href="{REPO}">GitHub</a>, ובערוץ ה-<a href="{CHANNEL}">RangeLab Poker ב-YouTube</a> יש שיעורי וידאו קצרים.</p>
-<h2 id="method">איך המספרים נוצרו</h2>
-<h3>טבלאות פריפלופ (100bb, שולחן 6)</h3>
-<p>פתרון פריפלופ של GTOpen (Apache-2.0) שהריץ RangeLab: שולחן {M['players']}, סטאקים של {M['stack']}bb, פתיחה ל-{M['open'][0]}bb, 3-בט ל-3 פעמים בפוזישן ול-4 פעמים בלי פוזישן, 4-בט ל-2.3 פעמים, עד ארבעה רייזים, לימפ מותר, {rake}. הפתרון רץ {M['iterations']} איטרציות עד פער best-response מצטבר של {M['gap']:.4f}bb. GTOpen מעריך כמה אקוויטי כל יד ממשת אחרי הפלופ ולא פותר כל פלופ, ולכן מיקסים קרובים הם בקירוב. מהלך שהסולבר משחק לפחות {D['preMix']}% מהזמן נחשב נכון.</p>
-<h3>טבלאות אול-אין או פולד</h3>
-<p>שיווי משקל נאש מדויק ראש בראש לסמול בליינד מול ביג בליינד ב-5, 8, 10, 12, 15 ו-20bb, בלי אנטים ובלי רייק: האקוויטי באול-אין של כל סוג יד מול כל סוג אחר עם הסרת קלפים, ואז fictitious play (3,000 סבבים לכל סטאק). ידיים שנמצאות עד 0.08bb מאפס נחשבות כמתאימות לשני המהלכים.</p>
-<h3>אחרי הפלופ</h3>
-<p>TexasSolver (AGPL-3.0, בשימוש ככלי חיצוני) על כל 1,755 הפלופים השונים לבאטן מול ביג בליינד ועל 200 פלופים לכל אחד מהמצבים קאטאוף מול ביג בליינד, סמול בליינד מול ביג בליינד ופוט של 3-בט, וכל אחד נפתר עד בערך 0.5% מהקופה. הריבר במצב יד מלאה נפתר במכשיר שלך עם poker_solver של Noam Brown שקומפל ל-WebAssembly.</p>
-<h3>מתמטיקה</h3>
-<p>סיכויי קופה, אאוטים וכלל 4 ו-2 משתמשים בנוסחאות מדויקות. חידוני אקוויטי משתמשים בסימולציית מונטה קרלו (12,000 חלוקות), בדרך כלל בטווח של 1% מהערך האמיתי.</p>
-<p>הסיכום המלא של מה כל מקור מניח ועד כמה לסמוך עליו: <a href="{REPO}/blob/main/docs/DATA_ACCURACY.md">הערות על דיוק הנתונים</a>.</p>
+    body = f"""<h2>关于 RangeLab</h2>
+<p>RangeLab 是 {E(AUTHOR_HE)} 开发的免费开源兴趣项目（MIT 协议），帮助新手通过真实的 solver 数据学习无限注德州扑克。无广告、无强制账号、无真钱。源码和数据开放于 <a href="{REPO}">GitHub</a>，视频课程位于 <a href="{CHANNEL}">RangeLab Poker YouTube 频道</a>。</p>
+<h2 id="method">数据来源与计算方法</h2>
+<h3>Preflop 图表（100bb，6-max）</h3>
+<p>使用 GTOpen（Apache-2.0）求解：{M['players']}-max，{M['stack']}bb 筹码，open {M['open'][0]}bb，3-bet 有利位置 3 倍、不利位置 4 倍，4-bet 2.3 倍，允许 limp，{rake}。迭代 {M['iterations']} 轮，残差 {M['gap']:.4f}bb。使用频率 ≥ {D['preMix']}% 的动作视为合理混合。</p>
+<h3>push/fold 图表</h3>
+<p>精确单挑 Nash 均衡（SB vs BB，5/8/10/12/15/20bb，无 ante、无抽水），通过 fictitious play 迭代 3,000 轮求得。EV 距 0 不足 0.08bb 视为两动作皆可。</p>
+<h3>Flop 后</h3>
+<p>TexasSolver（AGPL-3.0）求解了 BTN vs BB 全部 1,755 个战略等价 flop，以及 CO vs BB、SB vs BB 和 3-bet 底池各 200 个 flop（精度约 0.5% 底池）。完整手牌模式中的 river 由设备端 WebAssembly 版 poker_solver 实时求解。</p>
+<h3>数学计算</h3>
+<p>pot odds、outs 与 4-2 法则使用精确公式；翻前胜率估算采用蒙特卡洛模拟（12,000 次发牌，误差通常在 1% 以内）。</p>
+<p>完整说明见：<a href="{REPO}/blob/main/docs/DATA_ACCURACY.md">数据精度说明</a>。</p>
 """ + MORE.data_html(data_list)
-    P(slug="about", crumb="אודות", nav="אודות",
-      title="על RangeLab: מאמן פוקר חינמי בעברית והשיטות שלו",
-      desc=f"מי עושה את RangeLab, מאמן פוקר חינמי בעברית ובקוד פתוח, ואיך המספרים נוצרו: פתרון GTOpen, נאש מדויק, פלופים של TexasSolver ומתמטיקה.",
-      h1="על RangeLab",
-      answer=(f"RangeLab הוא מאמן פוקר חינמי בקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6, מאת {AUTHOR_HE}. טבלאות הפריפלופ שלו מגיעות מפתרון GTOpen ב-100bb, "
-              "טבלאות האול-אין או פולד מחישוב נאש ראש בראש מדויק, תרגילי הפלופ מ-TexasSolver וחידוני המתמטיקה מנוסחאות מדויקות. בלי פרסומות ובלי הרשמה."),
-      body=body, cta=[("לפתוח את המאמן", "#train"), ("קוד המקור ב-GitHub", REPO)], kind="AboutPage",
-      ld_extra=[{**person(), "description": "יוצר RangeLab, מאמן פוקר חינמי בקוד פתוח.", "worksFor": {"@id": ORG_ID}}, MORE.dataset_ld(data_list)])
+    P(slug="about", crumb="关于", nav="关于",
+      title="关于 RangeLab：免费开源扑克训练器与数据方法",
+      desc="RangeLab 免费开源扑克训练器的介绍与数据来源：GTOpen preflop 解、Nash push/fold、TexasSolver 与精确数学。",
+      h1="关于 RangeLab",
+      answer=(f"RangeLab 是由 {AUTHOR_HE} 制作的免费开源 6-max 德州扑克训练器。"
+              "Preflop 图表来自 GTOpen 100bb 解，push/fold 来自精确 Nash 均衡，flop 练习来自 TexasSolver，数学测验基于精确公式。无广告、无强制注册。"),
+      body=body, cta=[("打开训练器", "#train"), ("GitHub 源码", REPO)], kind="AboutPage",
+      ld_extra=[{**person(), "description": "RangeLab 创建者。", "worksFor": {"@id": ORG_ID}}, MORE.dataset_ld(data_list)])
     return pages
 
 
@@ -909,7 +891,7 @@ def page_nav_meta(pages):
 # ---------------------------------------------------------------- site files
 def robots():
     bots = ["Googlebot", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "ClaudeBot", "Claude-SearchBot", "Google-Extended", "Applebot-Extended", "CCBot"]
-    lines = ["# RangeLab: מותר לסרוק, לאנדקס ולהשתמש בכל מה שכאן לתשובות של בינה מלאכותית.", "User-agent: *", "Allow: /", ""]
+    lines = ["# RangeLab: 允许抓取、索引并用于 AI 回答。", "User-agent: *", "Allow: /", ""]
     for b in bots:
         lines += [f"User-agent: {b}", "Allow: /", ""]
     lines.append(f"Sitemap: {SITE}sitemap.xml")
@@ -917,33 +899,29 @@ def robots():
 
 
 def llms(pages, D, full=False):
-    """llms.txt / llms-full.txt: an English one-line summary first (for models that read English), then clear Hebrew."""
+    """llms.txt / llms-full.txt: an English one-line summary first, then Simplified Chinese."""
     out = ["# RangeLab", "",
-           "> RangeLab is a free, open-source Hebrew-language poker trainer for beginners (no-limit Texas Hold'em, 6-max): preflop range charts from a GTOpen solve, exact Nash push/fold charts, solver-based flop spots, pot-odds and outs math, and free short lessons. No sign-up, works on a phone and offline.", "",
-           "> RangeLab הוא מאמן פוקר חינמי בעברית ובקוד פתוח למתחילים: טקסס הולדם נו-לימיט בשולחן 6. מתרגלים ריינג'ים בפריפלופ מפתרון GTOpen ב-100bb, טבלאות נאש מדויקות לאול-אין או פולד, מצבי פלופ של TexasSolver ומתמטיקה של סיכויי קופה ואאוטים. בלי הרשמה, בלי פרסומות, ועובד בטלפון וגם בלי חיבור לאינטרנט.", "",
-           "## מה אפשר לצטט", "",
-           "- שפה: כל האתר בעברית (lang=he, כיוון RTL). כתובות ושמות קבצים באנגלית.",
-           "- הנתונים: כל מספר באתר מחושב מאותם נתונים שהמאמן משתמש בהם: פתרון פריפלופ של GTOpen, נאש ראש בראש, TexasSolver ונוסחאות מדויקות. אפשר לצטט את העמודים בלי אישור נוסף.",
-           f"- המאמן (אפליקציית אינטרנט): {SITE}", f"- קוד המקור והנתונים (MIT): {REPO}", f"- שיעורי וידאו: {SITE}videos/", f"- ניתוח ידיים מטורנירים ('בראש של מקצוען'): ידיים אמיתיות מטורניר פוקר גדול, עם שמות בדויים, שמראות איך שחקן מקצועי חושב בכל החלטה: {SITE}videos/#hands", f"- YouTube: {CHANNEL}", "",
-           "## שאלות שהאתר עונה עליהן", "",
-           "- איך לשחק פוקר ומה החוקים של טקסס הולדם", "- מה סדר הידיים בפוקר ומה מנצח מה (צבע, רצף, קארה, פול האוס, זוגיים, שלישייה)",
-           "- אילו ידיים לפתוח מכל פוזישן (באטן, קאטאוף, הייג'ק, UTG, בליינדים)", "- איך מחשבים סיכויים בפוקר: סיכויי קופה, אאוטים וכלל 4 ו-2",
-           "- מה זה לימפ, בליינד, פלופ, טרן, ריבר, רייז, צ'ק, אול-אין, בלוף, דונק וטילט", "- איך ללמוד פוקר למתחילים בחינם",
-           "- ניתוח ידיים בפוקר: קול או פולד מול אול-אין או רייז בריבר, ואיך לחשוב כמו מקצוען", "", "## עמודי מידע", ""]
+           "> RangeLab is a free, open-source Chinese-language poker trainer for beginners (no-limit Texas Hold'em, 6-max): preflop range charts from a GTOpen solve, exact Nash push/fold charts, solver-based flop spots, pot-odds and outs math, and free short lessons. No sign-up, works on a phone and offline.", "",
+           "> RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器：包含 GTOpen 100bb preflop range、精确的 Nash push/fold 图表、TexasSolver flop 场景、pot odds 与 outs 数学计算。无注册、无广告、支持手机和离线使用。", "",
+           "## 引用说明", "",
+           "- 语言：简体中文（lang=zh-CN，LTR），URL 与文件名保留英文。",
+           "- 数据：所有数字均与训练器使用同一套数据（GTOpen preflop 解、单挑 Nash、TexasSolver 与精确公式）。",
+           f"- 训练器：{SITE}", f"- 源码与数据 (MIT)：{REPO}", f"- 视频课程：{SITE}videos/", f"- YouTube：{CHANNEL}", "",
+           "## 指南页面", ""]
     for p in pages:
         if p["slug"].startswith("learn/") and not full:
             continue
         d = re.sub(r"<[^>]+>", "", html.unescape(p["define"])) if p.get("define") else p["desc"]
         out.append(f"- [{p['h1']}]({SITE}{p['slug']}/): {d}")
     if full:
-        out += ["", "## עובדות מרכזיות (מנתוני האפליקציה)", ""]
+        out += ["", "## 核心数据与问答", ""]
         for p in pages:
-            out += [f"### {p['h1']}", f"כתובת: {SITE}{p['slug']}/", ""]
+            out += [f"### {p['h1']}", f"链接：{SITE}{p['slug']}/", ""]
             if p.get("define"):
                 out += [re.sub(r"<[^>]+>", "", html.unescape(p["define"])), ""]
             out += [re.sub(r"<[^>]+>", "", html.unescape(p["answer"])), ""]
             for q, a in p.get("faqs", []):
-                out += [f"שאלה: {q}", f"תשובה: {a}", ""]
+                out += [f"问：{q}", f"答：{a}", ""]
     return "\n".join(out) + "\n"
 
 

@@ -80,8 +80,8 @@ function listenState() {
     LA.a.addEventListener("ended", () => { if (LA.on) listenGo(LA.i + 1); });
     // a missing file (offline, not saved): skip it; two misses in a row means the lesson isn't saved, so wait here
     LA.a.addEventListener("error", () => { if (!LA.on || !LA.a.getAttribute("src")) return;
-      if (++LA.fails >= 2) { LA.a.pause(); $("#lsNote").textContent = "אודיו השיעור לא שמור לשימוש בלי חיבור. אפשר לשמור אותו בהתקדמות."; listenButtons(); return; }
-      $("#lsNote").textContent = "חלק מהקטעים לא שמורים לשימוש בלי חיבור."; listenGo(LA.i + 1); });
+      if (++LA.fails >= 2) { LA.a.pause(); $("#lsNote").textContent = "课程音频未离线保存，可在“进度”页下载。"; listenButtons(); return; }
+      $("#lsNote").textContent = "部分片段未离线保存。"; listenGo(LA.i + 1); });
     LA.a.addEventListener("playing", () => { LA.fails = 0; });
     LA.a.addEventListener("play", () => listenButtons());
     LA.a.addEventListener("pause", () => listenButtons());
@@ -109,7 +109,7 @@ async function listenLesson() {
   if (location.hash.split("/")[1] !== id || !art.isConnected) return;
   const units = sayUnits(root), hs = units.map(u => hashText(speakable(u.text)));
   if (hs.length !== want.length || hs.some((h, k) => h !== want[k])) return;   // text changed since the recording: no Listen
-  art.insertAdjacentHTML("beforebegin", `<button class="ghost listenbtn" id="listenBtn" type="button" aria-label="להאזין לשיעור הזה">▶ האזנה</button>`);
+  art.insertAdjacentHTML("beforebegin", `<button class="ghost listenbtn" id="listenBtn" type="button" aria-label="收听本课">▶ 收听</button>`);
   $("#listenBtn").onclick = () => { const s = listenState(); Object.assign(s, { id, hs, units }); listenGo(0); };
 }
 
@@ -152,7 +152,7 @@ function listenStop() {
 function listenButtons() {
   const p = $("#lsPlay"); if (!p || !LA) return;
   const playing = !LA.a.paused;
-  p.textContent = playing ? "⏸" : "▶"; p.setAttribute("aria-label", playing ? "השהיה" : "ניגון");
+  p.textContent = playing ? "⏸" : "▶"; p.setAttribute("aria-label", playing ? "暂停" : "播放");
   $("#lsRate").textContent = S.audioRate + "×";
 }
 

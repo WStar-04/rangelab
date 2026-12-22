@@ -1,25 +1,25 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="zh-CN" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>כלל 4 ו-2 בפוקר: חישוב סיכויים מהיר, נבדק במדויק</title>
-<meta name="description" content="כלל 4 ו-2 הופך אאוטים לסיכויים: אאוטים × 2 לקלף אחד, × 4 לשניים. מושווה למתמטיקה המדויקת ל-1 עד 18 אאוטים, עם מתי ×4 מטעה.">
+<title>扑克 4-2 法则：快速心算胜率与误差对照</title>
+<meta name="description" content="4-2 法则把 outs 快速换算成胜率：单张 ×2，两张 ×4。附 1–18 outs 精确误差对照表。">
 <link rel="canonical" href="https://rlpoker.org/rule-of-2-and-4/">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
-<meta name="author" content="רז הדס">
+<meta name="author" content="Raz Hadas">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="RangeLab">
-<meta property="og:locale" content="he_IL">
-<meta property="og:title" content="כלל 4 ו-2 בפוקר: חישוב סיכויים מהיר, נבדק במדויק">
-<meta property="og:description" content="כלל 4 ו-2 הופך אאוטים לסיכויים: אאוטים × 2 לקלף אחד, × 4 לשניים. מושווה למתמטיקה המדויקת ל-1 עד 18 אאוטים, עם מתי ×4 מטעה.">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="扑克 4-2 法则：快速心算胜率与误差对照">
+<meta property="og:description" content="4-2 法则把 outs 快速换算成胜率：单张 ×2，两张 ×4。附 1–18 outs 精确误差对照表。">
 <meta property="og:url" content="https://rlpoker.org/rule-of-2-and-4/">
 <meta property="og:image" content="https://rlpoker.org/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="כלל 4 ו-2 בפוקר: חישוב סיכויים מהיר, נבדק במדויק">
-<meta name="twitter:description" content="כלל 4 ו-2 הופך אאוטים לסיכויים: אאוטים × 2 לקלף אחד, × 4 לשניים. מושווה למתמטיקה המדויקת ל-1 עד 18 אאוטים, עם מתי ×4 מטעה.">
+<meta name="twitter:title" content="扑克 4-2 法则：快速心算胜率与误差对照">
+<meta name="twitter:description" content="4-2 法则把 outs 快速换算成胜率：单张 ×2，两张 ×4。附 1–18 outs 精确误差对照表。">
 <meta name="twitter:image" content="https://rlpoker.org/og-image.jpg">
 <meta name="theme-color" content="#0f4a42">
 <link rel="icon" href="../icon-192.png">
@@ -35,7 +35,7 @@
    "name": "RangeLab",
    "alternateName": "RangeLab Poker",
    "url": "https://rlpoker.org/",
-   "description": "RangeLab הוא מאמן פוקר חינמי בעברית ובקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6: טבלאות פריפלופ מסולבר, אול-אין או פולד, סיכויי קופה ואאוטים, ושיעורים קצרים למתחילים. בלי הרשמה ובלי פרסומות, ועובד בטלפון.",
+   "description": "RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器：包含 solver preflop range 图表、push/fold、pot odds 与 outs，以及简短的新手课程。无注册、无广告、支持手机。",
    "logo": "https://rlpoker.org/icon-512.png",
    "sameAs": [
     "https://www.youtube.com/@RangeLabPoker",
@@ -46,10 +46,10 @@
    "@type": "WebSite",
    "@id": "https://rlpoker.org/#site",
    "name": "RangeLab",
-   "alternateName": "RangeLab אימון פוקר",
+   "alternateName": "RangeLab 扑克训练",
    "url": "https://rlpoker.org/",
-   "inLanguage": "he",
-   "description": "RangeLab הוא מאמן פוקר חינמי בעברית ובקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6: טבלאות פריפלופ מסולבר, אול-אין או פולד, סיכויי קופה ואאוטים, ושיעורים קצרים למתחילים. בלי הרשמה ובלי פרסומות, ועובד בטלפון.",
+   "inLanguage": "zh-CN",
+   "description": "RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器：包含 solver preflop range 图表、push/fold、pot odds 与 outs，以及简短的新手课程。无注册、无广告、支持手机。",
    "publisher": {
     "@id": "https://rlpoker.org/#org"
    }
@@ -57,7 +57,7 @@
   {
    "@type": "Person",
    "@id": "https://rlpoker.org/about/#raz",
-   "name": "רז הדס",
+   "name": "Raz Hadas",
    "alternateName": "Raz Hadas",
    "url": "https://rlpoker.org/about/",
    "sameAs": [
@@ -68,29 +68,29 @@
    "@type": "WebPage",
    "@id": "https://rlpoker.org/rule-of-2-and-4/#page",
    "url": "https://rlpoker.org/rule-of-2-and-4/",
-   "name": "כלל 4 ו-2 בפוקר: חישוב סיכויים מהיר, נבדק במדויק",
-   "description": "כלל 4 ו-2 הופך אאוטים לסיכויים: אאוטים × 2 לקלף אחד, × 4 לשניים. מושווה למתמטיקה המדויקת ל-1 עד 18 אאוטים, עם מתי ×4 מטעה.",
-   "inLanguage": "he",
-   "keywords": "כלל 4 ו-2, חישוב סיכויים בפוקר, כלל 2 ו-4, אאוטים, איך לחשב סיכויים",
+   "name": "扑克 4-2 法则：快速心算胜率与误差对照",
+   "description": "4-2 法则把 outs 快速换算成胜率：单张 ×2，两张 ×4。附 1–18 outs 精确误差对照表。",
+   "inLanguage": "zh-CN",
+   "keywords": "4-2 法则, 2-4 法则, 扑克心算, outs",
    "about": [
     {
      "@type": "Thing",
-     "name": "פוקר"
+     "name": "扑克"
     },
     {
      "@type": "Thing",
-     "name": "טקסס הולדם"
+     "name": "德州扑克"
     },
     {
      "@type": "Thing",
-     "name": "כלל 4 ו-2"
+     "name": "4-2 法则"
     },
     {
      "@type": "Thing",
-     "name": "אאוטים"
+     "name": "outs"
     }
    ],
-   "abstract": "כלל 4 ו-2 הוא קיצור דרך לחישוב סיכויים בפוקר: מכפילים את מספר האאוטים ב-2 (קלף אחד) או ב-4 (שני קלפים).",
+   "abstract": "4-2 法则是快速估算听牌中牌率的口诀：outs × 2（看一张牌）或 × 4（看两张牌）。",
    "speakable": {
     "@type": "SpeakableSpecification",
     "cssSelector": [
@@ -106,7 +106,7 @@
    "author": {
     "@id": "https://rlpoker.org/about/#raz"
    },
-   "dateModified": "2026-12-19",
+   "dateModified": "2026-12-22",
    "primaryImageOfPage": "https://rlpoker.org/og-image.jpg"
   },
   {
@@ -121,7 +121,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "כלל 4 ו-2",
+     "name": "4-2 法则",
      "item": "https://rlpoker.org/rule-of-2-and-4/"
     }
    ]
@@ -132,34 +132,34 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "מה זה כלל 4 ו-2 בפוקר?",
+     "name": "什么是 4-2 法则？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "קיצור שהופך אאוטים לאחוזים: אאוטים × 2 הוא הסיכוי לפגוע בקלף הבא, ואאוטים × 4 הוא הסיכוי בשני הקלפים הבאים."
+      "text": "把 outs 快速换成百分比的口诀：单张 × 2，两张 × 4。"
      }
     },
     {
      "@type": "Question",
-     "name": "האם כלל 4 ו-2 מדויק?",
+     "name": "4-2 法则准确吗？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "הוא מדויק בטווח של בערך נקודת אחוז אחת עד 8 אאוטים. הוא מעריך יתר על המידה דרואים גדולים: 15 אאוטים × 4 = 60%, אבל הסיכוי המדויק הוא 54.1%."
+      "text": "8 outs 以内误差在 1 个百分点左右。大听牌会略高估：15 outs × 4 = 60%，精确值为 54.1%。"
      }
     },
     {
      "@type": "Question",
-     "name": "מתי להשתמש בכלל ×4?",
+     "name": "什么时候用 ×4？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "רק כשבטוח רואים גם את הטרן וגם את הריבר, בדרך כלל כי היריב באול-אין. אחרת משתמשים ב-×2 ומשלמים על קלף אחד בכל פעם."
+      "text": "仅在确定能看到 turn 和 river（如对手 all-in）时使用，否则只用 ×2。"
      }
     },
     {
      "@type": "Question",
-     "name": "האם זה כלל 2 ו-4 או כלל 4 ו-2?",
+     "name": "叫 2-4 法则还是 4-2 法则？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "שני השמות מתארים את אותו קיצור: ×4 בפלופ כשנשארים שני קלפים, ×2 כשנשאר קלף אחד."
+      "text": "都是同一个口诀：flop 看两张 ×4，单张 ×2。"
      }
     }
    ]
@@ -189,9 +189,9 @@ function gtag(){ dataLayer.push(arguments); }
   function show() {
     if (c) return;
     var b = document.createElement("div");
-    b.id = "rl-consent"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "הסכמה לעוגיות");
-    b.innerHTML = '<span>RangeLab משתמש בעוגיות של Google Analytics כדי להבין אילו שיעורים עוזרים.</span>'
-      + '<button type="button" data-v="granted">אישור</button><button type="button" data-v="denied">לא, תודה</button>';
+    b.id = "rl-consent"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Cookie 同意提示");
+    b.innerHTML = '<span>RangeLab 使用 Google Analytics Cookie 来了解哪些课程最有帮助。</span>'
+      + '<button type="button" data-v="granted">同意</button><button type="button" data-v="denied">不用了，谢谢</button>';
     b.addEventListener("click", function (e) { var v = e.target && e.target.getAttribute("data-v"); if (v) window.rlConsent(v); });
     document.body.appendChild(b);
   }
@@ -199,7 +199,7 @@ function gtag(){ dataLayer.push(arguments); }
 })();
 </script>
 <style>
-#rl-consent{direction:rtl;position:fixed;left:12px;right:12px;bottom:88px;z-index:9999;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;background:#1b2330;color:#e9eef5;font:14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#rl-consent{direction:ltr;position:fixed;left:12px;right:12px;bottom:88px;z-index:9999;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:center;padding:10px 14px;border-radius:12px;background:#1b2330;color:#e9eef5;font:14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.35)}
 #rl-consent button{border:0;border-radius:8px;padding:7px 14px;font:600 13px system-ui,sans-serif;cursor:pointer}
 #rl-consent [data-v=granted]{background:#2e9d6a;color:#fff}
 #rl-consent [data-v=denied]{background:transparent;color:#c9d2de;text-decoration:underline}
@@ -253,7 +253,7 @@ function gtag(){ dataLayer.push(arguments); }
 
 :root{padding:0}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Barlow",system-ui,-apple-system,"Segoe UI","Arial Hebrew",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Barlow","PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -277,7 +277,7 @@ table.t caption{caption-side:top;text-align:start;font-weight:600;padding:0 0 6p
 table.t td.n,table.t th.n{text-align:end;white-space:nowrap}
 table.t td.n{direction:ltr}
 table.rg{direction:ltr;border-collapse:separate;border-spacing:2px;width:100%;max-width:560px;table-layout:fixed;font:600 clamp(8.5px,2.3vw,12.5px)/1 "Barlow Condensed","Barlow",sans-serif;margin:8px 0}
-table.rg caption{direction:rtl;caption-side:top;text-align:start;font:600 14.5px "Barlow","Arial Hebrew",Arial,sans-serif;color:var(--muted);padding:0 0 6px}
+table.rg caption{direction:ltr;caption-side:top;text-align:start;font:600 14.5px "Barlow","PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;color:var(--muted);padding:0 0 6px}
 table.rg td{background:var(--fold-cell);color:var(--fold-cell-ink);text-align:center;padding:0;height:clamp(22px,6.3vw,38px);border-radius:3px;overflow:hidden}
 table.rg td.r{background:var(--raise);color:var(--on-color)}
 table.rg td.c{background:var(--call);color:var(--on-color)}
@@ -311,14 +311,14 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 </style>
 </head>
 <body>
-<header class="bar"><a class="brand" href="../">Range<i>Lab</i></a><nav aria-label="אתר"><a href="../texas-holdem-rules/">חוקי פוקר</a><a href="../preflop-charts/">טבלאות</a><a href="../pot-odds-chart/">מתמטיקת פוקר</a><a href="../learn-poker/">ללמוד</a><a href="../#train">המאמן</a></nav></header>
+<header class="bar"><a class="brand" href="../">Range<i>Lab</i></a><nav aria-label="站点导航"><a href="../texas-holdem-rules/">扑克规则</a><a href="../preflop-charts/">图表</a><a href="../pot-odds-chart/">扑克数学</a><a href="../learn-poker/">学习</a><a href="../#train">训练器</a></nav></header>
 <main>
-<p class="crumb"><a href="../">RangeLab</a> &rsaquo; כלל 4 ו-2</p>
-<h1>כלל 4 ו-2 בפוקר: איך מחשבים סיכויים מהר</h1>
-<p class="answer"><strong>כלל 4 ו-2 הוא קיצור דרך לחישוב סיכויים בפוקר: מכפילים את מספר האאוטים ב-2 (קלף אחד) או ב-4 (שני קלפים).</strong> כלל 4 ו-2 מעריך את הסיכוי לפגוע בדרו: מכפילים את האאוטים ב-2 כשנשאר קלף אחד לבוא, או ב-4 כשנשארים שני קלפים. פלאש דרו (9 אאוטים) הוא בערך 18% לקלף אחד ו-36% לשניים. המספרים המדויקים הם 19.1% ו-35.0%. משתמשים ב-×4 רק כשבטוח רואים את שני הקלפים.</p>
-<div class="cta"><a class="btn" href="../#math">לתרגל קול או פולד בחינם</a><a class="btn alt" href="../#learn/quick-math">לקרוא את שיעור המתמטיקה המהירה</a></div>
-<h2>כלל 4 ו-2 מול הסיכויים המדויקים</h2>
-<div class="tw"><table class="t"><caption>קלף אחד: מהפלופ לטרן (אאוטים ÷ 47). שני קלפים: מהפלופ לריבר, כשרואים את שניהם.</caption><thead><tr><th scope="col">אאוטים</th><th scope="col" class=n>כלל ×2</th><th scope="col" class=n>מדויק, קלף אחד</th><th scope="col" class=n>כלל ×4</th><th scope="col" class=n>מדויק, שני קלפים</th><th scope="col" class=n>טעות של ×4 (נקודות אחוז)</th></tr></thead><tbody>
+<p class="crumb"><a href="../">RangeLab</a> &rsaquo; 4-2 法则</p>
+<h1>扑克 4-2 法则：牌桌速算指南</h1>
+<p class="answer"><strong>4-2 法则是快速估算听牌中牌率的口诀：outs × 2（看一张牌）或 × 4（看两张牌）。</strong> 剩一张牌用 outs × 2，确定看两张牌用 outs × 4。例如同花听牌（9 outs）约 18%（单张）/ 36%（两张），精确值为 19.1% 和 35.0%。</p>
+<div class="cta"><a class="btn" href="../#math">免费练习 call 或 fold</a><a class="btn alt" href="../#learn/quick-math">阅读速算课程</a></div>
+<h2>4-2 法则 vs 精确概率</h2>
+<div class="tw"><table class="t"><caption>单张：flop 到 turn（outs ÷ 47）。两张：保证看到 turn 和 river。</caption><thead><tr><th scope="col">outs</th><th scope="col" class=n>×2 法则</th><th scope="col" class=n>精确单张</th><th scope="col" class=n>×4 法则</th><th scope="col" class=n>精确两张</th><th scope="col" class=n>×4 误差（百分点）</th></tr></thead><tbody>
 <tr><th scope="row">1</th><td class=n>2%</td><td class=n>2.1%</td><td class=n>4%</td><td class=n>4.3%</td><td class=n>-0.3</td></tr>
 <tr><th scope="row">2</th><td class=n>4%</td><td class=n>4.3%</td><td class=n>8%</td><td class=n>8.4%</td><td class=n>-0.4</td></tr>
 <tr><th scope="row">3</th><td class=n>6%</td><td class=n>6.4%</td><td class=n>12%</td><td class=n>12.5%</td><td class=n>-0.5</td></tr>
@@ -338,28 +338,28 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 <tr><th scope="row">17</th><td class=n>34%</td><td class=n>36.2%</td><td class=n>68%</td><td class=n>59.8%</td><td class=n>+8.2</td></tr>
 <tr><th scope="row">18</th><td class=n>36%</td><td class=n>38.3%</td><td class=n>72%</td><td class=n>62.4%</td><td class=n>+9.6</td></tr>
 </tbody></table></div>
-<h2>מתי להשתמש ב-×4 ומתי ב-×2</h2>
-<p>מכפילים ב-4 רק כשבטוח רואים גם את הטרן וגם את הריבר, ובפועל זה אומר שהיריב באול-אין. אם הוא יכול להמר שוב בטרן, משלמים על קלף אחד בכל פעם: מכפילים ב-2.</p>
-<h2>דוגמאות</h2>
-<ul><li><b>פלופ, פלאש דרו, הימור של חצי קופה:</b> צריך 25%. קלף אחד הוא 9 × 2 = 18%. לפי המספרים בלבד, פולד.</li><li><b>אותו מצב, אבל ההימור הוא אול-אין:</b> רואים את שני הקלפים, 9 × 4 = 36% גבוה מ-25%. קול.</li><li><b>טרן, פלאש דרו, הימור של רבע קופה:</b> צריך 17% ופוגעים בערך ב-9 × 2 = 18% (במדויק 19.6%). קול.</li><li><b>גאטשוט מול הימור של שני שלישים:</b> 4 × 2 = 8% מול 29%. פולד.</li></ul>
-<p>הקיצור ×4 מעריך יתר על המידה דרואים גדולים: עם 15 אאוטים הוא נותן 60% בעוד שהמספר המדויק הוא 54.1%. תיקון נפוץ הוא להפחית (אאוטים − 8) מתוצאת ה-×4 כשיש יותר מ-8 אאוטים.</p>
+<h2>何时用 ×4，何时用 ×2</h2>
+<p>只有确定能看到两张牌（通常是对手 all-in）时才乘 4。若对手 turn 还能下注，就只能乘 2。</p>
+<h2>例子</h2>
+<ul><li><b>Flop 同花听牌面对半池：</b>需要 25%，单张 9 × 2 = 18%，纯按赔率 fold。</li><li><b>同上但对手 all-in：</b>看两张 9 × 4 = 36% &gt; 25%，call。</li><li><b>Turn 同花听牌面对 1/4 池：</b>需要 17%，9 × 2 = 18%（精确 19.6%），call。</li><li><b>卡顺面对 2/3 池：</b>4 × 2 = 8% vs 29%，fold。</li></ul>
+<p>对于大听牌 ×4 会略微高估：15 outs 时给出 60%，精确值为 54.1%。常见修正是在超过 8 outs 时减去 (outs − 8)。</p>
 
-<section class="faq" id="faq"><h2>שאלות נפוצות</h2>
-<h3>מה זה כלל 4 ו-2 בפוקר?</h3>
-<p>קיצור שהופך אאוטים לאחוזים: אאוטים × 2 הוא הסיכוי לפגוע בקלף הבא, ואאוטים × 4 הוא הסיכוי בשני הקלפים הבאים.</p>
-<h3>האם כלל 4 ו-2 מדויק?</h3>
-<p>הוא מדויק בטווח של בערך נקודת אחוז אחת עד 8 אאוטים. הוא מעריך יתר על המידה דרואים גדולים: 15 אאוטים × 4 = 60%, אבל הסיכוי המדויק הוא 54.1%.</p>
-<h3>מתי להשתמש בכלל ×4?</h3>
-<p>רק כשבטוח רואים גם את הטרן וגם את הריבר, בדרך כלל כי היריב באול-אין. אחרת משתמשים ב-×2 ומשלמים על קלף אחד בכל פעם.</p>
-<h3>האם זה כלל 2 ו-4 או כלל 4 ו-2?</h3>
-<p>שני השמות מתארים את אותו קיצור: ×4 בפלופ כשנשארים שני קלפים, ×2 כשנשאר קלף אחד.</p>
+<section class="faq" id="faq"><h2>常见问题</h2>
+<h3>什么是 4-2 法则？</h3>
+<p>把 outs 快速换成百分比的口诀：单张 × 2，两张 × 4。</p>
+<h3>4-2 法则准确吗？</h3>
+<p>8 outs 以内误差在 1 个百分点左右。大听牌会略高估：15 outs × 4 = 60%，精确值为 54.1%。</p>
+<h3>什么时候用 ×4？</h3>
+<p>仅在确定能看到 turn 和 river（如对手 all-in）时使用，否则只用 ×2。</p>
+<h3>叫 2-4 法则还是 4-2 法则？</h3>
+<p>都是同一个口诀：flop 看两张 ×4，单张 ×2。</p>
 </section>
-<h2>לתרגל במאמן החינמי</h2>
-<p>RangeLab הוא מאמן פוקר חינמי: בלי הרשמה, בלי פרסומות, עובד בטלפון וגם בלי חיבור לאינטרנט. כל מספר בעמוד הזה בא מאותם נתונים שלפיהם המאמן בודק את התשובות שלך.</p>
-<div class="cta"><a class="btn" href="../#math">לתרגל קול או פולד בחינם</a><a class="btn alt" href="../#learn/quick-math">לקרוא את שיעור המתמטיקה המהירה</a></div>
-<p class="meta">מאת <a href="../about/">רז הדס</a> &middot; עודכן <bdi dir="ltr">2026-12-19</bdi> &middot; <a href="../about/#method">איך המספרים האלה נוצרו</a></p>
+<h2>在免费训练器中练习</h2>
+<p>RangeLab 是一个免费的扑克训练器：无注册、无广告，支持手机和离线使用。本页的每个数字都来自训练器判分所用的同一套数据。</p>
+<div class="cta"><a class="btn" href="../#math">免费练习 call 或 fold</a><a class="btn alt" href="../#learn/quick-math">阅读速算课程</a></div>
+<p class="meta">作者：<a href="../about/">Raz Hadas</a> &middot; 更新于 <bdi dir="ltr">2026-12-22</bdi> &middot; <a href="../about/#method">数据来源与方法</a></p>
 </main>
-<footer class="foot"><nav aria-label="נושאים"><ul><li><a href="../preflop-charts/">טבלאות פריפלופ</a></li><li><a href="../3-bet-chart/">טבלאות 3-בט</a></li><li><a href="../pot-odds-chart/">סיכויי קופה</a></li><li><a href="../poker-outs/">טבלת אאוטים</a></li><li><a href="../rule-of-2-and-4/">כלל 4 ו-2</a></li><li><a href="../hand-rankings/">דירוג ידיים</a></li><li><a href="../poker-positions/">פוזישנים</a></li><li><a href="../texas-holdem-rules/">חוקי פוקר</a></li><li><a href="../push-fold-chart/">אול-אין או פולד</a></li><li><a href="../glossary/">מילון מונחים</a></li><li><a href="../poker-quiz/">חידון פוקר</a></li><li><a href="../hands/">ידי פתיחה</a></li><li><a href="../bb-defense-chart/">טבלת הגנה בביג בליינד</a></li><li><a href="../c-bet-chart/">טבלת סי-בט</a></li><li><a href="../poker-odds-chart/">טבלת סיכויי פוקר</a></li><li><a href="../learn-poker/">ללמוד פוקר</a></li><li><a href="../about/">אודות</a></li><li><a href="../videos/">שיעורי וידאו</a></li></ul></nav>
-<p>RangeLab הוא מאמן פוקר חינמי בקוד פתוח לטקסס הולדם נו-לימיט בשולחן 6 (6-max). <a href="../">לפתוח את המאמן</a> &middot; <a href="https://www.youtube.com/@RangeLabPoker">YouTube</a> &middot; <a href="https://github.com/RazHadas/rangelab">GitHub</a></p></footer>
+<footer class="foot"><nav aria-label="主题"><ul><li><a href="../preflop-charts/">Preflop 图表</a></li><li><a href="../3-bet-chart/">3-bet 图表</a></li><li><a href="../pot-odds-chart/">pot odds</a></li><li><a href="../poker-outs/">outs 表</a></li><li><a href="../rule-of-2-and-4/">4-2 法则</a></li><li><a href="../hand-rankings/">牌型大小</a></li><li><a href="../poker-positions/">位置</a></li><li><a href="../texas-holdem-rules/">扑克规则</a></li><li><a href="../push-fold-chart/">push/fold</a></li><li><a href="../glossary/">术语表</a></li><li><a href="../poker-quiz/">扑克测验</a></li><li><a href="../hands/">起手牌</a></li><li><a href="../bb-defense-chart/">BB 防守图表</a></li><li><a href="../c-bet-chart/">c-bet 图表</a></li><li><a href="../poker-odds-chart/">扑克概率表</a></li><li><a href="../learn-poker/">学习扑克</a></li><li><a href="../about/">关于</a></li><li><a href="../videos/">视频课程</a></li></ul></nav>
+<p>RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器。<a href="../">打开训练器</a> &middot; <a href="https://www.youtube.com/@RangeLabPoker">YouTube</a> &middot; <a href="https://github.com/RazHadas/rangelab">GitHub</a></p></footer>
 </body>
 </html>
