@@ -305,8 +305,9 @@ const tipsOn = () => S[TIPK[S.mode][0]];
 function renderTop() {
   $("#scorePill").innerHTML = session.n ? `<b>${session.c}</b>/${session.n} 正确` : "0 手";
   $("#tipsBtn").setAttribute("aria-pressed", tipsOn());
-  $("#drillName").textContent = spot && spot.daily ? "每日一手" : ((window.DRILLS || []).find(d => d.id === S.mode) || { name: "" }).name;   // DRILLS is defined later in the script
-  const pathLabel = window.PATH_READY && !(spot && spot.daily) ? pathDrillLabel() : "";   // path.js, later in the script
+  const dName = ((window.DRILLS || []).find(d => d.id === S.mode) || { name: "" }).name;   // DRILLS is defined later in the script
+  $("#drillName").textContent = S.drill === "pre" ? `翻前练习 · ${dName}` : dName;
+  const pathLabel = window.PATH_READY && S.drill !== "pre" ? pathDrillLabel() : "";   // path.js, later in the script
   if (pathLabel) $("#drillName").textContent = pathLabel;
   const chip = (group, val, label, on) => `<button class="chip ${on ? "on" : ""}" data-g="${group}" data-p="${val}" aria-pressed="${on}">${label}</button>`;
   let h = `<span>练习：</span>`;
@@ -327,7 +328,6 @@ function renderTop() {
   if (PRE_SETS["0"] && PRE_SETS["5"] && ["rfi", "vs", "vs3"].includes(S.mode))
     h += `<span>抽水：</span>` + chip("rake", "5", "5% 抽水", PRE_DATA === PRE_SETS["5"]) + chip("rake", "0", "无抽水", PRE_DATA === PRE_SETS["0"]);
   $("#filter").innerHTML = h;
-  renderDailyCard();
 }
 $("#filter").addEventListener("click", e => {
   const b = e.target.closest("[data-g]"); if (!b) return;
@@ -453,33 +453,14 @@ function makeSpot(mode) {
   if (mode === "pf") { const p = samplePf(S.pfRoles, S.pfStacks); return { pf: true, role: p.role, stack: p.stack, pos: p.role === "push" ? "SB" : "BB", key: p.key }; }
   return sampleSpot(S.positions);
 }
-function dailySpot() {
-  const seed = +dayStr().replace(/-/g, "");
-  return withSeed(seed, () => {
-    const t = Math.random();
-    let sp;
-    if (t < 0.4) sp = sampleSpot(POSITIONS);
-    else if (t < 0.75) sp = vsSpot(sampleVs(openIds()));
-    else { const p = samplePf(["push", "call"], PF_STACKS); sp = { pf: true, role: p.role, stack: p.stack, pos: p.role === "push" ? "SB" : "BB", key: p.key }; }
-    sp.cards = cardsForKey(sp.key); sp.daily = true; return sp;
-  });
-}
-function renderDailyCard() {
-  const done = S.daily.last === dayStr(), c = $("#dailyCard");
-  c.className = "daily" + (done ? " done" : "");
-  c.innerHTML = `<span class="dicon">${done ? "✓" : "★"}</span><span><b>每日一手</b><small>${S.daily.streak ? `连胜：${S.daily.streak} 天` : "每天一手，积累连胜"}</small></span><span class="go">${done ? "已完成" : "开始"}</span>`;
-}
-// Today's hand: a full hand from before the flop to the river, the same cards for everyone that day
-// (one decision from the preflop charts when the full-hand data isn't available)
-$("#dailyCard").onclick = () => {
-  if (location.hash !== "#train" && location.hash !== "") location.hash = "#train";
-  leavePicker(); $("#suggest").hidden = true;
-  if (window.FH && FH.index) handNew({ daily: true }); else showSpot(dailySpot(), "每日一手");
-};
 function nextSpot() {
   if (!S.drill) return;                                  // the picker is showing: nothing to deal yet
   handNo++;
   $("#chartToggle").hidden = false; $("#nextBtn").textContent = "下一手";
+  if (S.drill === "pre") {
+    const pool = ["rfi", "vs", "vs3"].filter(drillAvailable);
+    S.mode = pool[Math.floor(Math.random() * pool.length)] || "rfi";
+  }
   if (S.mode === "hand") { handNew(); return; }
   if (tipsOn()) {
     const [a, b] = TIPK[S.mode];
@@ -598,33 +579,11 @@ function answer(choice) {
   if (spot.pf && allowed.length > 1) $("#reason").innerHTML += " " + pfEdge(spot.role, spot.stack, spot.key);
   $("#strat").innerHTML = stratRows(rows, choice === "R" && vs ? "3" : choice);
   $("#fbChart").innerHTML = spot.pf ? pfGridHTML(spot.role, spot.stack, spot.key) + legendHTML("pf", spot.role) : gridHTML(spot.pos, spot.key, vs) + legendHTML(vs ? "vs" : "rfi", vs ? vs : !vs && limpsFrom(spot.pos) ? "limp" : "");
-  const showNow = !!spot.daily;
-  $("#fbChart").hidden = !showNow; $("#chartToggle").textContent = showNow ? "隐藏图表" : "显示此场景的图表";
+  $("#fbChart").hidden = true; $("#chartToggle").textContent = "显示此场景的图表";
   $("#actionsWrap").hidden = true; $("#tip").hidden = true; $("#result").hidden = false;
-  if (spot.daily) markDailyDone();
   renderTop();
   $("#nextBtn").focus({ preventScroll: true });
   showResult();
-}
-// Today's hand: count the streak once a day, say so, and offer the way back (never straight into a drill)
-function markDailyDone() {
-  const first = S.daily.last !== dayStr();
-  if (first) {
-    const y = new Date(); y.setDate(y.getDate() - 1);
-    S.daily.streak = S.daily.last === dayStr(y) ? S.daily.streak + 1 : 1;
-    S.daily.best = Math.max(S.daily.best, S.daily.streak); S.daily.last = dayStr(); save();
-  }
-  const n = S.daily.streak, box = $("#suggest");
-  box.innerHTML = `<b>${first ? "每日一手：已完成 ✓" : "你今天已经完成每日一手了"}</b>连胜：${n} 天（最高 ${S.daily.best}）。明天会有新的一手。`;
-  box.hidden = false;
-  const d = (window.DRILLS || []).find(x => x.id === S.drill);
-  $("#nextBtn").textContent = d ? `返回 ${d.name}` : "返回练习";
-  renderDailyCard();
-}
-function leaveDaily() {
-  $("#suggest").hidden = true;
-  if (S.drill) nextSpot(); else showPicker();
-  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 // Bring the result into view above the tab bar: all of it when it fits, else its top
 function showResult() {
@@ -637,7 +596,6 @@ $("#chartToggle").onclick = () => {
 };
 $("#nextBtn").onclick = () => {
   if (spot && spot.hand && hand && !hand.finished) return;   // a full hand moves on by itself
-  if (spot && spot.daily) { leaveDaily(); return; }
   nextSpot(); window.scrollTo({ top: 0, behavior: "smooth" });
 };
 
@@ -1300,8 +1258,7 @@ function bars(entries) {
 function renderStats() {
   const st = S.stats;
   const tile = (n, b) => `<div class="tile"><span>${n}</span><b>${pct(b) === null ? "–" : pct(b) + "%"}</b><small>已完成 ${b.n}</small></div>`;
-  $("#tiles").innerHTML = tile("训练", st.pre) + tile("胜率估算", st.eq) + tile("pot odds", st.odds) + tile("call 或 fold", st.dec)
-    + `<div class="tile"><span>每日连胜</span><b>${S.daily.streak}</b><small>最高 ${S.daily.best}</small></div>`;
+  $("#tiles").innerHTML = tile("训练", st.pre) + tile("胜率估算", st.eq) + tile("pot odds", st.odds) + tile("call 或 fold", st.dec);
   $("#pfBars").innerHTML = bars(PF_STACKS.map(x => [x + "bb", st.pf[x]]));
   $("#postStats").hidden = !HAS_POST;
   const postKeys = [...new Set(POST_LIST.flatMap(x => x.k.map(k => `${x.s}:${k}`)))].sort();

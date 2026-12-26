@@ -13,7 +13,7 @@ var DRILLS = [
 ];
 const trainView = () => document.querySelector('.view[data-view="train"]');
 function drillAvailable(id) {
-  return id === "post" ? HAS_POST : id === "hand" ? !!(window.FH && FH.index) : id === "vs3" ? reIds().length > 0 : id === "vs4" ? re4Ids().length > 0 : true;
+  return id === "pre" ? true : id === "post" ? HAS_POST : id === "hand" ? !!(window.FH && FH.index) : id === "vs3" ? reIds().length > 0 : id === "vs4" ? re4Ids().length > 0 : true;
 }
 // hands played and right in a drill, from the saved stats
 function drillStats(id) {
@@ -44,13 +44,22 @@ function renderPicker() {
 }
 function showPicker() {
   trainView().classList.add("picking");
-  renderPicker(); renderDailyCard();
+  renderPicker();
+  const qp = $("#quickPost"); if (qp) qp.hidden = !HAS_POST;
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 function leavePicker() { trainView().classList.remove("picking"); }
 function startDrill(id) {
   if (!drillAvailable(id)) id = "rfi";
-  S.drill = id; S.mode = id; save();
+  if (id === "pre") {
+    S.positions = POSITIONS.slice(); S.vsSpots = openIds(); S.vs3Spots = reIds();
+    S.drill = "pre";
+    const pool = ["rfi", "vs", "vs3"].filter(drillAvailable);
+    S.mode = pool[Math.floor(Math.random() * pool.length)] || "rfi";
+  } else {
+    S.drill = id; S.mode = id;
+  }
+  save();
   Object.assign(run, { drill: id, n: 0, c: 0, shown: false });
   leavePicker(); trainView().classList.remove("opts-open");
   renderTop(); nextSpot();
@@ -60,13 +69,14 @@ function startDrill(id) {
 var run = { drill: "", n: 0, c: 0, shown: false };
 const SUGGEST_AT = 20;
 function drillTick(ok) {
-  if (spot && spot.daily) return;                      // today's hand belongs to no drill
-  if (run.drill !== S.mode) Object.assign(run, { drill: S.mode, n: 0, c: 0, shown: false });
+  const curDrill = S.drill === "pre" ? "pre" : S.mode;
+  if (run.drill !== curDrill) Object.assign(run, { drill: curDrill, n: 0, c: 0, shown: false });
   run.n++; if (ok) run.c++;
   const box = $("#suggest"); box.hidden = true;
-  // a drill that is a path stage: the path's messages (stage passed, warm-up over, done for today) replace the suggestion
+  // a drill that is a path stage: the path's messages (stage passed, weakness drill over, done for today) replace the suggestion
   const pr = window.PATH_READY ? pathRecord(S.mode, ok) : { stage: null, msg: "" };
   if (pr.msg) { box.innerHTML = pr.msg; box.hidden = false; return; }
+  if (S.drill === "pre") return;
   if (run.n !== SUGGEST_AT || run.shown) return;
   const pct = Math.round(run.c / run.n * 100), i = DRILLS.findIndex(d => d.id === S.mode), d = DRILLS[i];
   if (pct >= 80 && pr.stage) return;                   // a path stage moves on by its own bar (path.js)
@@ -87,6 +97,12 @@ $("#suggest").addEventListener("click", e => {
   if (e.target.closest("[data-keep]")) $("#suggest").hidden = true;
 });
 $("#drillList").addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (b) startDrill(b.dataset.d); });
+$("#quickPre").onclick = () => { if (location.hash !== "#train" && location.hash !== "") location.hash = "#train"; startDrill("pre"); };
+$("#quickPost").onclick = () => {
+  if (location.hash !== "#train" && location.hash !== "") location.hash = "#train";
+  S.postKinds = POST_KINDS_PRESENT.slice(); S.postSpots = POST_SPOTS_PRESENT.slice();
+  startDrill("post");
+};
 $("#drillBack").onclick = showPicker;
 $("#optsBtn").onclick = () => {
   const open = trainView().classList.toggle("opts-open");

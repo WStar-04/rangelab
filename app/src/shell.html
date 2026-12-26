@@ -37,7 +37,7 @@
 "description":"免费的 6-max 无限制德州扑克现金局训练：open 与 3-bet preflop range、精确的单挑 push/fold Nash 图表、TexasSolver flop 练习，以及 equity 与 pot odds 测验。",
 "keywords":"扑克新手, 德州扑克教学, 扑克规则, 扑克训练, 免费扑克, preflop 图表, 扑克概率","about":[{"@type":"Thing","name":"扑克"},{"@type":"Thing","name":"德州扑克"}],"applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","inLanguage":"zh-CN","isAccessibleForFree":true,
 "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-"featureList":["Preflop open 与面对 raise 的练习","5bb 到 20bb 精确的 push/fold Nash 图表","基于 solver 的 flop 决策","Range 构建游戏","Equity 与 pot odds 测验","每日一手与连胜记录","支持离线使用"]}]}
+"featureList":["Preflop open 与面对 raise 的练习","5bb 到 20bb 精确的 push/fold Nash 图表","基于 solver 的 flop 决策","Range 构建游戏","Equity 与 pot odds 测验","弱点特训与学习路线","支持离线使用"]}]}
 </script>
 <script>try{var t=JSON.parse(localStorage.getItem("rangelab.v1")||"{}").theme;if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -104,10 +104,14 @@ h1,h2,h3{margin:0}
 .cond{font-family:"Barlow Condensed","Barlow",system-ui,sans-serif;font-weight:700}
 [hidden]{display:none!important}
 .seg button{font-size:15px}
-.daily{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;box-shadow:var(--shadow)}
-.daily .dicon{width:38px;height:38px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:19px;flex:none}
-.daily b{display:block;font-size:16px}
-.daily small{color:var(--muted);font-size:14px}
+.quickdrills{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.qdrill{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+.qdrill .qicon{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:18px;flex:none}
+.qdrill b{display:block;font-size:15px}
+.qdrill small{color:var(--muted);font-size:13px;line-height:1.25}
+.qdrill .go{margin-inline-start:auto;font-weight:700;color:var(--muted);font-size:18px;flex:none}
+.qdrill:hover{border-color:var(--ink)}
+@media (max-width:420px){.quickdrills{grid-template-columns:1fr}}
 .synccard{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:6px 0 14px}
 .synccard>div:first-child{flex:1 1 220px;min-width:0}.synccard b{display:block}.synccard small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
 .acct{position:relative;flex:none}#acctBtn{overflow:hidden;padding:0;position:relative}#acctBtn img{width:100%;height:100%;object-fit:cover;border-radius:50%}
@@ -115,10 +119,6 @@ h1,h2,h3{margin:0}
 .acctmenu{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:20;width:min(290px,calc(100vw - 20px));background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .acctmenu b{display:block}.acctmenu small{display:block;color:var(--muted);font-size:14px;margin-top:2px;overflow-wrap:anywhere}.acctmenu .primary{margin:10px 0 0;width:100%}.acctmenu .syncbtns{margin-top:10px;flex-wrap:wrap}.acctmenu .syncerr{color:var(--bad)}
 .synccard .primary{margin:0;width:auto;padding:10px 16px}.synccard .syncerr{flex-basis:100%;color:var(--bad,#c0392b)}.syncbtns{display:flex;gap:8px}
-.daily .go{margin-inline-start:auto;font-weight:700;color:var(--ink);white-space:nowrap}
-.daily.done .dicon{background:var(--good);color:var(--on-color)}
-.daily.done .go{color:var(--good)}
-.daily.done{padding:6px 12px;box-shadow:none}.daily.done .dicon{width:28px;height:28px;border-radius:8px;font-size:15px}.daily.done small{display:none}
 .evline{margin-top:10px;font-weight:600}
 .evline .pos{color:var(--good)}.evline .neg{color:var(--bad)}
 .cell.pR{background:var(--raise)}
@@ -555,7 +555,10 @@ dialog::backdrop{background:rgba(10,14,22,.6)}
   <section class="view" data-view="train">
     <div id="picker">
       <div class="pathcard" id="pathCard"></div>
-      <button class="daily" id="dailyCard"></button>
+      <div class="quickdrills" id="quickDrills">
+        <button class="qdrill" id="quickPre"><span class="qicon">♠</span><span><b>翻前练习</b><small>混合 open / vs raise / vs 3-bet</small></span><span class="go">›</span></button>
+        <button class="qdrill" id="quickPost"><span class="qicon">♣</span><span><b>翻后练习</b><small>Solver 翻后全部题型</small></span><span class="go">›</span></button>
+      </div>
       <div id="drillList"></div>
     </div>
     <div class="drillbar" id="drillBar"><button class="back" id="drillBack">‹ 路线</button><b id="drillName"></b><button class="chip" id="optsBtn" aria-expanded="false" aria-controls="filter">选项</button></div>

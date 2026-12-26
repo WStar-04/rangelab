@@ -51,7 +51,7 @@ function pathRecord(mode, ok) {
   }
   if (P.warm.left > 0 && P.warm.day === pathToday() && id === P.warm.stage) {
     P.warm.left--;
-    if (!P.warm.left) { const st = currentStage(P, pathStages()); msg = `<b>热身结束。</b>${st ? `接下来：阶段 ${pathNum(st)}，${st.name}。<span class="sbtns"><button class="primary" data-path="${st.id}">继续 ›</button></span>` : ""}`; }
+    if (!P.warm.left) { const st = currentStage(P, pathStages()); msg = `<b>弱点特训结束。</b>${st ? `接下来：阶段 ${pathNum(st)}，${st.name}。<span class="sbtns"><button class="primary" data-path="${st.id}">继续 ›</button></span>` : ""}`; }
   }
   if (r.starsNow && !r.passedNow && !t) {
     const st = pathStage(id);
@@ -169,10 +169,10 @@ function renderPathCard() {
     bar = `<div class="pbar"><i style="width:${fill}%"></i></div>`;
     sub = nx.kind === "lesson" ? `下一步：课程“${lessonTitle(nx.id)}”` : pr.n < cur.window ? `已练习 ${pr.n} / ${cur.window} 手${pr.n ? ` · 正确率 ${pr.pct}%` : ""}` : `最近 ${cur.window} 题正确率 ${pr.pct}%`;
   } else { head = "全部阶段已通过"; sub = "点击“继续”练习你最薄弱的阶段。"; }
-  const label = warmDue ? `热身：${PATH_WARMUP} 手 ›` : nx && nx.kind === "lesson" ? "开始课程 ›" : "继续 ›";
+  const label = warmDue ? `弱点特训：${PATH_WARMUP} 手 ›` : nx && nx.kind === "lesson" ? "开始课程 ›" : "继续 ›";
   box.innerHTML = `<div class="ph"><b>${head}</b>${bar}<small>${sub}</small><small class="ptoday">今日：${Math.min(today, PATH_DAILY)}/${PATH_DAILY} 手${today >= PATH_DAILY ? " ✓" : ""}</small></div>`
     + `<button class="primary pgo" id="pathGo">${label}</button>`
-    + (warmDue ? `<button class="linkbtn" id="pathSkipWarm">跳过热身</button>` : "")
+    + (warmDue ? `<button class="linkbtn" id="pathSkipWarm">跳过特训</button>` : "")
     + `<div class="pmap">${mapHTML()}</div>`
     + `<button class="linkbtn" id="pathAllDrills" aria-expanded="false">全部练习</button>`;
 }

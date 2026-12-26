@@ -73,12 +73,13 @@ function migrate(P, stats, stages) {
   }
   return out;
 }
-// the day's warm-up: once a day, a passed quick stage (not the math tab, not whole hands)
-function warmupPick(P, stages, today, rng) {
+// the day's weakness drill: once a day, the weakest passed quick stage (fewest stars, then lowest %; not math or full hands)
+function warmupPick(P, stages, today) {
   if (P.warm.day === today) return null;
   const pool = stages.filter(s => P.passed[s.id] && s.drill !== "math" && s.drill !== "hand");
   if (!pool.length) return null;
-  const st = pool[Math.floor(rng() * pool.length)];
+  const key = st => { const pr = stageProgress(P, st); return pr.stars * 1000 + (pr.pct ?? 0); };
+  const st = pool.slice().sort((a, b) => key(a) - key(b))[0];
   P.warm = { day: today, left: PATH_WARMUP, stage: st.id };
   return st;
 }

@@ -46,9 +46,11 @@ run("migrate_from_lifetime_stats", () => {
 });
 run("warmup_once_per_day_quick_stages_only", () => {
   const P = L.freshPath(); P.passed.odds = D1; P.passed.full = D1;
-  const none = L.warmupPick(P, L.availableStages(all), D2, () => 0.5);
-  P.passed.open = D1; const w = L.warmupPick(P, L.availableStages(all), D2, () => 0.5), again = L.warmupPick(P, L.availableStages(all), D2, () => 0.5);
-  ok("warmup_once_per_day_quick_stages_only", none === null && w && w.id === "open" && again === null, JSON.stringify([none, w && w.id, again]));
+  const none = L.warmupPick(P, L.availableStages(all), D2);
+  P.passed.open = D1; P.passed["vs-raise"] = D1;
+  P.stars.open = 3; P.stars["vs-raise"] = 1;
+  const w = L.warmupPick(P, L.availableStages(all), D2), again = L.warmupPick(P, L.availableStages(all), D2);
+  ok("warmup_once_per_day_quick_stages_only", none === null && w && w.id === "vs-raise" && again === null, JSON.stringify([none, w && w.id, again]));
 });
 run("every_lesson_in_one_stage", () => {
   const ids = L.PATH.flatMap(s => s.lessons), src = ["learn.js", "learn_more.js"].map(f => fs.readFileSync(__dirname + "/../../app/src/" + f, "utf8")).join(" ");

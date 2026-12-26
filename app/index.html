@@ -37,7 +37,7 @@
 "description":"免费的 6-max 无限制德州扑克现金局训练：open 与 3-bet preflop range、精确的单挑 push/fold Nash 图表、TexasSolver flop 练习，以及 equity 与 pot odds 测验。",
 "keywords":"扑克新手, 德州扑克教学, 扑克规则, 扑克训练, 免费扑克, preflop 图表, 扑克概率","about":[{"@type":"Thing","name":"扑克"},{"@type":"Thing","name":"德州扑克"}],"applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","inLanguage":"zh-CN","isAccessibleForFree":true,
 "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-"featureList":["Preflop open 与面对 raise 的练习","5bb 到 20bb 精确的 push/fold Nash 图表","基于 solver 的 flop 决策","Range 构建游戏","Equity 与 pot odds 测验","每日一手与连胜记录","支持离线使用"]}]}
+"featureList":["Preflop open 与面对 raise 的练习","5bb 到 20bb 精确的 push/fold Nash 图表","基于 solver 的 flop 决策","Range 构建游戏","Equity 与 pot odds 测验","弱点特训与学习路线","支持离线使用"]}]}
 </script>
 <script>try{var t=JSON.parse(localStorage.getItem("rangelab.v1")||"{}").theme;if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -104,10 +104,14 @@ h1,h2,h3{margin:0}
 .cond{font-family:"Barlow Condensed","Barlow",system-ui,sans-serif;font-weight:700}
 [hidden]{display:none!important}
 .seg button{font-size:15px}
-.daily{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;box-shadow:var(--shadow)}
-.daily .dicon{width:38px;height:38px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:19px;flex:none}
-.daily b{display:block;font-size:16px}
-.daily small{color:var(--muted);font-size:14px}
+.quickdrills{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.qdrill{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+.qdrill .qicon{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:18px;flex:none}
+.qdrill b{display:block;font-size:15px}
+.qdrill small{color:var(--muted);font-size:13px;line-height:1.25}
+.qdrill .go{margin-inline-start:auto;font-weight:700;color:var(--muted);font-size:18px;flex:none}
+.qdrill:hover{border-color:var(--ink)}
+@media (max-width:420px){.quickdrills{grid-template-columns:1fr}}
 .synccard{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:6px 0 14px}
 .synccard>div:first-child{flex:1 1 220px;min-width:0}.synccard b{display:block}.synccard small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
 .acct{position:relative;flex:none}#acctBtn{overflow:hidden;padding:0;position:relative}#acctBtn img{width:100%;height:100%;object-fit:cover;border-radius:50%}
@@ -115,10 +119,6 @@ h1,h2,h3{margin:0}
 .acctmenu{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:20;width:min(290px,calc(100vw - 20px));background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .acctmenu b{display:block}.acctmenu small{display:block;color:var(--muted);font-size:14px;margin-top:2px;overflow-wrap:anywhere}.acctmenu .primary{margin:10px 0 0;width:100%}.acctmenu .syncbtns{margin-top:10px;flex-wrap:wrap}.acctmenu .syncerr{color:var(--bad)}
 .synccard .primary{margin:0;width:auto;padding:10px 16px}.synccard .syncerr{flex-basis:100%;color:var(--bad,#c0392b)}.syncbtns{display:flex;gap:8px}
-.daily .go{margin-inline-start:auto;font-weight:700;color:var(--ink);white-space:nowrap}
-.daily.done .dicon{background:var(--good);color:var(--on-color)}
-.daily.done .go{color:var(--good)}
-.daily.done{padding:6px 12px;box-shadow:none}.daily.done .dicon{width:28px;height:28px;border-radius:8px;font-size:15px}.daily.done small{display:none}
 .evline{margin-top:10px;font-weight:600}
 .evline .pos{color:var(--good)}.evline .neg{color:var(--bad)}
 .cell.pR{background:var(--raise)}
@@ -591,7 +591,10 @@ function gtag(){ dataLayer.push(arguments); }
   <section class="view" data-view="train">
     <div id="picker">
       <div class="pathcard" id="pathCard"></div>
-      <button class="daily" id="dailyCard"></button>
+      <div class="quickdrills" id="quickDrills">
+        <button class="qdrill" id="quickPre"><span class="qicon">♠</span><span><b>翻前练习</b><small>混合 open / vs raise / vs 3-bet</small></span><span class="go">›</span></button>
+        <button class="qdrill" id="quickPost"><span class="qicon">♣</span><span><b>翻后练习</b><small>Solver 翻后全部题型</small></span><span class="go">›</span></button>
+      </div>
       <div id="drillList"></div>
     </div>
     <div class="drillbar" id="drillBar"><button class="back" id="drillBack">‹ 路线</button><b id="drillName"></b><button class="chip" id="optsBtn" aria-expanded="false" aria-controls="filter">选项</button></div>
@@ -1395,12 +1398,13 @@ function migrate(P, stats, stages) {
   }
   return out;
 }
-// the day's warm-up: once a day, a passed quick stage (not the math tab, not whole hands)
-function warmupPick(P, stages, today, rng) {
+// the day's weakness drill: once a day, the weakest passed quick stage (fewest stars, then lowest %; not math or full hands)
+function warmupPick(P, stages, today) {
   if (P.warm.day === today) return null;
   const pool = stages.filter(s => P.passed[s.id] && s.drill !== "math" && s.drill !== "hand");
   if (!pool.length) return null;
-  const st = pool[Math.floor(rng() * pool.length)];
+  const key = st => { const pr = stageProgress(P, st); return pr.stars * 1000 + (pr.pct ?? 0); };
+  const st = pool.slice().sort((a, b) => key(a) - key(b))[0];
   P.warm = { day: today, left: PATH_WARMUP, stage: st.id };
   return st;
 }
@@ -1761,8 +1765,9 @@ const tipsOn = () => S[TIPK[S.mode][0]];
 function renderTop() {
   $("#scorePill").innerHTML = session.n ? `<b>${session.c}</b>/${session.n} 正确` : "0 手";
   $("#tipsBtn").setAttribute("aria-pressed", tipsOn());
-  $("#drillName").textContent = spot && spot.daily ? "每日一手" : ((window.DRILLS || []).find(d => d.id === S.mode) || { name: "" }).name;   // DRILLS is defined later in the script
-  const pathLabel = window.PATH_READY && !(spot && spot.daily) ? pathDrillLabel() : "";   // path.js, later in the script
+  const dName = ((window.DRILLS || []).find(d => d.id === S.mode) || { name: "" }).name;   // DRILLS is defined later in the script
+  $("#drillName").textContent = S.drill === "pre" ? `翻前练习 · ${dName}` : dName;
+  const pathLabel = window.PATH_READY && S.drill !== "pre" ? pathDrillLabel() : "";   // path.js, later in the script
   if (pathLabel) $("#drillName").textContent = pathLabel;
   const chip = (group, val, label, on) => `<button class="chip ${on ? "on" : ""}" data-g="${group}" data-p="${val}" aria-pressed="${on}">${label}</button>`;
   let h = `<span>练习：</span>`;
@@ -1783,7 +1788,6 @@ function renderTop() {
   if (PRE_SETS["0"] && PRE_SETS["5"] && ["rfi", "vs", "vs3"].includes(S.mode))
     h += `<span>抽水：</span>` + chip("rake", "5", "5% 抽水", PRE_DATA === PRE_SETS["5"]) + chip("rake", "0", "无抽水", PRE_DATA === PRE_SETS["0"]);
   $("#filter").innerHTML = h;
-  renderDailyCard();
 }
 $("#filter").addEventListener("click", e => {
   const b = e.target.closest("[data-g]"); if (!b) return;
@@ -1909,33 +1913,14 @@ function makeSpot(mode) {
   if (mode === "pf") { const p = samplePf(S.pfRoles, S.pfStacks); return { pf: true, role: p.role, stack: p.stack, pos: p.role === "push" ? "SB" : "BB", key: p.key }; }
   return sampleSpot(S.positions);
 }
-function dailySpot() {
-  const seed = +dayStr().replace(/-/g, "");
-  return withSeed(seed, () => {
-    const t = Math.random();
-    let sp;
-    if (t < 0.4) sp = sampleSpot(POSITIONS);
-    else if (t < 0.75) sp = vsSpot(sampleVs(openIds()));
-    else { const p = samplePf(["push", "call"], PF_STACKS); sp = { pf: true, role: p.role, stack: p.stack, pos: p.role === "push" ? "SB" : "BB", key: p.key }; }
-    sp.cards = cardsForKey(sp.key); sp.daily = true; return sp;
-  });
-}
-function renderDailyCard() {
-  const done = S.daily.last === dayStr(), c = $("#dailyCard");
-  c.className = "daily" + (done ? " done" : "");
-  c.innerHTML = `<span class="dicon">${done ? "✓" : "★"}</span><span><b>每日一手</b><small>${S.daily.streak ? `连胜：${S.daily.streak} 天` : "每天一手，积累连胜"}</small></span><span class="go">${done ? "已完成" : "开始"}</span>`;
-}
-// Today's hand: a full hand from before the flop to the river, the same cards for everyone that day
-// (one decision from the preflop charts when the full-hand data isn't available)
-$("#dailyCard").onclick = () => {
-  if (location.hash !== "#train" && location.hash !== "") location.hash = "#train";
-  leavePicker(); $("#suggest").hidden = true;
-  if (window.FH && FH.index) handNew({ daily: true }); else showSpot(dailySpot(), "每日一手");
-};
 function nextSpot() {
   if (!S.drill) return;                                  // the picker is showing: nothing to deal yet
   handNo++;
   $("#chartToggle").hidden = false; $("#nextBtn").textContent = "下一手";
+  if (S.drill === "pre") {
+    const pool = ["rfi", "vs", "vs3"].filter(drillAvailable);
+    S.mode = pool[Math.floor(Math.random() * pool.length)] || "rfi";
+  }
   if (S.mode === "hand") { handNew(); return; }
   if (tipsOn()) {
     const [a, b] = TIPK[S.mode];
@@ -2054,33 +2039,11 @@ function answer(choice) {
   if (spot.pf && allowed.length > 1) $("#reason").innerHTML += " " + pfEdge(spot.role, spot.stack, spot.key);
   $("#strat").innerHTML = stratRows(rows, choice === "R" && vs ? "3" : choice);
   $("#fbChart").innerHTML = spot.pf ? pfGridHTML(spot.role, spot.stack, spot.key) + legendHTML("pf", spot.role) : gridHTML(spot.pos, spot.key, vs) + legendHTML(vs ? "vs" : "rfi", vs ? vs : !vs && limpsFrom(spot.pos) ? "limp" : "");
-  const showNow = !!spot.daily;
-  $("#fbChart").hidden = !showNow; $("#chartToggle").textContent = showNow ? "隐藏图表" : "显示此场景的图表";
+  $("#fbChart").hidden = true; $("#chartToggle").textContent = "显示此场景的图表";
   $("#actionsWrap").hidden = true; $("#tip").hidden = true; $("#result").hidden = false;
-  if (spot.daily) markDailyDone();
   renderTop();
   $("#nextBtn").focus({ preventScroll: true });
   showResult();
-}
-// Today's hand: count the streak once a day, say so, and offer the way back (never straight into a drill)
-function markDailyDone() {
-  const first = S.daily.last !== dayStr();
-  if (first) {
-    const y = new Date(); y.setDate(y.getDate() - 1);
-    S.daily.streak = S.daily.last === dayStr(y) ? S.daily.streak + 1 : 1;
-    S.daily.best = Math.max(S.daily.best, S.daily.streak); S.daily.last = dayStr(); save();
-  }
-  const n = S.daily.streak, box = $("#suggest");
-  box.innerHTML = `<b>${first ? "每日一手：已完成 ✓" : "你今天已经完成每日一手了"}</b>连胜：${n} 天（最高 ${S.daily.best}）。明天会有新的一手。`;
-  box.hidden = false;
-  const d = (window.DRILLS || []).find(x => x.id === S.drill);
-  $("#nextBtn").textContent = d ? `返回 ${d.name}` : "返回练习";
-  renderDailyCard();
-}
-function leaveDaily() {
-  $("#suggest").hidden = true;
-  if (S.drill) nextSpot(); else showPicker();
-  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 // Bring the result into view above the tab bar: all of it when it fits, else its top
 function showResult() {
@@ -2093,7 +2056,6 @@ $("#chartToggle").onclick = () => {
 };
 $("#nextBtn").onclick = () => {
   if (spot && spot.hand && hand && !hand.finished) return;   // a full hand moves on by itself
-  if (spot && spot.daily) { leaveDaily(); return; }
   nextSpot(); window.scrollTo({ top: 0, behavior: "smooth" });
 };
 
@@ -2756,8 +2718,7 @@ function bars(entries) {
 function renderStats() {
   const st = S.stats;
   const tile = (n, b) => `<div class="tile"><span>${n}</span><b>${pct(b) === null ? "–" : pct(b) + "%"}</b><small>已完成 ${b.n}</small></div>`;
-  $("#tiles").innerHTML = tile("训练", st.pre) + tile("胜率估算", st.eq) + tile("pot odds", st.odds) + tile("call 或 fold", st.dec)
-    + `<div class="tile"><span>每日连胜</span><b>${S.daily.streak}</b><small>最高 ${S.daily.best}</small></div>`;
+  $("#tiles").innerHTML = tile("训练", st.pre) + tile("胜率估算", st.eq) + tile("pot odds", st.odds) + tile("call 或 fold", st.dec);
   $("#pfBars").innerHTML = bars(PF_STACKS.map(x => [x + "bb", st.pf[x]]));
   $("#postStats").hidden = !HAS_POST;
   const postKeys = [...new Set(POST_LIST.flatMap(x => x.k.map(k => `${x.s}:${k}`)))].sort();
@@ -3546,7 +3507,6 @@ function handEnd() {
   $("#actionsWrap").hidden = true; $("#result").hidden = false;
   const handOk = n > 0 && h.decisions.every(d => d.grade !== "bad");
   if (n) { S.stats.hands = S.stats.hands || { n: 0, c: 0 }; bump(S.stats.hands, handOk); drillTick(handOk); }   // a hand counts once, right if no mistakes
-  if (h.daily) markDailyDone();
   renderTop(); save();
   $("#nextBtn").focus({ preventScroll: true });
   showResult();
@@ -4184,7 +4144,7 @@ var DRILLS = [
 ];
 const trainView = () => document.querySelector('.view[data-view="train"]');
 function drillAvailable(id) {
-  return id === "post" ? HAS_POST : id === "hand" ? !!(window.FH && FH.index) : id === "vs3" ? reIds().length > 0 : id === "vs4" ? re4Ids().length > 0 : true;
+  return id === "pre" ? true : id === "post" ? HAS_POST : id === "hand" ? !!(window.FH && FH.index) : id === "vs3" ? reIds().length > 0 : id === "vs4" ? re4Ids().length > 0 : true;
 }
 // hands played and right in a drill, from the saved stats
 function drillStats(id) {
@@ -4215,13 +4175,22 @@ function renderPicker() {
 }
 function showPicker() {
   trainView().classList.add("picking");
-  renderPicker(); renderDailyCard();
+  renderPicker();
+  const qp = $("#quickPost"); if (qp) qp.hidden = !HAS_POST;
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 function leavePicker() { trainView().classList.remove("picking"); }
 function startDrill(id) {
   if (!drillAvailable(id)) id = "rfi";
-  S.drill = id; S.mode = id; save();
+  if (id === "pre") {
+    S.positions = POSITIONS.slice(); S.vsSpots = openIds(); S.vs3Spots = reIds();
+    S.drill = "pre";
+    const pool = ["rfi", "vs", "vs3"].filter(drillAvailable);
+    S.mode = pool[Math.floor(Math.random() * pool.length)] || "rfi";
+  } else {
+    S.drill = id; S.mode = id;
+  }
+  save();
   Object.assign(run, { drill: id, n: 0, c: 0, shown: false });
   leavePicker(); trainView().classList.remove("opts-open");
   renderTop(); nextSpot();
@@ -4231,13 +4200,14 @@ function startDrill(id) {
 var run = { drill: "", n: 0, c: 0, shown: false };
 const SUGGEST_AT = 20;
 function drillTick(ok) {
-  if (spot && spot.daily) return;                      // today's hand belongs to no drill
-  if (run.drill !== S.mode) Object.assign(run, { drill: S.mode, n: 0, c: 0, shown: false });
+  const curDrill = S.drill === "pre" ? "pre" : S.mode;
+  if (run.drill !== curDrill) Object.assign(run, { drill: curDrill, n: 0, c: 0, shown: false });
   run.n++; if (ok) run.c++;
   const box = $("#suggest"); box.hidden = true;
-  // a drill that is a path stage: the path's messages (stage passed, warm-up over, done for today) replace the suggestion
+  // a drill that is a path stage: the path's messages (stage passed, weakness drill over, done for today) replace the suggestion
   const pr = window.PATH_READY ? pathRecord(S.mode, ok) : { stage: null, msg: "" };
   if (pr.msg) { box.innerHTML = pr.msg; box.hidden = false; return; }
+  if (S.drill === "pre") return;
   if (run.n !== SUGGEST_AT || run.shown) return;
   const pct = Math.round(run.c / run.n * 100), i = DRILLS.findIndex(d => d.id === S.mode), d = DRILLS[i];
   if (pct >= 80 && pr.stage) return;                   // a path stage moves on by its own bar (path.js)
@@ -4258,6 +4228,12 @@ $("#suggest").addEventListener("click", e => {
   if (e.target.closest("[data-keep]")) $("#suggest").hidden = true;
 });
 $("#drillList").addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (b) startDrill(b.dataset.d); });
+$("#quickPre").onclick = () => { if (location.hash !== "#train" && location.hash !== "") location.hash = "#train"; startDrill("pre"); };
+$("#quickPost").onclick = () => {
+  if (location.hash !== "#train" && location.hash !== "") location.hash = "#train";
+  S.postKinds = POST_KINDS_PRESENT.slice(); S.postSpots = POST_SPOTS_PRESENT.slice();
+  startDrill("post");
+};
 $("#drillBack").onclick = showPicker;
 $("#optsBtn").onclick = () => {
   const open = trainView().classList.toggle("opts-open");
@@ -4318,7 +4294,7 @@ function pathRecord(mode, ok) {
   }
   if (P.warm.left > 0 && P.warm.day === pathToday() && id === P.warm.stage) {
     P.warm.left--;
-    if (!P.warm.left) { const st = currentStage(P, pathStages()); msg = `<b>热身结束。</b>${st ? `接下来：阶段 ${pathNum(st)}，${st.name}。<span class="sbtns"><button class="primary" data-path="${st.id}">继续 ›</button></span>` : ""}`; }
+    if (!P.warm.left) { const st = currentStage(P, pathStages()); msg = `<b>弱点特训结束。</b>${st ? `接下来：阶段 ${pathNum(st)}，${st.name}。<span class="sbtns"><button class="primary" data-path="${st.id}">继续 ›</button></span>` : ""}`; }
   }
   if (r.starsNow && !r.passedNow && !t) {
     const st = pathStage(id);
@@ -4436,10 +4412,10 @@ function renderPathCard() {
     bar = `<div class="pbar"><i style="width:${fill}%"></i></div>`;
     sub = nx.kind === "lesson" ? `下一步：课程“${lessonTitle(nx.id)}”` : pr.n < cur.window ? `已练习 ${pr.n} / ${cur.window} 手${pr.n ? ` · 正确率 ${pr.pct}%` : ""}` : `最近 ${cur.window} 题正确率 ${pr.pct}%`;
   } else { head = "全部阶段已通过"; sub = "点击“继续”练习你最薄弱的阶段。"; }
-  const label = warmDue ? `热身：${PATH_WARMUP} 手 ›` : nx && nx.kind === "lesson" ? "开始课程 ›" : "继续 ›";
+  const label = warmDue ? `弱点特训：${PATH_WARMUP} 手 ›` : nx && nx.kind === "lesson" ? "开始课程 ›" : "继续 ›";
   box.innerHTML = `<div class="ph"><b>${head}</b>${bar}<small>${sub}</small><small class="ptoday">今日：${Math.min(today, PATH_DAILY)}/${PATH_DAILY} 手${today >= PATH_DAILY ? " ✓" : ""}</small></div>`
     + `<button class="primary pgo" id="pathGo">${label}</button>`
-    + (warmDue ? `<button class="linkbtn" id="pathSkipWarm">跳过热身</button>` : "")
+    + (warmDue ? `<button class="linkbtn" id="pathSkipWarm">跳过特训</button>` : "")
     + `<div class="pmap">${mapHTML()}</div>`
     + `<button class="linkbtn" id="pathAllDrills" aria-expanded="false">全部练习</button>`;
 }

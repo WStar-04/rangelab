@@ -704,7 +704,6 @@ function handEnd() {
   $("#actionsWrap").hidden = true; $("#result").hidden = false;
   const handOk = n > 0 && h.decisions.every(d => d.grade !== "bad");
   if (n) { S.stats.hands = S.stats.hands || { n: 0, c: 0 }; bump(S.stats.hands, handOk); drillTick(handOk); }   // a hand counts once, right if no mistakes
-  if (h.daily) markDailyDone();
   renderTop(); save();
   $("#nextBtn").focus({ preventScroll: true });
   showResult();
