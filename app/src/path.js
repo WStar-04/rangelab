@@ -178,7 +178,8 @@ document.addEventListener("click", e => {
   if (e.target.closest("#pathGo")) { pathContinue(); return; }
   if (e.target.closest("[data-home]")) { pathHome(); return; }
   if (e.target.closest("#pathSkipWarm")) { S.path.warm = { day: pathToday(), left: 0, stage: "" }; save(); renderPathCard(); return; }
-  if (e.target.closest("#pathAllDrills")) { const open = trainView().classList.toggle("alldrills"); e.target.setAttribute("aria-expanded", open); return; }
+  const allBtn = e.target.closest("#pathAllDrills");
+  if (allBtn) { const open = trainView().classList.toggle("alldrills"); allBtn.setAttribute("aria-expanded", open); return; }
   const dn = e.target.closest("[data-done]");               // finishing a lesson marks it ✓ on the map
   if (dn) { S.path.done[dn.dataset.done] = S.path.done[dn.dataset.done] || pathToday(); save(); }
   const sk = e.target.closest("[data-skiptest]");

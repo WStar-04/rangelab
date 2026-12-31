@@ -354,14 +354,14 @@ $("#tipsBtn").onclick = () => {
 };
 
 // seat slots, % of the table box; slot 0 is always you (bottom), then clockwise
-const SLOTS = [[50, 90], [9, 69], [9, 26], [50, 7], [91, 26], [91, 69]];
+const SLOTS = [[50, 90], [9, 69], [9, 26], [50, 5.5], [91, 26], [91, 69]];
 const CENTER = [50, 46];
 const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 // the hero sits at the bottom with the hole cards above: put their chips and dealer button beside the cards
 // hero's chips sit beside the cards; the top seat's sit off-centre so they clear the pot label
-const chipPos = slot => slot === SLOTS[0] ? [72, 72] : slot === SLOTS[3] ? [64, 21] : lerp(slot, CENTER, 0.42);
+const chipPos = slot => slot === SLOTS[0] ? [69, 76] : slot === SLOTS[3] ? [64, 23] : lerp(slot, CENTER, 0.42);
 function dealerHTML(slot) {
-  const d = slot === SLOTS[0] ? [28, 72] : lerp(slot, CENTER, 0.3), dx = slot === SLOTS[0] ? 0 : slot[0] < 50 ? 6 : -6, dy = slot === SLOTS[0] ? 0 : -5;
+  const d = slot === SLOTS[0] ? [31, 76] : lerp(slot, CENTER, 0.3), dx = slot === SLOTS[0] ? 0 : slot[0] < 50 ? 6 : -6, dy = slot === SLOTS[0] ? 0 : -5;
   return `<div class="dealer" style="left:${d[0] + dx}%;top:${d[1] + dy}%">D</div>`;
 }
 const postNodeOf = sp => sp.river ? sp.node : POST[sp.flop].n[sp.path];
@@ -674,6 +674,7 @@ function showResult() {
 $("#chartToggle").onclick = () => {
   const h = !$("#fbChart").hidden; $("#fbChart").hidden = h;
   $("#chartToggle").textContent = h ? "显示此场景的图表" : "隐藏图表";
+  if (!h) $("#fbChart").scrollIntoView({ block: "nearest", behavior: "smooth" });
 };
 $("#nextBtn").onclick = () => {
   if (spot && spot.hand && hand && !hand.finished) return;   // a full hand moves on by itself

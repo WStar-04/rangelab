@@ -96,7 +96,7 @@
 }
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Barlow","PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding-bottom:84px;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.45 "Barlow","PingFang SC","Microsoft YaHei","Noto Sans SC","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding-bottom:84px;-webkit-tap-highlight-color:transparent}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
@@ -167,7 +167,7 @@ h1,h2,h3{margin:0}
 .pill b{color:var(--good)}
 .iconbtn{background:var(--surface);border:1px solid var(--line);border-radius:999px;width:40px;height:40px;display:grid;place-items:center;font-size:17px;font-weight:700;flex:none}
 .iconbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-main{max-width:520px;margin:0 auto;padding:12px 14px 20px}
+main{width:100%;flex:1;max-width:520px;margin:0 auto;padding:12px 14px 20px}
 #listenBar{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:7;display:flex;align-items:center;gap:8px;
   padding:8px 14px;background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.08)}
 #listenBar[hidden]{display:none}
@@ -183,7 +183,7 @@ body.listening main{padding-bottom:84px}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .filter{display:flex;align-items:center;gap:6px;overflow-x:auto;margin:10px -14px 0;padding:2px 14px;scrollbar-width:none}
 .filter::-webkit-scrollbar{display:none}
-.filter{-webkit-mask-image:linear-gradient(-90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(-90deg,#000 calc(100% - 28px),transparent)}
+.filter{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 .filter>span{color:var(--muted);font-size:14px;flex:none}
 .star3{text-align:center;padding:6px 0 8px}.star3 .s3{display:block;font-size:34px;letter-spacing:4px;color:var(--accent);animation:s3pop .6s ease-out}
 .star3 b{display:block;font-size:19px}.star3 small{display:block;color:var(--muted)}
@@ -194,7 +194,7 @@ body.listening main{padding-bottom:84px}
 
 /* table */
 .table{position:relative;width:100%;max-width:440px;aspect-ratio:1/0.9;margin:24px auto 22px}
-.oval{position:absolute;inset:13% 13% 15%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,var(--felt1),var(--felt2));border:9px solid var(--rail);box-shadow:var(--shadow),inset 0 0 30px rgba(0,0,0,.35)}
+.oval{position:absolute;inset:15% 13% 15%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,var(--felt1),var(--felt2));border:9px solid var(--rail);box-shadow:var(--shadow),inset 0 0 30px rgba(0,0,0,.35)}
 .pot{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);color:var(--felt-ink);text-align:center;font-weight:600;font-size:14px;line-height:1.2}
 .pot b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:22px}
 .seat{position:absolute;transform:translate(-50%,-50%);text-align:center;width:66px}
@@ -451,7 +451,8 @@ body.listening main{padding-bottom:84px}
 .srow.you span{font-weight:700}
 .srow.you span::after{content:" · 你";color:var(--muted);font-weight:500;font-size:13px;white-space:nowrap}
 .linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:13px;padding:8px 0 0}
-.next{display:block;width:100%;border:0;border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:700;font-size:15px;background:var(--ink);color:var(--bg)}
+.next{display:block;width:100%;border:0;border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:700;font-size:15px;background:var(--ink);color:var(--bg);scroll-margin-bottom:92px}
+#fbChart{scroll-margin-bottom:92px}
 .hint{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
 .noraise{display:block;color:var(--ink);margin-bottom:4px}
 .how{margin-top:8px;font-weight:500}
@@ -480,11 +481,11 @@ body.listening main{padding-bottom:84px}
 .sub{color:var(--muted);margin:4px 0 12px}
 .box{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
 /* equity */
-.matchup{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;background:radial-gradient(ellipse at 50% 30%,var(--felt1),var(--felt2));border-radius:22px;padding:18px 10px;border:7px solid var(--rail)}
+.matchup{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;background:radial-gradient(ellipse at 50% 30%,var(--felt1),var(--felt2));border-radius:22px;padding:18px 10px;border:7px solid var(--rail);user-select:none;-webkit-user-select:none}
 .matchup .side{text-align:center;color:var(--felt-ink);font-weight:600;font-size:14px}
 .matchup .side .hand{display:flex;justify-content:center;gap:5px;margin-top:6px}
 .matchup .vs{color:var(--felt-muted);font-weight:700}
-.guess{text-align:center;margin-top:16px}
+.guess{text-align:center;margin-top:16px;user-select:none;-webkit-user-select:none}
 .guess .big{font-family:"Barlow Condensed",sans-serif;font-size:52px;line-height:1}
 .guess small{color:var(--muted)}
 input[type=range]{width:100%;accent-color:var(--ink);height:34px;margin-top:6px}
@@ -554,8 +555,8 @@ dialog::backdrop{background:rgba(10,14,22,.6)}
 .table .herocards .card .cr{font-size:clamp(24px,7.4vw,32px)}.table .herocards .card .cs{font-size:clamp(16px,5vw,22px)}
 .table .board .card{width:clamp(30px,9.6vw,38px);height:clamp(42px,13.4vw,54px)}
 .table .board .card .cr{font-size:clamp(18px,5.8vw,23px)}.table .board .card .cs{font-size:clamp(12px,4vw,16px)}
-@media (max-width:360px){.post-hero{top:65%}.top{gap:5px;padding:8px 10px}.top h1{font-size:21px}.pill{padding:4px 8px;font-size:14px}.iconbtn{width:38px;height:38px;font-size:15px}}
-@media (max-width:340px){.top{gap:4px;padding:8px 6px}.top h1{font-size:20px}.pill{padding:3px 7px;font-size:13px}.iconbtn{width:35px;height:35px}}
+@media (max-width:440px){.top{gap:5px;padding:8px 10px}.top h1{font-size:21px}.pill{padding:4px 9px;font-size:13.5px}.iconbtn{width:36px;height:36px;font-size:15px}}
+@media (max-width:360px){.post-hero{top:65%}.top{gap:4px;padding:8px 8px}.top h1{font-size:20px}.pill{padding:3px 7px;font-size:13px}.iconbtn{width:34px;height:34px;font-size:14px}}
 @media (min-width:900px){
   main{max-width:1040px;padding:16px 24px 24px}
   .top{padding-inline:max(24px,calc((100vw - 1040px) / 2 + 24px))}
@@ -637,7 +638,7 @@ function gtag(){ dataLayer.push(arguments); }
       <div class="picker-more"><button class="linkbtn" id="pathAllDrills" aria-expanded="false">全部练习 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
       <div id="drillList"></div>
     </div>
-    <div class="drillbar" id="drillBar"><button class="back" id="drillBack">‹ 路线</button><b id="drillName"></b><button class="chip" id="optsBtn" aria-expanded="false" aria-controls="filter">选项</button></div>
+    <div class="drillbar" id="drillBar"><button class="back" id="drillBack">‹ 练习</button><b id="drillName"></b><button class="chip" id="optsBtn" aria-expanded="false" aria-controls="filter">选项</button></div>
     <div class="filter" id="filter"></div>
     <div class="table" id="table"></div>
     <span class="review" id="reviewTag" hidden></span>
@@ -800,7 +801,7 @@ function gtag(){ dataLayer.push(arguments); }
     <header><h2 id="welTitle">欢迎来到 RangeLab</h2></header>
     <div class="body">
       <p>你会拿到两张底牌并决定如何行动，应用会立刻告诉你这是否是一个好选择。</p>
-      <p>不需要纠结选什么。在“训练”标签页点击大按钮（<b>开始课程</b>，之后是<b>继续</b>）：应用会带你走完 8 个阶段，从 open 起手牌一直到完整手牌。每个阶段先看简短课程，再练习直到通过。第一节课会介绍扑克常用术语。</p>
+      <p>不需要纠结选什么。在“训练”标签页可以直接进入<b>弱点特训</b>、<b>翻前练习</b>、<b>翻后练习</b>或展开<b>全部练习</b>；如果想按部就班系统学习，可以打开底部“学习”标签页点击<b>开始课程</b>（之后是<b>继续</b>），应用会带你走完 8 个阶段，从 open 起手牌一直到完整手牌。</p>
       <p>每天大约 30 手（15 分钟）就足够了。如果你想自由探索，所有练习和课程都随时开放。</p>
       <p class="welfree">RangeLab 免费且<a href="https://github.com/RazHadas/rangelab" target="_blank" rel="noopener">开源</a>：无广告、无强制注册、无真钱赌博。</p>
       <p>点击任何带虚线下划线的词语即可查看解释。右上角 ? 按钮可以查看全部术语。</p>
@@ -1950,14 +1951,14 @@ $("#tipsBtn").onclick = () => {
 };
 
 // seat slots, % of the table box; slot 0 is always you (bottom), then clockwise
-const SLOTS = [[50, 90], [9, 69], [9, 26], [50, 7], [91, 26], [91, 69]];
+const SLOTS = [[50, 90], [9, 69], [9, 26], [50, 5.5], [91, 26], [91, 69]];
 const CENTER = [50, 46];
 const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 // the hero sits at the bottom with the hole cards above: put their chips and dealer button beside the cards
 // hero's chips sit beside the cards; the top seat's sit off-centre so they clear the pot label
-const chipPos = slot => slot === SLOTS[0] ? [72, 72] : slot === SLOTS[3] ? [64, 21] : lerp(slot, CENTER, 0.42);
+const chipPos = slot => slot === SLOTS[0] ? [69, 76] : slot === SLOTS[3] ? [64, 23] : lerp(slot, CENTER, 0.42);
 function dealerHTML(slot) {
-  const d = slot === SLOTS[0] ? [28, 72] : lerp(slot, CENTER, 0.3), dx = slot === SLOTS[0] ? 0 : slot[0] < 50 ? 6 : -6, dy = slot === SLOTS[0] ? 0 : -5;
+  const d = slot === SLOTS[0] ? [31, 76] : lerp(slot, CENTER, 0.3), dx = slot === SLOTS[0] ? 0 : slot[0] < 50 ? 6 : -6, dy = slot === SLOTS[0] ? 0 : -5;
   return `<div class="dealer" style="left:${d[0] + dx}%;top:${d[1] + dy}%">D</div>`;
 }
 const postNodeOf = sp => sp.river ? sp.node : POST[sp.flop].n[sp.path];
@@ -2270,6 +2271,7 @@ function showResult() {
 $("#chartToggle").onclick = () => {
   const h = !$("#fbChart").hidden; $("#fbChart").hidden = h;
   $("#chartToggle").textContent = h ? "显示此场景的图表" : "隐藏图表";
+  if (!h) $("#fbChart").scrollIntoView({ block: "nearest", behavior: "smooth" });
 };
 $("#nextBtn").onclick = () => {
   if (spot && spot.hand && hand && !hand.finished) return;   // a full hand moves on by itself
@@ -4637,6 +4639,8 @@ function renderPicker() {
 }
 function showPicker() {
   trainView().classList.add("picking");
+  trainView().classList.remove("opts-open");
+  const ob = $("#optsBtn"); if (ob) ob.setAttribute("aria-expanded", "false");
   renderPicker();
   const qp = $("#quickPost"); if (qp) qp.hidden = !HAS_POST;
   try { window.scrollTo(0, 0); } catch (e) {}
@@ -4683,6 +4687,7 @@ function startDrill(id) {
   save();
   Object.assign(run, { drill: id, n: 0, c: 0, shown: false });
   leavePicker(); trainView().classList.remove("opts-open");
+  const ob = $("#optsBtn"); if (ob) ob.setAttribute("aria-expanded", "false");
   renderTop(); nextSpot();
   try { window.scrollTo(0, 0); } catch (e) {}
 }
@@ -4912,7 +4917,8 @@ document.addEventListener("click", e => {
   if (e.target.closest("#pathGo")) { pathContinue(); return; }
   if (e.target.closest("[data-home]")) { pathHome(); return; }
   if (e.target.closest("#pathSkipWarm")) { S.path.warm = { day: pathToday(), left: 0, stage: "" }; save(); renderPathCard(); return; }
-  if (e.target.closest("#pathAllDrills")) { const open = trainView().classList.toggle("alldrills"); e.target.setAttribute("aria-expanded", open); return; }
+  const allBtn = e.target.closest("#pathAllDrills");
+  if (allBtn) { const open = trainView().classList.toggle("alldrills"); allBtn.setAttribute("aria-expanded", open); return; }
   const dn = e.target.closest("[data-done]");               // finishing a lesson marks it ✓ on the map
   if (dn) { S.path.done[dn.dataset.done] = S.path.done[dn.dataset.done] || pathToday(); save(); }
   const sk = e.target.closest("[data-skiptest]");

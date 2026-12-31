@@ -67,6 +67,8 @@ function renderPicker() {
 }
 function showPicker() {
   trainView().classList.add("picking");
+  trainView().classList.remove("opts-open");
+  const ob = $("#optsBtn"); if (ob) ob.setAttribute("aria-expanded", "false");
   renderPicker();
   const qp = $("#quickPost"); if (qp) qp.hidden = !HAS_POST;
   try { window.scrollTo(0, 0); } catch (e) {}
@@ -113,6 +115,7 @@ function startDrill(id) {
   save();
   Object.assign(run, { drill: id, n: 0, c: 0, shown: false });
   leavePicker(); trainView().classList.remove("opts-open");
+  const ob = $("#optsBtn"); if (ob) ob.setAttribute("aria-expanded", "false");
   renderTop(); nextSpot();
   try { window.scrollTo(0, 0); } catch (e) {}
 }
