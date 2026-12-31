@@ -341,6 +341,26 @@ const WHY = {
     C: "赔率太好了，连这手牌也有足够的胜率去 call。",
     F: "几乎很难击中强牌，而且价格不足以弥补。" },
 };
+const RFI_WHY = {
+  premium: { R: "顶级强牌，任何位置都必须 open raise 做大底池拿价值。", L: "顶级强牌在这里 limp 用来平衡保护过牌范围并诱捕加注。", F: "这手牌几乎从不弃牌。" },
+  strong: { R: "强成牌/强高牌，面对后面位置有明显的牌力优势，直接 open。", L: "强牌低频 limp 保护 limp 范围。", F: "前面位置极紧，边缘强牌偶尔也会控制频率。" },
+  pair: { R: "口袋对既能直接拿池，翻后还能抓 set（约每 8 次中 1 次）赢大底池。", L: "口袋对便宜 limp 看 flop 抓 set，降低被 3-bet 逼退的风险。", F: "前面位置后面人数多，小口袋对容易被 3-bet 赶出底池，直接 fold。" },
+  wheel: { R: "带 A 阻断牌且能听坚果同花和小顺子，可玩性很好，适合 open。", L: "便宜 limp 看 flop 去听坚果同花或隐藏顺子。", F: "位置太靠前，容易被更强的 A 压制或遭遇 3-bet。" },
+  sace: { R: "同花 A 阻断对手强牌且翻后能听坚果同花，非常适合主动 open。", L: "便宜 limp 保留看 flop 听同花的机会。", F: "在较早位置后面还有多位玩家，弱 kicker 同花 A 容易陷入被动。" },
+  sbroad: { R: "同花大牌翻后能中顶对、顺子和同花，综合可玩性极佳。", L: "便宜 limp 看 flop，利用同花大牌的可玩性。", F: "位置太差时容易被更大的高牌压制。" },
+  sconn: { R: "同花连牌有很好的隐含赔率，在有利位置适合作为均衡 open 牌。", L: "低成本 limp 看 flop，击中顺子/同花能赢大底池。", F: "前面位置后面玩家多、容易被 3-bet，同花连牌更适合后位 open。" },
+  obroad: { R: "高牌面值强，在这个位置已经领先对手大多数弃牌/防守牌。", L: "这里偶尔 limp 保留翻后打小底池的机会。", F: "非同花高牌在前面位置容易被更大的 A/K 压制，翻后难打。" },
+  oace: { R: "在靠后位置面对的对手变少，A 阻断牌和顶对潜力足够 open。", L: "低成本 limp，避免非同花弱 A 被 3-bet 孤立。", F: "kicker 太弱且非同花：中了 A 容易输给更大 kicker 的 A。" },
+  other: { R: "在极靠后的位置（如 BTN/SB）只需要面对很少对手，可以偷盲 open。", L: "便宜 limp 看 flop，利用后位/盲注位底池赔率。", F: "牌力和可玩性都太弱，长期 open 会稳定亏损。" },
+};
+function rfiWhy(key, pos, action) {
+  const cls = handClass(key);
+  const act = action.length > 1 ? action[0] : action;
+  const base = (RFI_WHY[cls] && RFI_WHY[cls][act]) || "";
+  if (action.length > 1) return `接近的边缘手牌：完美策略会混合处理。${base}`;
+  return base;
+}
+
 const PLAY_WORD = { "3": "re-raise", C: "call", F: "fold" };
 // freqs: [re-raise, call, fold] in %
 function handWhy(key, freqs) {
@@ -533,6 +553,53 @@ function applyPreflop(P) {
   }
   buildEdges(); buildVsEdges();
   return true;
+}
+
+// ===== Multiway Preflop Squeeze (6-max 100bb reference ranges, non-HU solver) =====
+const SQZ_SPOTS = [
+  { id: "BB_vs_BTN_SB", hero: "BB", opener: "BTN", caller: "SB", openTo: 2.5, sqzTo: 12, cost: 1.5, parts: [
+    ["3", "JJ+, AQs+, AKo, A5s, A4s, KQs"], ["3C", "TT, AJs, QJs"], ["3F", "A3s, K9s, Q9s, J9s"],
+    ["C", "22+, A2s+, K8s+, Q8s+, J8s+, T8s+, 97s+, 86s+, 75s+, 65s, 54s, AJo, ATo, KQo, KJo, QJo"],
+    ["CF", "K7s, K6s, Q7s, J7s, T7s, 96s, 85s, 64s, 53s, A9o, A8o, KTo, QTo, JTo"]] },
+  { id: "BB_vs_CO_BTN", hero: "BB", opener: "CO", caller: "BTN", openTo: 2.5, sqzTo: 12, cost: 1.5, parts: [
+    ["3", "QQ+, AKs, AKo, AQs, A5s"], ["3C", "JJ, TT, AJs, KQs, AQo"], ["3F", "A4s, KJs"],
+    ["C", "22+, A6s+, K9s+, Q9s+, J9s+, T8s+, 98s, 87s, 76s, 65s, 54s, AJo, KQo"],
+    ["CF", "A3s, A2s, K8s, Q8s, J8s, T7s, 97s, 86s, 75s, ATo, KJo, QJo"]] },
+  { id: "BB_vs_UTG_HJ", hero: "BB", opener: "UTG", caller: "HJ", openTo: 2.5, sqzTo: 12, cost: 1.5, parts: [
+    ["3", "QQ+, AKs, AKo"], ["3C", "JJ, AQs"], ["3F", "A5s, A4s"],
+    ["C", "22+, A9s+, KTs+, QTs+, J9s+, T9s, 98s, 87s, 76s, 65s, AQo"],
+    ["CF", "A8s, A7s, K9s, Q9s, J8s, T8s, 97s, 54s, AJo, KQs, KQo"]] },
+  { id: "BTN_vs_UTG_HJ", hero: "BTN", opener: "UTG", caller: "HJ", openTo: 2.5, sqzTo: 10, cost: 2.5, parts: [
+    ["3", "QQ+, AKs, AKo"], ["3C", "JJ, AQs, KQs"], ["3F", "A5s, A4s"],
+    ["C", "22+, ATs+, KJs+, QJs, JTs, T9s, 98s, 87s, AQo"],
+    ["CF", "A9s, KTs, QTs, 76s, 65s, AJo"]] },
+];
+const SQZ = {};
+const SQZ_RANGES = {};
+const SQZ_FREQ = {};
+for (const sp of SQZ_SPOTS) {
+  SQZ[sp.id] = sp;
+  SQZ_RANGES[sp.id] = {};
+  SQZ_FREQ[sp.id] = {};
+  for (const [a, str] of sp.parts) {
+    parseRange(str).forEach(k => {
+      SQZ_RANGES[sp.id][k] = a;
+      SQZ_FREQ[sp.id][k] = a === "3" ? [100, 0, 0] : a === "C" ? [0, 100, 0] : a === "3C" ? [50, 50, 0] : a === "3F" ? [50, 0, 50] : [0, 50, 50];
+    });
+  }
+  for (const k of ALL_KEYS) {
+    if (!SQZ_RANGES[sp.id][k]) { SQZ_RANGES[sp.id][k] = "F"; SQZ_FREQ[sp.id][k] = [0, 0, 100]; }
+  }
+}
+const sqzAction = (id, key) => (SQZ_RANGES[id] && SQZ_RANGES[id][key]) || "F";
+const sqzIds = () => SQZ_SPOTS.map(x => x.id);
+const sqzLabel = id => { const sp = SQZ[id]; return sp ? `${sp.hero} vs ${sp.opener}+${sp.caller}` : id; };
+function sampleSqz(ids) {
+  const pool = ids && ids.length ? ids : sqzIds();
+  const id = pool[Math.floor(Math.random() * pool.length)];
+  const played = ALL_KEYS.filter(k => sqzAction(id, k) !== "F");
+  const key = Math.random() < 0.7 && played.length ? played[Math.floor(Math.random() * played.length)] : ALL_KEYS[Math.floor(Math.random() * ALL_KEYS.length)];
+  return { id, key };
 }
 
 if (typeof module !== "undefined") module.exports = { RANKS, RANGES, POSITIONS, ALL_KEYS, cellKey, actionOf, rangeStats, EDGES, sampleSpot, cardsForKey, eval7, outsExample, handClass, handWhy, smoothHands, smoothPreflop, equity, equityMulti, oddsQuestion, decisionQuestion, PRICE, freshQuestion, rememberQuestion, OUTS, parseRange, VS_SPOTS, VS, vsAction, vsStats, sampleVs };

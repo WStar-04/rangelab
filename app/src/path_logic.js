@@ -83,6 +83,35 @@ function warmupPick(P, stages, today) {
   P.warm = { day: today, left: PATH_WARMUP, stage: st.id };
   return st;
 }
+// proportional multi-weakness pool: take up to top `limit` weakest quick stages (excluding math/hand)
+// that have been practiced or passed (fallback to all quick stages if none practiced yet), weighted by error gap
+function weakPool(P, stages, limit = 3) {
+  const quick = stages.filter(s => s.drill !== "math" && s.drill !== "hand");
+  if (!quick.length) return [];
+  const practiced = quick.filter(s => { const pr = stageProgress(P, s); return pr.n > 0 || pr.passed; });
+  const src = practiced.length ? practiced : quick;
+  const rank = st => { const pr = stageProgress(P, st); return pr.stars * 1000 + (pr.pct ?? 50); };
+  return src.slice().sort((a, b) => rank(a) - rank(b)).slice(0, limit);
+}
+function weakWeights(P, stages, limit = 3) {
+  const pool = weakPool(P, stages, limit);
+  return pool.map(st => {
+    const pr = stageProgress(P, st);
+    const barPct = Math.round(st.bar * 100);
+    const pct = pr.pct !== null ? pr.pct : 50;
+    const gap = Math.max(5, barPct - pct + 10);
+    const starPenalty = (3 - (pr.stars || 0)) * 12;
+    return { stage: st, weight: gap + starPenalty };
+  });
+}
+function pickWeightedWeakStage(P, stages, rng = Math.random, limit = 3) {
+  const items = weakWeights(P, stages, limit);
+  if (!items.length) return null;
+  const total = items.reduce((s, x) => s + x.weight, 0);
+  let r = rng() * total;
+  for (const x of items) { r -= x.weight; if (r <= 0) return x.stage; }
+  return items[items.length - 1].stage;
+}
 
 // ===== The map: which lessons are done, where "you are here" is, what is locked =====
 // A lesson is done once finished (P.done[id]); every lesson of a passed stage counts as done. A stage with no drill
@@ -133,4 +162,4 @@ function skipTestAnswer(P, stageId, ok, today) {
   return { passed, c: t.c, n: t.n, target: t.target };
 }
 
-if (typeof module !== "undefined") module.exports = { starsFor, stageStars, nextStar, starNeed, mapState, migrateRead, skipTestFor, skipTestAnswer, SKIP_TEST, SKIP_PASS, PATH, PATH_DAILY, PATH_WARMUP, freshPath, stageForAnswer, recordAnswer, stageProgress, availableStages, currentStage, migrate, warmupPick };
+if (typeof module !== "undefined") module.exports = { starsFor, stageStars, nextStar, starNeed, mapState, migrateRead, skipTestFor, skipTestAnswer, SKIP_TEST, SKIP_PASS, PATH, PATH_DAILY, PATH_WARMUP, freshPath, stageForAnswer, recordAnswer, stageProgress, availableStages, currentStage, migrate, warmupPick, weakPool, weakWeights, pickWeightedWeakStage };

@@ -485,63 +485,130 @@ function equityVsRange(hc, board, w, n = 500) {
   }
   return Math.round(win / n * 100);
 }
-// the explanation in parts: facts (hand, what a call needs, how often you win), line (one sentence on the best
-// play), yours (what was wrong with your play, when it was) and full (the longer reasoning, behind "Why")
+// the explanation in parts: facts (hand, pot odds needed), line (one practical sentence on the best
+// play), yours (what was wrong with your play, when it was) and full (the longer reasoning)
+function handTier(words) {
+  const hasFlushDraw = /同花听牌/.test(words);
+  const hasOESD = /两头顺听牌/.test(words);
+  const hasGutshot = /卡顺听牌/.test(words);
+  const hasDraw = hasFlushDraw || hasOESD || hasGutshot;
+  const strongMade = /四条|葫芦|同花|顺子|set|三条|两对|超对/.test(words);
+  const topPair = /顶对/.test(words);
+  const midLowPair = /第二对|底对|低于顶牌的口袋对/.test(words);
+  const overcards = /两张高牌/.test(words);
+  return { hasFlushDraw, hasOESD, hasGutshot, hasDraw, strongMade, topPair, midLowPair, overcards };
+}
 function postWhy(node, fr, top, ctx, mine) {
   const full = postWhyFull(node, fr, top, ctx), h = hand, river = h.street === "river";
-  const words = full.words, eq = full.eq, w = node.a[top].split(" ")[0], u = node.a[mine].split(" ")[0];
+  const words = full.words, w = node.a[top].split(" ")[0], u = node.a[mine].split(" ")[0];
   const c = streetCommits(h.path), call = Math.max(0, c[1 - node.p] - c[node.p]), pot = h.streetPot + c[0] + c[1];
-  const need = call > 0 ? Math.round(call / (pot + call) * 100) : null, draw = /draw|听牌/.test(words) && !river;
+  const need = call > 0 ? Math.round(call / (pot + call) * 100) : null;
+  const t = handTier(words), draw = t.hasDraw && !river;
   const out = { facts: `<b>${words[0].toUpperCase() + words.slice(1)}</b>`, line: "", yours: "", full: full.text };
-  if (eq === null) return out;
-  out.facts += need !== null ? ` · 需要 <b>${need}%</b>，你的胜率 <b>${eq}%</b>` : ` · 你的胜率 <b>${eq}%</b>`;
+  if (need !== null) out.facts += ` · 底池赔率需约 <b>${need}%</b>`;
   const bet = x => x === "BET" || x === "RAISE";
+  const betRatio = pot > 0 && call > 0 ? call / Math.max(1, pot - call) : 0;
+  const bigBet = betRatio >= 0.7;
   out.line = need !== null
-    ? (w === "FOLD" ? (eq < need ? "胜率不足以 call。" : river ? "接近边缘，完美策略选择 fold。" : "接近边缘：后续还有下注，这手牌在大底池中处于劣势。")
-      : w === "CALL" ? (eq >= need ? "胜率足够 call。" : river ? "接近边缘，完美策略选择 call。" : "后续发牌有机会改进牌力并赢回更多。")
-      : eq >= 60 ? "手牌领先：raise 获取价值。" : "作为诈唬 raise：迫使更好的牌 fold。")
-    : (bet(w) ? (eq >= 60 ? "手牌领先：bet 让更弱的牌支付。" : draw ? "带听牌 bet：可以直接拿下底池，被 call 也能继续中牌。" : eq >= 35 ? "更弱的牌可能会 call，部分更好的牌会 fold。" : "诈唬：希望更好的牌 fold。")
-      : eq >= 65 ? "强牌，但 check 可以保留对手的弱牌。" : eq >= 35 ? "check 控制底池：下注后跟注的大多是更好的牌。" : "弱牌，bet 很难让更好的牌 fold。");
+    ? (w === "FOLD"
+      ? (t.hasGutshot ? "卡顺补牌太少，面对这个下注赔率不划算。"
+        : t.midLowPair || t.overcards ? (bigBet ? "重注压缩了可防守范围，边缘牌难以扛住后续压力。" : "面对下注常被更好的牌压制，放弃这手边缘牌。")
+        : "牌力和发展空间都不足以支撑跟注成本。")
+      : w === "CALL"
+      ? (draw ? (river ? "边缘牌力，这里做抓诈唬跟注。" : "听牌有不错的补牌和后续隐含赔率，适合看下一张。")
+        : t.strongMade ? "强成牌慢打跟注，留住对手的诈唬和弱价值牌。"
+        : "抓诈唬牌力：面对这个尺度可以控制底池并防守。")
+      : t.strongMade ? "强成牌主动加注做大底池，让更弱的牌支付。"
+      : draw ? "强听牌半诈唬加注：既能直接拿下底池，被跟也能击中。"
+      : "作为诈唬加注，借牌面和位置压力逼退更好的牌。")
+    : (bet(w)
+      ? (t.strongMade ? "强牌拿价值，让对手更弱的对子和听牌支付。"
+        : t.topPair ? "顶对通常值得下注拿价值并保护自己。"
+        : draw ? "带听牌主动施压：能直接赢池，被跟也有发展空间。"
+        : t.midLowPair ? "中等牌力做保护性下注或薄价值。"
+        : "用弱牌诈唬，希望逼退对手没有成牌或弱对子。")
+      : t.strongMade ? "强牌过牌保护自己的 check 范围，诱捕对手诈唬。"
+      : t.topPair || t.midLowPair ? "过牌控制底池：下注后跟注的大多是更好的牌。"
+      : "弱牌没必要投入筹码，直接过牌放弃或看免费牌。");
   if (u !== w && !(bet(u) && bet(w))) {
-    const y = u === "FOLD" ? (need !== null && eq >= need ? `fold 放弃了一个你有 ${eq}% 胜率的底池。` : "")
-      : u === "CALL" ? (need !== null && eq < need ? `call 需要 ${need}% 胜率，而你只有 ${eq}%。` : "按赔率 call 没问题，但 raise 收益更高。")
-      : bet(u) ? (eq >= 60 ? "在这里 bet 会让更弱的牌 fold。" : eq < 35 ? "更好的牌会 call，更弱的牌会 fold。" : "跟注的绝大多数是更好的牌。")
-      : bet(w) ? (eq >= 60 ? "check 让更弱的牌免费看牌。" : "check 放弃了 bet 通常能拿下的底池。") : "";
+    const y = u === "FOLD" ? (t.strongMade || t.topPair || (draw && !river) ? "这里弃牌偏紧，浪费了本可以防守或发展的牌力。" : "")
+      : u === "CALL" ? (t.strongMade ? "跟注没大问题，但加注通常能从更弱的牌拿到更多价值。"
+        : w === "FOLD" ? "面对这个下注尺度，跟注很容易在后续继续失血。" : "这手牌更适合主动加注施压。")
+      : bet(u) ? (t.strongMade ? "这里下注/加注容易逼走对手的弱牌，慢打往往更赚。"
+        : t.midLowPair ? "下注容易把底池做大，跟注下来的大多是比你强的牌。" : "这手牌缺乏足够的牌力或阻断效果来投入筹码。")
+      : bet(w) ? (t.strongMade || t.topPair ? "过牌错失了向更弱牌收取价值的机会。" : "过牌放弃了用下注直接拿下底池的机会。") : "";
     if (y) out.yours = `<em>你的动作：</em>${y}`;
   }
   return out;
 }
-// why perfect play does what it does, from your hand, your chance to win against their range, and the price
+// Practical, table-usable reasoning from hand category, pot odds, draw outs, and action line
 // (shared by full hands and the After the flop drill)
 function whyFromEq({ words, eq, w, call, pot, river }) {
-  const draw = /draw|听牌/.test(words) && !river;
-  const vs = call > 0 ? "对抗这种下注 range" : "对抗对手当前可能的 range";
-  const win = eq === null ? "" : `你${vs}的胜率约 ${eq}%`, Win = win;
+  const t = handTier(words), draw = t.hasDraw && !river;
+  const outsHint = river ? "" : t.hasFlushDraw && t.hasOESD ? "（双抽约 15 个 outs，2/4 法则下发展潜力极大）"
+    : t.hasFlushDraw ? "（同花听牌约 9 个 outs，下一张约 18%~20%，到河牌约 36%）"
+    : t.hasOESD ? "（两头顺约 8 个 outs，下一张约 16%，到河牌约 32%）"
+    : t.hasGutshot ? "（卡顺只有约 4 个 outs，下一张仅约 8%，需要好赔率或隐含赔率）" : "";
   let r = `你持有${words}。`;
-  if (eq === null) return { text: r, words, eq };
-  // "you win X%" is the chance if all the cards came out now with no more betting; before the river,
-  // the bets still to come explain why perfect play sometimes folds a hand that wins often enough, or calls one that doesn't
+  if (river) {
+    if (call > 0) {
+      const need = Math.round(call / (pot + call) * 100);
+      const betSize = pot > call ? call / (pot - call) : 0;
+      const sizeNote = betSize >= 0.9 ? "重注" : betSize >= 0.55 ? "中等偏大下注" : "小注";
+      if (w === "FOLD") {
+        r += `河牌面对${sizeNote}（底池赔率约需 ${need}%）。你的牌力在对手的价值范围面前处于劣势，抓诈唬收益不够：直接 fold。`;
+      } else if (w === "CALL") {
+        if (t.strongMade) r += `河牌面对${sizeNote}（约需 ${need}%）。成牌很强，这里选择 call 抓住对手的诈唬和较弱价值牌。`;
+        else r += `河牌面对${sizeNote}（底池赔率约需 ${need}%）。这手牌有一定摊牌价值，结合下注尺度适合作为抓诈唬牌 call。`;
+      } else {
+        if (t.strongMade) r += `河牌已定型，你的成牌极强，直接 raise 打价值，争取让对手更弱的成牌支付。`;
+        else r += `河牌没有摊牌价值，这里选择 raise 纯诈唬，利用阻断效果和下注压力逼退对手更好的中等牌。`;
+      }
+    } else if (w === "BET" || w === "RAISE") {
+      if (t.strongMade) r += `河牌你的成牌明显领先，打价值 bet，争取让对手的顶对、两对或较弱成牌跟注支付。`;
+      else if (t.topPair) r += `河牌顶对可以打薄价值 bet，瞄准对手范围里更弱的对子或抓诈唬牌。`;
+      else if (t.midLowPair) r += `河牌中等对子打薄价值 bet，希望拿到对手更弱对子的跟注。`;
+      else r += `河牌已经没有摊牌价值，这里 bet 作为纯诈唬，目标是逼退对手更好的中等成牌。`;
+    } else {
+      if (t.strongMade) r += `河牌强成牌选择 check 慢打，保护过牌范围并诱捕对手诈唬。`;
+      else if (t.topPair || t.midLowPair) r += `河牌这手牌有一定摊牌价值，主动 bet 后跟注的大多是更好的牌，直接 check 摊牌。`;
+      else r += `河牌牌力较弱，主动 bet 很难打走对手更好的牌，直接 check 放弃。`;
+    }
+    return { text: r, words, eq };
+  }
   if (call > 0) {
     const need = Math.round(call / (pot + call) * 100);
-    r += w === "FOLD"
-      ? (eq < need ? `call 需要 ${need}%，而${win}。因此 fold。`
-        : river ? `call 需要 ${need}%，${win}：非常接近，完美策略选择 fold。`
-        : `假设不再下注，${Win}，高于 call 所需的 ${need}%。但后续街道还会有下注，这手牌在大底池里经常输掉：完美策略选择 fold。`)
-      : w === "CALL"
-      ? (eq >= need ? `call 需要 ${need}%，${win}。因此 call。`
-        : river ? `call 需要 ${need}%，${win}：非常接近，完美策略选择 call。`
-        : `当前${win}，低于 call 所需的 ${need}%，但后续牌张有机会提升并赢更多：完美策略选择 call。`)
-      : eq >= 60 ? `${Win}：领先时 raise 把更多筹码打进底池。`
-      : `这里 raise 作为诈唬：如果被 call ${win}，但可以迫使更好的牌 fold${draw ? "，且听牌仍有机会击中" : ""}。`;
+    const betSize = pot > call ? call / (pot - call) : 0;
+    const sizeNote = betSize >= 0.9 ? "重注" : betSize >= 0.55 ? "中等偏大下注" : "小注";
+    if (w === "FOLD") {
+      r += `面对${sizeNote}（粗算需要约 ${need}% 赢率才能回本）。`;
+      if (t.hasGutshot) r += `弱听牌${outsHint}，直接赔率明显不够，且后续还有下注压力：适合直接 fold。`;
+      else if (t.midLowPair || t.overcards) r += `牌力处于边缘，打到大底池常被对手的更强成牌压制；无需硬守每手边缘牌，稳健 fold。`;
+      else r += `既没有足够摊牌价值，也没有强听牌发展空间，继续投入筹码长期亏损：直接 fold。`;
+    } else if (w === "CALL") {
+      r += `面对${sizeNote}（底池赔率约需 ${need}%）。`;
+      if (draw && !river) r += `作为听牌${outsHint}，结合隐含赔率和直接赢池的可能，call 看下一张牌很划算。`;
+      else if (t.strongMade) r += `成牌足够强，这里选择 call 慢打，保留对手范围里的诈唬和更弱成牌。`;
+      else if (t.topPair) r += `顶对是很好的防守牌力，在面对这个尺度时适合 call 抓诈唬并控制底池。`;
+      else if (t.midLowPair) r += `虽然不是强成牌，但面对合理尺度可以作为抓诈唬牌偶尔防守，避免被对手轻易偷池。`;
+      else r += `当前底池赔率尚可，这手牌在你的防守范围内适合跟注继续。`;
+    } else {
+      if (t.strongMade) r += `你已经拥有很强的成牌，面对下注直接 raise 做大底池，向对手的顶对和听牌拿价值。`;
+      else if (draw && !river) r += `带听牌 raise 属于半诈唬${outsHint}：对手弃牌你直接赢下底池，被跟注也仍有机会击中大牌。`;
+      else r += `这里 raise 偏重诈唬：利用对手范围偏弱或牌面压力，争取直接逼退对手更好的中等牌。`;
+    }
   } else {
-    r += w === "BET" || w === "RAISE"
-      ? (eq >= 60 ? `${Win}：bet 让更弱的牌支付。`
-        : draw ? `带听牌 bet：可以直接赢下底池，被 call 也能继续中牌（${win}）。`
-        : eq >= 35 ? `中等牌力（${win}）：bet 能让一些弱牌 call，也能让部分强牌 fold。`
-        : `这里 bet 作为诈唬：若摊牌${win}，因此希望更好的牌 fold。`)
-      : eq >= 65 ? `强牌（${win}），但完美策略选择 check 以留下对手较弱的牌。`
-      : eq >= 35 ? `中等牌力（${win}）：check 控制底池，bet 后跟注的主要是更强的牌。`
-      : `弱牌（${win}），bet 几乎无法逼走更好的牌：check。`;
+    if (w === "BET" || w === "RAISE") {
+      if (t.strongMade) r += `你的成牌明显领先，主动 bet 让对手的弱对子、顶对和听牌支付，尽快做大底池。`;
+      else if (t.topPair) r += `顶对适合主动 bet 拿价值，同时让对手的高牌和听牌付出代价看下一张。`;
+      else if (draw && !river) r += `带听牌主动 bet 是经典的半诈唬${outsHint}：既可以直接收池，被跟注也有机会中牌反超。`;
+      else if (t.midLowPair) r += `中等牌力 bet 可以做保护性下注，拒绝对手高牌免费反超，偶尔也能收到更弱对子的跟注。`;
+      else r += `这手牌摊牌价值不高，这里 bet 作为诈唬，目标是让对手比你稍好一点的高牌或弱牌弃牌。`;
+    } else {
+      if (t.strongMade) r += `强成牌选择 check 可以保护自己的过牌范围，防止被对手趁虚偷池，也能诱捕对手诈唬。`;
+      else if (t.topPair || t.midLowPair) r += `中等成牌优先 check 控制底池：一旦主动 bet，跟注下来的大多数是比你更强的牌，容易赢小输大。`;
+      else r += `牌力较弱且没有好听牌，主动 bet 很难打走更好的牌：check 控制成本，能看免费牌就看。`;
+    }
   }
   return { text: r, words, eq };
 }

@@ -104,18 +104,37 @@ h1,h2,h3{margin:0}
 .cond{font-family:"Barlow Condensed","Barlow",system-ui,sans-serif;font-weight:700}
 [hidden]{display:none!important}
 .seg button{font-size:15px}
-.quickdrills{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.qdrill{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
-.qdrill .qicon{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:18px;flex:none}
-.qdrill b{display:block;font-size:15px}
-.qdrill small{color:var(--muted);font-size:13px;line-height:1.25}
-.qdrill .go{margin-inline-start:auto;font-weight:700;color:var(--muted);font-size:18px;flex:none}
-.qdrill:hover{border-color:var(--ink)}
-@media (max-width:420px){.quickdrills{grid-template-columns:1fr}}
+.quickdrills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 18px;align-items:stretch}
+.qdrill{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;width:100%;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 18px 16px;box-shadow:0 1px 3px rgba(20,30,50,.05),0 6px 18px rgba(20,30,50,.04);transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease}
+.qdrill:hover{border-color:color-mix(in srgb,var(--q-tint,var(--accent)) 55%,var(--line));box-shadow:0 4px 16px rgba(20,30,50,.09);transform:translateY(-2px)}
+.qdrill:active{transform:translateY(0) scale(.985)}
+.qdrill .qicon{width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--q-tint,var(--accent)) 14%,transparent);color:var(--q-tint,var(--accent));display:grid;place-items:center;flex:none;transition:transform .16s ease,background .16s ease}
+.qdrill:hover .qicon{background:color-mix(in srgb,var(--q-tint,var(--accent)) 22%,transparent);transform:scale(1.04)}
+.qdrill .qicon svg{width:22px;height:22px}
+#quickWeak{--q-tint:#d98a12}
+#quickPre{--q-tint:var(--raise)}
+#quickPost{--q-tint:var(--call)}
+:root[data-theme="dark"] #quickWeak{--q-tint:#f0b946}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #quickWeak{--q-tint:#f0b946}}
+.qdrill .qtext{flex:1;min-width:0;width:100%}
+.qdrill b{display:block;font-size:17px;font-weight:700;line-height:1.3;letter-spacing:-.1px}
+.qdrill small{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:4px;overflow-wrap:anywhere}
+.qdrill .go{position:absolute;top:18px;inset-inline-end:16px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:var(--muted);background:var(--surface2);font-size:16px;line-height:1;transition:transform .16s ease,background .16s ease,color .16s ease}
+.qdrill:hover .go{background:color-mix(in srgb,var(--q-tint,var(--accent)) 14%,transparent);color:var(--q-tint,var(--ink));transform:translateX(2px)}
+@media (max-width:640px){
+  .quickdrills{grid-template-columns:1fr;gap:10px;margin:8px 0 14px}
+  .qdrill{flex-direction:row;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;min-height:68px}
+  .qdrill:hover{transform:none}
+  .qdrill .qicon{width:40px;height:40px;border-radius:11px}
+  .qdrill .qicon svg{width:20px;height:20px}
+  .qdrill b{font-size:16px}
+  .qdrill small{font-size:13px;margin-top:2px}
+  .qdrill .go{position:static;margin-inline-start:auto;flex:none;width:26px;height:26px}
+}
 .synccard{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:6px 0 14px}
 .synccard>div:first-child{flex:1 1 220px;min-width:0}.synccard b{display:block}.synccard small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
 .acct{position:relative;flex:none}#acctBtn{overflow:hidden;padding:0;position:relative}#acctBtn img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-#acctBtn .ini{font-size:17px;font-weight:700}#acctBtn.in::after{content:"";position:absolute;inset-inline-end:1px;bottom:1px;width:10px;height:10px;border-radius:50%;background:var(--good);border:2px solid var(--bg)}
+#acctBtn .ini{font-size:13.5px;font-weight:700;line-height:1;letter-spacing:-.5px}#acctBtn.in::after{content:"";position:absolute;inset-inline-end:1px;bottom:1px;width:10px;height:10px;border-radius:50%;background:var(--good);border:2px solid var(--bg)}
 .acctmenu{position:absolute;inset-inline-end:0;top:calc(100% + 8px);z-index:20;width:min(290px,calc(100vw - 20px));background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .acctmenu b{display:block}.acctmenu small{display:block;color:var(--muted);font-size:14px;margin-top:2px;overflow-wrap:anywhere}.acctmenu .primary{margin:10px 0 0;width:100%}.acctmenu .syncbtns{margin-top:10px;flex-wrap:wrap}.acctmenu .syncerr{color:var(--bad)}
 .synccard .primary{margin:0;width:auto;padding:10px 16px}.synccard .syncerr{flex-basis:100%;color:var(--bad,#c0392b)}.syncbtns{display:flex;gap:8px}
@@ -199,6 +218,9 @@ body.listening main{padding-bottom:84px}
 .card .cr{font-size:32px;font-family:"Barlow",system-ui,sans-serif}   /* Barlow's Q has a clear tail; the condensed one reads as 0 */.card .cs{font-size:22px;margin-top:1px}
 .card.sp{color:var(--s-sp)}.card.he{color:var(--s-he)}.card.di{color:var(--s-di)}.card.cl{color:var(--s-cl)}
 .situation{text-align:center;font-weight:700;font-size:19px;margin:6px 0 0}
+.riv-sit{text-align:start;font-weight:400;margin:6px 0 0}
+.riv-hist{font-size:14.5px;line-height:1.55;color:var(--muted);margin-bottom:4px}
+.riv-now{font-size:17px;font-weight:700;line-height:1.4;color:var(--ink)}
 .review{display:block;width:max-content;margin:0 auto 4px;font-size:13px;font-weight:700;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:1px 10px}
 .tip{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-top:10px;font-size:15.5px}
 .tip p{margin:2px 0}
@@ -302,15 +324,30 @@ body.listening main{padding-bottom:84px}
 .suggest .sbtns .primary,.suggest .sbtns .ghost{margin:0}
 .suggest a{display:inline-block;margin-top:8px;color:var(--ink);font-weight:700}
 /* the two numbers that matter, big */
+.picker-more{text-align:center;margin:6px 0 12px}
+#pathAllDrills{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:14px;font-weight:600;text-decoration:none;transition:border-color .15s ease,color .15s ease,background .15s ease}
+#pathAllDrills:hover{border-color:var(--ink);color:var(--ink)}
+#pathAllDrills svg{width:15px;height:15px;transition:transform .2s ease}
+#pathAllDrills[aria-expanded="true"]{border-color:var(--ink);color:var(--ink);background:var(--surface2)}
+#pathAllDrills[aria-expanded="true"] svg{transform:rotate(180deg)}
 .kstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
 .kstats:empty{display:none}
 .kstat{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}
-.kstat b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:34px;line-height:1.05;color:var(--ink)}
-.kstat small{display:block;color:var(--muted);font-size:13.5px;line-height:1.3;margin-top:2px}
+.kstat b{display:block;font-family:inherit;font-size:24px;font-weight:700;line-height:1.15;color:var(--ink)}
+.kstat small{display:block;color:var(--muted);font-size:13px;line-height:1.35;margin-top:2px}
 .kstat.good b{color:var(--good)}.kstat.close b{color:var(--close)}.kstat.bad b{color:var(--bad)}
 .kstat.good{border-color:color-mix(in srgb,var(--good) 45%,var(--line))}.kstat.bad{border-color:color-mix(in srgb,var(--bad) 45%,var(--line))}.kstat.close{border-color:color-mix(in srgb,var(--close) 45%,var(--line))}
 /* learn */
-.sitefoot{text-align:center;color:var(--muted);font-size:14px;margin:18px 14px 0}.sitefoot a{color:var(--muted)}
+.sitefoot{max-width:780px;margin:28px auto 0;padding:18px 16px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;text-align:center;color:var(--muted);font-size:13.5px}
+.sitefoot a{color:var(--muted);text-decoration:none;padding:4px 8px;border-radius:8px;transition:color .15s ease,background .15s ease}
+.sitefoot a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.sitefoot-meta{margin-top:8px;padding-top:0;border-top:0;flex-direction:column;align-items:center;gap:6px}
+.sitefoot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 8px}
+.sitefoot small{display:block;margin-top:0;color:var(--muted);font-size:12.5px;opacity:.85;line-height:1.5}
+@media (max-width:640px){
+  .sitefoot{margin-top:24px;padding:16px 12px 0;gap:2px 4px;font-size:13px}
+  .sitefoot a{padding:5px 8px}
+}
 .lessons{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .lessons a{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .lessons a:hover{border-color:var(--ink)}
@@ -395,24 +432,26 @@ body.listening main{padding-bottom:84px}
 .postgrid .cell.out{text-shadow:none;color:var(--fold-cell-ink)}
 .act:active{transform:translateY(1px)}
 
-/* result */
-.result{scroll-margin:72px 0 84px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px;box-shadow:var(--shadow)}
+/* result: unified font family and 3-tier size scale (20/24px heading, 15px body, 13px meta) */
+.result{scroll-margin:72px 0 84px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px;box-shadow:var(--shadow);font-size:14.5px;line-height:1.5}
 .vrow{display:flex;align-items:center;gap:12px}
-.vicon{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:800;color:var(--on-color);flex:none}
+.vicon{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:700;color:var(--on-color);flex:none}
 .good .vicon{background:var(--good)}.bad .vicon{background:var(--bad)}.close .vicon{background:var(--close)}
-.vrow b{display:block;font-size:21px;line-height:1.1}
+.vrow b{display:block;font-size:20px;font-weight:700;line-height:1.2}
 .good .vrow b{color:var(--good)}.bad .vrow b{color:var(--bad)}.close .vrow b{color:var(--close)}
-.vrow small{color:var(--muted);font-size:15px}
-.reason{margin:10px 0 0}
-.strat{margin-top:12px;display:grid;gap:7px}
-.srow{display:grid;grid-template-columns:minmax(62px,96px) 1fr minmax(78px,auto);align-items:center;gap:8px;font-size:15px;font-weight:600}
-.sbar{height:12px;background:var(--fold-cell);border-radius:999px;overflow:hidden}
+.vrow small{color:var(--muted);font-size:13px;line-height:1.35}
+.reason{margin:12px 0 0;font-size:14.5px;line-height:1.55;color:var(--ink)}
+#reason .spotwhy{display:block;margin-top:6px;color:var(--muted);font-size:14.5px;line-height:1.5}
+#reason .retry-note{display:block;margin-top:6px;color:var(--muted);font-size:13px;line-height:1.4}
+.strat{margin-top:12px;display:grid;gap:8px}
+.srow{display:grid;grid-template-columns:minmax(62px,96px) 1fr minmax(56px,auto);align-items:center;gap:8px;font-size:15px;font-weight:600}
+.sbar{height:10px;background:var(--fold-cell);border-radius:999px;overflow:hidden}
 .sbar i{display:block;height:100%;border-radius:999px}
-.srow em{font-style:normal;color:var(--muted);font-size:14px;text-align:end}
-.srow.you span{font-weight:800}
-.srow.you span::after{content:" ▸ 你";color:var(--muted);font-weight:500;font-size:12px;white-space:nowrap}
-.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:15px;padding:8px 0 0}
-.next{display:block;width:100%;border:0;border-radius:14px;padding:14px;margin-top:12px;font-weight:700;font-size:18px;background:var(--ink);color:var(--bg)}
+.srow em{font-style:normal;color:var(--muted);font-size:13px;font-weight:500;text-align:end;font-variant-numeric:tabular-nums}
+.srow.you span{font-weight:700}
+.srow.you span::after{content:" · 你";color:var(--muted);font-weight:500;font-size:13px;white-space:nowrap}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:13px;padding:8px 0 0}
+.next{display:block;width:100%;border:0;border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:700;font-size:15px;background:var(--ink);color:var(--bg)}
 .hint{color:var(--muted);font-size:13px;text-align:center;margin-top:8px}
 .noraise{display:block;color:var(--ink);margin-bottom:4px}
 .how{margin-top:8px;font-weight:500}
@@ -523,7 +562,7 @@ dialog::backdrop{background:rgba(10,14,22,.6)}
   .view[data-view="train"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;align-items:start}
   .view[data-view="train"]>*{grid-column:1}
   .view[data-view="train"]>#picker,.view[data-view="train"]>#drillBar,.view[data-view="train"]>#filter{grid-column:1/-1}
-  #picker{max-width:640px;margin:0 auto;width:100%}
+  #picker{max-width:780px;margin:28px auto 8px;width:100%}
   .view[data-view="train"]>#table{grid-row:4/span 5}
   .view[data-view="train"]>#reviewTag{grid-column:2;grid-row:4;margin:24px 0 0}
   .view[data-view="train"]>#situation{grid-column:2;grid-row:5;text-align:start;margin-top:24px}
@@ -554,11 +593,12 @@ dialog::backdrop{background:rgba(10,14,22,.6)}
 <main>
   <section class="view" data-view="train">
     <div id="picker">
-      <div class="pathcard" id="pathCard"></div>
       <div class="quickdrills" id="quickDrills">
-        <button class="qdrill" id="quickPre"><span class="qicon">♠</span><span><b>翻前练习</b><small>混合 open / vs raise / vs 3-bet</small></span><span class="go">›</span></button>
-        <button class="qdrill" id="quickPost"><span class="qicon">♣</span><span><b>翻后练习</b><small>Solver 翻后全部题型</small></span><span class="go">›</span></button>
+        <button class="qdrill" id="quickWeak"><span class="qicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13H12l-1 9 8.5-11H12l1-9z"/></svg></span><span class="qtext"><b>弱点特训</b><small>按比例混抽薄弱专题</small></span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
+        <button class="qdrill" id="quickPre"><span class="qicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5C9.2 6.8 4.5 10 4.5 14a4.2 4.2 0 0 0 6.5 3.5c-.2 1.8-.9 3-1.8 4h5.6c-.9-1-1.6-2.2-1.8-4A4.2 4.2 0 0 0 19.5 14c0-4-4.7-7.2-7.5-11.5z"/></svg></span><span class="qtext"><b>翻前练习</b><small>open / vs raise / 3-bet</small></span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
+        <button class="qdrill" id="quickPost"><span class="qicon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4"/><circle cx="7.6" cy="13.5" r="4"/><circle cx="16.4" cy="13.5" r="4"/><path d="M11 14h2l1.2 7.5H9.8L11 14z"/></svg></span><span class="qtext"><b>翻后练习</b><small>Solver 翻后全部题型</small></span><span class="go" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span></button>
       </div>
+      <div class="picker-more"><button class="linkbtn" id="pathAllDrills" aria-expanded="false">全部练习 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
       <div id="drillList"></div>
     </div>
     <div class="drillbar" id="drillBar"><button class="back" id="drillBack">‹ 路线</button><b id="drillName"></b><button class="chip" id="optsBtn" aria-expanded="false" aria-controls="filter">选项</button></div>
@@ -691,9 +731,9 @@ dialog::backdrop{background:rgba(10,14,22,.6)}
     <button class="ghost" id="resetBtn">重置进度</button>
   </section>
 </main>
-<nav class="sitefoot" aria-label="扑克指南"><a href="texas-holdem-rules/">德州扑克规则</a> &middot; <a href="preflop-charts/">Preflop 图表</a> &middot; <a href="3-bet-chart/">3-bet 图表</a> &middot; <a href="push-fold-chart/">Push/fold 图表</a> &middot; <a href="pot-odds-chart/">Pot odds 表</a> &middot; <a href="poker-outs/">Outs 表</a> &middot; <a href="rule-of-2-and-4/">4-2 法则</a> &middot; <a href="hand-rankings/">牌型大小</a> &middot; <a href="poker-positions/">位置</a> &middot; <a href="poker-quiz/">扑克测验</a> &middot; <a href="glossary/">术语表</a> &middot; <a href="learn-poker/">学习扑克</a> &middot; <a href="about/">关于</a></nav>
-<p class="sitefoot"><a href="videos/">视频课程</a> &middot; <a href="https://www.youtube.com/@RangeLabPoker" target="_blank" rel="noopener">YouTube 频道</a> &middot; <a href="https://github.com/RazHadas/rangelab" target="_blank" rel="noopener">GitHub 源码</a><br>
-  <small>免费开源（MIT）。无广告、无强制账号、无真钱：一个帮助大家学习的兴趣项目。</small></p>
+<nav class="sitefoot" aria-label="扑克指南"><a href="texas-holdem-rules/">德州扑克规则</a><a href="preflop-charts/">Preflop 图表</a><a href="3-bet-chart/">3-bet 图表</a><a href="push-fold-chart/">Push/fold 图表</a><a href="pot-odds-chart/">Pot odds 表</a><a href="poker-outs/">Outs 表</a><a href="rule-of-2-and-4/">4-2 法则</a><a href="hand-rankings/">牌型大小</a><a href="poker-positions/">位置</a><a href="poker-quiz/">扑克测验</a><a href="glossary/">术语表</a><a href="learn-poker/">学习扑克</a><a href="about/">关于</a></nav>
+<div class="sitefoot sitefoot-meta"><div class="sitefoot-links"><a href="videos/">视频课程</a><a href="https://www.youtube.com/@RangeLabPoker" target="_blank" rel="noopener">YouTube 频道</a><a href="https://github.com/RazHadas/rangelab" target="_blank" rel="noopener">GitHub 源码</a></div>
+  <small>免费开源（MIT）。无广告、无强制账号、无真钱：一个帮助大家学习的兴趣项目。</small></div>
 <div id="listenBar" role="region" aria-label="课程音频" hidden>
   <button class="iconbtn" id="lsPrev" type="button" aria-label="上一段">⏮</button>
   <button class="iconbtn" id="lsPlay" type="button" aria-label="暂停">⏸</button>

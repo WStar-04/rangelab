@@ -297,17 +297,25 @@ $("#startBtn").onclick = () => $("#welcome").close();
 $("#welcome").addEventListener("close", () => { S.welcomed = true; save(); }); // also when closed with Esc
 
 // ===== Trainer =====
-let spot = null, answered = false, handNo = 0, session = { n: 0, c: 0 };
+let spot = null, answered = false, handNo = 0, session = { d: "", n: 0, c: 0 };
+function syncDailySession() {
+  const d = dayStr();
+  if (!S.todayScore || S.todayScore.d !== d) S.todayScore = { d, n: 0, c: 0 };
+  session = S.todayScore;
+}
+syncDailySession();
 const reviewQ = [];
 const isVs = () => S.mode === "vs" || S.mode === "vs3" || S.mode === "vs4";
-const TIPK = { rfi: ["tips", "tipCount"], vs: ["vsTips", "vsTipCount"], pf: ["pfTips", "pfTipCount"], vs3: ["vsTips", "vsTipCount"], vs4: ["vsTips", "vsTipCount"], post: ["postTips", "postTipCount"], hand: ["postTips", "postTipCount"] };
+const TIPK = { rfi: ["tips", "tipCount"], vs: ["vsTips", "vsTipCount"], pf: ["pfTips", "pfTipCount"], vs3: ["vsTips", "vsTipCount"], vs4: ["vsTips", "vsTipCount"], sqz: ["vsTips", "vsTipCount"], post: ["postTips", "postTipCount"], hand: ["postTips", "postTipCount"] };
 const tipsOn = () => S[TIPK[S.mode][0]];
 function renderTop() {
+  syncDailySession();
   $("#scorePill").innerHTML = session.n ? `<b>${session.c}</b>/${session.n} 正确` : "0 手";
   $("#tipsBtn").setAttribute("aria-pressed", tipsOn());
-  const dName = ((window.DRILLS || []).find(d => d.id === S.mode) || { name: "" }).name;   // DRILLS is defined later in the script
-  $("#drillName").textContent = S.drill === "pre" ? `翻前练习 · ${dName}` : dName;
-  const pathLabel = window.PATH_READY && S.drill !== "pre" ? pathDrillLabel() : "";   // path.js, later in the script
+  const list = window.DRILLS || [];
+  const dName = (list.find(d => d.id === S.drill && S.drill !== "pre" && S.drill !== "weak") || list.find(d => d.id === S.mode) || { name: "" }).name;   // DRILLS is defined later in the script
+  $("#drillName").textContent = S.drill === "pre" ? `翻前练习 · ${dName}` : S.drill === "weak" ? `弱点特训 · ${dName}` : dName;
+  const pathLabel = window.PATH_READY && S.drill !== "pre" && S.drill !== "weak" ? pathDrillLabel() : "";   // path.js, later in the script
   if (pathLabel) $("#drillName").textContent = pathLabel;
   const chip = (group, val, label, on) => `<button class="chip ${on ? "on" : ""}" data-g="${group}" data-p="${val}" aria-pressed="${on}">${label}</button>`;
   let h = `<span>练习：</span>`;
@@ -316,12 +324,15 @@ function renderTop() {
     const spots = FH && FH.index ? [...new Set(FH.index.map(x => x.s))].filter(sp => !/_LR?$/.test(sp)) : [];
     h += spots.map(sp => chip("handSpots", sp, (POST_SPOTS[sp] || { name: sp }).name, S.handSpots.includes(sp))).join("");
   } else if (S.mode === "post") {
+    const sts = Array.isArray(S.postStreets) && S.postStreets.length ? S.postStreets : ["flop", "river"];
+    h += chip("postStreets", "flop", "Flop", sts.includes("flop")) + chip("postStreets", "river", "River", sts.includes("river"));
     h += POST_KINDS_PRESENT.map(k => chip("postKinds", k, KIND_NAME[k], S.postKinds.includes(k))).join("");
     if (POST_SPOTS_PRESENT.length > 1) h += POST_SPOTS_PRESENT.map(sp => chip("postSpots", sp, (POST_SPOTS[sp] || { name: sp }).name, S.postSpots.includes(sp))).join("");
   } else if (S.mode === "pf") {
     h += chip("pfRoles", "push", "SB all-in", S.pfRoles.includes("push")) + chip("pfRoles", "call", "BB call", S.pfRoles.includes("call"));
     h += PF_STACKS.map(x => chip("pfStacks", x, x + "bb", S.pfStacks.includes(x))).join("");
-  } else if (S.mode === "vs3") h += reIds().map(id => chip("vs3Spots", id, spotLabel(id), S.vs3Spots.includes(id))).join("");
+  } else if (S.mode === "sqz") h += sqzIds().map(id => chip("sqzSpots", id, sqzLabel(id), (S.sqzSpots || sqzIds()).includes(id))).join("");
+  else if (S.mode === "vs3") h += reIds().map(id => chip("vs3Spots", id, spotLabel(id), S.vs3Spots.includes(id))).join("");
   else if (S.mode === "vs4") h += re4Ids().map(id => chip("vs4Spots", id, spotLabel(id), S.vs4Spots.includes(id))).join("");
   else if (isVs()) h += openIds().map(id => chip("vsSpots", id, spotLabel(id), S.vsSpots.includes(id))).join("");
   else h += POSITIONS.map(p => chip("positions", p, p, S.positions.includes(p))).join("");
@@ -333,6 +344,7 @@ $("#filter").addEventListener("click", e => {
   const b = e.target.closest("[data-g]"); if (!b) return;
   if (b.dataset.g === "rake") { setRake(b.dataset.p); renderTop(); nextSpot(); return; }
   const key = b.dataset.g, p = key === "pfStacks" ? +b.dataset.p : b.dataset.p;
+  if (!Array.isArray(S[key])) S[key] = key === "sqzSpots" ? sqzIds() : key === "postStreets" ? ["flop", "river"] : [];
   if (S[key].includes(p)) { if (S[key].length > 1) S[key] = S[key].filter(x => x !== p); } else S[key].push(p);
   save(); renderTop();
 });
@@ -352,8 +364,29 @@ function dealerHTML(slot) {
   const d = slot === SLOTS[0] ? [28, 72] : lerp(slot, CENTER, 0.3), dx = slot === SLOTS[0] ? 0 : slot[0] < 50 ? 6 : -6, dy = slot === SLOTS[0] ? 0 : -5;
   return `<div class="dealer" style="left:${d[0] + dx}%;top:${d[1] + dy}%">D</div>`;
 }
+const postNodeOf = sp => sp.river ? sp.node : POST[sp.flop].n[sp.path];
+const postPotStackOf = sp => sp.river ? { pot: sp.pot, stack: sp.stack } : { pot: POST[sp.flop].pot, stack: POST[sp.flop].stack };
 function renderTable() {
-  if (spot.post) { $("#table").innerHTML = postTableHTML(POST[spot.flop], spot.path, spot.combo); return; }
+  if (spot.post) { $("#table").innerHTML = postTableHTML(POST[spot.flop], spot.path, spot.combo, spot); return; }
+  if (spot.sqz) {
+    const sp = SQZ[spot.sqz], hi = SEATS.indexOf(sp.hero);
+    let html = `<div class="oval"></div>`, pot = 0;
+    SEATS.forEach((s, i) => {
+      const slot = SLOTS[(i - hi + 6) % 6];
+      const isHero = i === hi, isOp = s === sp.opener, isCall = s === sp.caller;
+      const out = !isHero && !isOp && !isCall;
+      const state = isHero ? "hero" : isOp ? "opener" : isCall ? "" : "folded";
+      const label = isHero ? "你" : isOp ? "raise" : isCall ? "call" : "fold";
+      html += `<div class="seat ${state}" style="left:${slot[0]}%;top:${slot[1]}%"><div class="disc"><b>${s}</b><small>100bb</small></div><span class="st">${label}</span></div>`;
+      let bet = isOp || isCall ? sp.openTo : s === "SB" ? 0.5 : s === "BB" ? 1 : 0;
+      if (bet) { pot += bet; const p = chipPos(slot); html += `<div class="bet ${isOp ? "raise" : ""}" style="left:${p[0]}%;top:${p[1]}%"><i></i>${bet}</div>`; }
+      if (s === "BTN") html += dealerHTML(slot);
+    });
+    html += `<div class="pot">多人底池<b>${pot}bb</b></div>`;
+    html += `<div class="herocards" dir="ltr">${spot.cards.map(cardHTML).join("")}</div>`;
+    $("#table").innerHTML = html;
+    return;
+  }
   const hi = SEATS.indexOf(spot.pos), op = spot.vs ? VS[spot.vs].opener : spot.pf && spot.role === "call" ? "SB" : null;
   const stack = spot.pf ? spot.stack : 100;
   let html = `<div class="oval"></div>`, pot = 0;
@@ -381,7 +414,12 @@ function renderTip() {
   if (!tipsOn() || !spot || answered) { box.hidden = true; return; }
   box.hidden = false;
   if (spot.post) {
-    box.innerHTML = postTipHTML(POST[spot.flop], spot.path);
+    box.innerHTML = postTipHTML(POST[spot.flop], spot.path, spot);
+    return;
+  }
+  if (spot.sqz) {
+    const sp = SQZ[spot.sqz];
+    box.innerHTML = `<p><b>多人参考策略</b>：${sp.opener} open 到 ${sp.openTo}bb，${sp.caller} 跟注，轮到你在 ${sp.hero} 行动。</p><p>多人底池中弱非同花牌容易被压制；<b>Squeeze</b> 通常使用强价值牌和带阻断牌的同花 A，小口袋对/同花连牌更适合便宜跟注。</p>`;
     return;
   }
   let h = `<p><b>${spot.pos}</b>：${SEAT_TIP[spot.pos]}</p><p><b>${spot.key}</b>：${handWords(spot.key)}。</p>`;
@@ -398,12 +436,21 @@ function postOrder(acts) {
 function renderActions() {
   let h;
   if (spot.post) {
-    const f = POST[spot.flop], node = f.n[spot.path], lab = a => actLabel(a, f, spot.path, node.p), ord = postOrder(node.a);
+    const f = spot.river ? { pot: spot.pot, stack: spot.stack, spot: POST[spot.flop].spot } : POST[spot.flop];
+    const node = postNodeOf(spot), lab = a => actLabel(a, f, spot.path, node.p), ord = postOrder(node.a);
     h = ord.map(i => { const a = node.a[i], [name, sub, color] = lab(a);
       const cls = color === "--fold" ? "fold" : color === "--call" ? "call" : color === "--close" ? "small" : "raise";
       return `<button class="act ${cls}" data-a="${i}">${name}${sub ? `<small>${sub}</small>` : ""}</button>`; }).join("");
     $("#keysHint").textContent = "快捷键：" + ord.map((i, n) => `${n + 1} ${lab(node.a[i])[0]}`).join("，");
     $("#actions").className = "actions" + (node.a.length === 3 ? " three" : node.a.length >= 4 ? " four" : "");
+    $("#actions").innerHTML = h;
+    return;
+  }
+  if (spot.sqz) {
+    const sp = SQZ[spot.sqz];
+    h = `<button class="act fold" data-a="F">fold</button><button class="act call" data-a="C">call<small>再补 ${sp.cost}bb</small></button><button class="act raise" data-a="3">Squeeze<small>到 ${sp.sqzTo}bb</small></button>`;
+    $("#keysHint").textContent = "快捷键：F fold，C call，R Squeeze";
+    $("#actions").className = "actions three";
     $("#actions").innerHTML = h;
     return;
   }
@@ -447,6 +494,7 @@ function vsSpot(v) {
 }
 function makeSpot(mode) {
   if (mode === "post") return samplePost();
+  if (mode === "sqz") { const q = sampleSqz((S.sqzSpots && S.sqzSpots.length ? S.sqzSpots : sqzIds())); return { sqz: q.id, pos: SQZ[q.id].hero, key: q.key }; }
   if (mode === "vs") return vsSpot(sampleVs(S.vsSpots.filter(id => openIds().includes(id)).length ? S.vsSpots.filter(id => openIds().includes(id)) : openIds()));
   if (mode === "vs3") return vsSpot(sampleVs(S.vs3Spots.length ? S.vs3Spots : reIds()));
   if (mode === "vs4") return vsSpot(sampleVs(S.vs4Spots.length ? S.vs4Spots : re4Ids()));
@@ -458,8 +506,11 @@ function nextSpot() {
   handNo++;
   $("#chartToggle").hidden = false; $("#nextBtn").textContent = "下一手";
   if (S.drill === "pre") {
-    const pool = ["rfi", "vs", "vs3"].filter(drillAvailable);
+    const pool = ["rfi", "vs", "vs3", "sqz"].filter(drillAvailable);
     S.mode = pool[Math.floor(Math.random() * pool.length)] || "rfi";
+  } else if (S.drill === "weak") {
+    const st = window.PATH_READY ? pickWeightedWeakStage(S.path, pathStages(), Math.random) : null;
+    if (typeof applyWeakStage === "function") applyWeakStage(st);
   }
   if (S.mode === "hand") { handNew(); return; }
   if (tipsOn()) {
@@ -467,9 +518,16 @@ function nextSpot() {
     S[b]++; if (S[b] > TIP_HANDS) S[a] = false;
     save();
   }
-  const fits = q => S.mode === "post" ? q.post && q.path !== undefined && POST[q.flop] && S.postKinds.includes(nodeKind(q.path)) && S.postSpots.includes(POST_LIST[q.flop].s) : q.post ? false : S.mode === "vs" ? q.vs && !isRe(q.vs) && !isRe4(q.vs) && S.vsSpots.includes(q.vs) : S.mode === "vs3" ? q.vs && isRe(q.vs) && S.vs3Spots.includes(q.vs) : S.mode === "vs4" ? q.vs && isRe4(q.vs) && S.vs4Spots.includes(q.vs) : S.mode === "pf" ? q.pf && S.pfRoles.includes(q.role) && S.pfStacks.includes(q.stack) : !q.vs && !q.pf && S.positions.includes(q.pos);
+  const fits = q => S.mode === "post" ? q.post && !q.river && q.path !== undefined && POST[q.flop] && S.postKinds.includes(nodeKind(q.path)) && S.postSpots.includes(POST_LIST[q.flop].s) && (S.postStreets || ["flop", "river"]).includes("flop") : q.post ? false : S.mode === "vs" ? q.vs && !isRe(q.vs) && !isRe4(q.vs) && S.vsSpots.includes(q.vs) : S.mode === "vs3" ? q.vs && isRe(q.vs) && S.vs3Spots.includes(q.vs) : S.mode === "vs4" ? q.vs && isRe4(q.vs) && S.vs4Spots.includes(q.vs) : S.mode === "pf" ? q.pf && S.pfRoles.includes(q.role) && S.pfStacks.includes(q.stack) : !q.vs && !q.pf && S.positions.includes(q.pos);
   const di = reviewQ.findIndex(q => q.due <= handNo && fits(q));
   if (di >= 0) { const q = reviewQ.splice(di, 1)[0]; const sp = Object.assign({}, q); sp.cards = cardsForKey(sp.key); showSpot(sp, ""); return; }
+  if (S.mode === "post") {
+    const sts = Array.isArray(S.postStreets) && S.postStreets.length ? S.postStreets : ["flop", "river"];
+    if (sts.includes("river") && (!sts.includes("flop") || Math.random() < 0.35)) {
+      startRiverDrill();
+      return;
+    }
+  }
   const sp = makeSpot(S.mode);
   if (!sp) { spot = null; showPostLoading(); return; }
   if (sp.post) topUpPool(1);
@@ -479,11 +537,32 @@ function showSpot(sp, tag) {
   spot = sp; answered = false;
   renderTop(); renderTable();
   $("#reviewTag").hidden = !tag; $("#reviewTag").textContent = tag;
-  $("#situation").textContent = spot.post
-    ? (() => { const f = POST[spot.flop], t = narrate(f, spot.path, f.n[spot.path].p); return t ? t + " 轮到你了。" : "你第一个行动。"; })()
-    : spot.pf
-    ? (spot.role === "push" ? `你有 ${spot.stack}bb，前面全 fold 到你。` : `SB all-in 了 ${spot.stack}bb。`)
-    : spot.vs ? (isRe4(spot.vs) ? `${VS[spot.vs].opener} open 到 ${VS[spot.vs].openTo}bb。你 3-bet 到 ${VS[spot.vs].heroTo}bb。${VS[spot.vs].opener} 4-bet 到 ${VS[spot.vs].facing}bb。轮到你了。` : isRe(spot.vs) ? `你 open 到 ${VS[spot.vs].openTo}bb。${VS[spot.vs].opener} 3-bet 到 ${VS[spot.vs].facing}bb。轮到你了。` : `${VS[spot.vs].opener} open 到 2.5bb。轮到你了。`) : SEATS.indexOf(spot.pos) === 0 ? "你第一个行动，怎么做？" : "前面全 fold 到你。";
+  if (spot.post && spot.river) {
+    const rawF = POST[spot.flop];
+    const f = { pot: spot.pot, stack: spot.stack, spot: rawF.spot };
+    const rt = narrate(f, spot.path, spot.node.p);
+    const m = spotMeta(rawF);
+    const preLine = m.pre ? m.pre(rawF) : `${m.ip} vs ${m.oop}`;
+    const flopLine = spot.flopSummary.replace(/^Flop\s+/, "");
+    const riverLine = rt ? rt.replace(/。\s+/g, "，").replace(/。$/, "。") + "轮到你了。" : "你先行动。";
+    $("#situation").className = "situation riv-sit";
+    $("#situation").innerHTML = `<div class="riv-hist">${preLine}<br>Flop：${flopLine}<br>Turn：双方 check</div>`
+      + `<div class="riv-now">River：${riverLine}</div>`;
+  } else if (spot.post) {
+    const f = POST[spot.flop], m = spotMeta(f);
+    const preLine = m.pre ? m.pre(f) : `${m.ip} vs ${m.oop}`;
+    const t = narrate(f, spot.path, f.n[spot.path].p);
+    const flopNow = t ? t.replace(/。\s+/g, "，").replace(/。$/, "。") + "轮到你了。" : "你先行动。";
+    $("#situation").className = "situation riv-sit";
+    $("#situation").innerHTML = `<div class="riv-hist">${preLine}</div>`
+      + `<div class="riv-now">Flop：${flopNow}</div>`;
+  } else {
+    $("#situation").className = "situation";
+    $("#situation").textContent = spot.sqz ? `${SQZ[spot.sqz].opener} open 到 ${SQZ[spot.sqz].openTo}bb，${SQZ[spot.sqz].caller} call。多人底池轮到你了。`
+      : spot.pf
+      ? (spot.role === "push" ? `你有 ${spot.stack}bb，前面全 fold 到你。` : `SB all-in 了 ${spot.stack}bb。`)
+      : spot.vs ? (isRe4(spot.vs) ? `${VS[spot.vs].opener} open 到 ${VS[spot.vs].openTo}bb。你 3-bet 到 ${VS[spot.vs].heroTo}bb。${VS[spot.vs].opener} 4-bet 到 ${VS[spot.vs].facing}bb。轮到你了。` : isRe(spot.vs) ? `你 open 到 ${VS[spot.vs].openTo}bb。${VS[spot.vs].opener} 3-bet 到 ${VS[spot.vs].facing}bb。轮到你了。` : `${VS[spot.vs].opener} open 到 2.5bb。轮到你了。`) : SEATS.indexOf(spot.pos) === 0 ? "你第一个行动，怎么做？" : "前面全 fold 到你。";
+  }
   renderTip(); renderActions();
   $("#result").hidden = true; $("#actionsWrap").hidden = false;
 }
@@ -504,7 +583,13 @@ function answer(choice) {
   if (spot.post) { postAnswer(+choice); return; }
   const vs = spot.vs;
   let allowed, rows, best, reason, evText = "";
-  if (spot.pf) {
+  if (spot.sqz) {
+    const sp = SQZ[spot.sqz], a = sqzAction(spot.sqz, spot.key), fq = SQZ_FREQ[spot.sqz][spot.key];
+    allowed = a.split("");
+    rows = [["3", "Squeeze", "--raise", fq[0] / 100], ["C", "call", "--call", fq[1] / 100], ["F", "fold", "--fold", fq[2] / 100]];
+    best = allowed.map(x => ({ "3": "Squeeze", C: "call", F: "fold" })[x]).join(" 或 ");
+    reason = `<b>${spot.key}：</b>${handWhy(spot.key, fq)} <span class="spotwhy">多人参考策略：${sp.opener} open 到 ${sp.openTo}bb，${sp.caller} 跟注，轮到 ${sp.hero} 决定 Squeeze / call / fold。</span>`;
+  } else if (spot.pf) {
     const ev = pfEV(spot.role, spot.stack, spot.key), act = spot.role === "push" ? "all-in" : "call";
     allowed = Math.abs(ev) < PF_CLOSE ? ["A", "F"] : ev > 0 ? ["A"] : ["F"];
     const on = ev > 0 ? 1 : 0, mix = allowed.length > 1;
@@ -532,10 +617,7 @@ function answer(choice) {
     rows = [["R", "raise", "--raise", fq[0] / 100]].concat(limpsFrom(spot.pos) ? [["L", "limp", "--call", fq[1] / 100]] : []).concat([["F", "fold", "--fold", fq[2] / 100]]);
     best = allowed.map(x => name[x]).join(" 或 ");
     const st = rangeStats(spot.pos);
-    reason = (L === "R" ? `${spot.key} 足够强，可以从 ${SEAT_NAME[spot.pos]} open。`
-      : L === "F" ? `${spot.key} 太弱，不适合在 ${SEAT_NAME[spot.pos]} 玩。`
-      : L === "L" ? `${spot.key} 在 ${SEAT_NAME[spot.pos]} 选择 limp：希望以便宜的价格对抗 BB 看 flop。`
-      : `${spot.key} 在 ${SEAT_NAME[spot.pos]} 属于边缘手牌：完美策略会混合处理。`)
+    reason = `<b>${spot.key}（${SEAT_NAME[spot.pos]}）：</b>${rfiWhy(spot.key, spot.pos, L)}`
       + ` 在 ${spot.pos}，完美策略约用 ${Math.round(st.pct)}% 的手牌 raise` + (st.limpPct >= 1 ? `，约 ${Math.round(st.limpPct)}% limp。` : "。");
   } else {
     const a = actionOf(spot.pos, spot.key);
@@ -544,20 +626,19 @@ function answer(choice) {
     rows = [["R", "raise", "--raise", r], ["F", "fold", "--fold", 1 - r]];
     best = a === "R" ? "raise" : a === "F" ? "fold" : "raise 或 fold";
     const pct = Math.round(rangeStats(spot.pos).pct);
-    reason = (a === "R" ? `${spot.key} 足够强，可以从 ${SEAT_NAME[spot.pos]} open。`
-      : a === "F" ? `${spot.key} 太弱，不适合从 ${SEAT_NAME[spot.pos]} open。`
-      : `${spot.key} 在 ${SEAT_NAME[spot.pos]} 属于边缘手牌，高手有时 raise 有时 fold。`)
+    reason = `<b>${spot.key}（${SEAT_NAME[spot.pos]}）：</b>${rfiWhy(spot.key, spot.pos, a === "M" ? "RF" : a)}`
       + ` 在 ${spot.pos} 你大约 open ${pct}% 的手牌。`;
   }
   const ok = allowed.includes(choice);
-  bump(S.stats.pre, ok); bump(spot.pf ? S.stats.pf[spot.stack] : vs ? S.stats.vs[vs] : S.stats.pos[spot.pos], ok); bump(session, ok); drillTick(ok);
-  if (!ok) {
+  if (spot.sqz) { S.stats.sqz = S.stats.sqz || {}; if (!S.stats.sqz[spot.sqz]) S.stats.sqz[spot.sqz] = { n: 0, c: 0 }; }
+  bump(S.stats.pre, ok); bump(spot.sqz ? S.stats.sqz[spot.sqz] : spot.pf ? S.stats.pf[spot.stack] : vs ? S.stats.vs[vs] : S.stats.pos[spot.pos], ok); bump(session, ok); drillTick(ok);
+  if (!ok && !spot.sqz) {
     const mk = (spot.pf ? `PF${spot.role}${spot.stack}` : vs || spot.pos) + "|" + spot.key; S.stats.miss[mk] = (S.stats.miss[mk] || 0) + 1;
     const q = { pos: spot.pos, vs, pf: spot.pf, role: spot.role, stack: spot.stack, key: spot.key, due: handNo + 4 };
     reviewQ.push(q);
   }
   save();
-  const chosenId = choice === "R" && vs ? "3" : choice, mine = rows.find(r => r[0] === chosenId), top = rows.reduce((a, r) => (r[3] > a[3] ? r : a), rows[0]);
+  const chosenId = choice === "R" && (vs || spot.sqz) ? "3" : choice, mine = rows.find(r => r[0] === chosenId), top = rows.reduce((a, r) => (r[3] > a[3] ? r : a), rows[0]);
   if (spot.pf) {
     const ev = pfEV(spot.role, spot.stack, spot.key), diff = Math.abs(ev).toFixed(2), mix = allowed.length > 1;
     kstats([{ big: `<span dir="ltr">${ok ? (mix ? `≈ ${diff}bb` : `+${diff}bb`) : `−${diff}bb`}</span>`, label: mix ? "两种动作的 EV 差：微乎其微" : ok ? "相比另一选项多赢" : "损失 EV", tone: ok ? (mix ? "close" : "good") : "bad" },
@@ -575,10 +656,10 @@ function answer(choice) {
   $("#vSub").textContent = !(allowed.length > 1) ? "" : spot.pf
     ? `${spot.role === "push" ? "all-in" : "call"} 和 fold 的 EV 几乎相同（相差 ${Math.abs(pfEV(spot.role, spot.stack, spot.key)).toFixed(2)}bb），两者都算正确。`
     : "这里两种动作都可以。";
-  $("#reason").innerHTML = reason + (ok ? "" : " 稍后你会再次遇到这手牌。");
+  $("#reason").innerHTML = reason + (ok ? "" : `<span class="retry-note">稍后你会再次遇到这手牌。</span>`);
   if (spot.pf && allowed.length > 1) $("#reason").innerHTML += " " + pfEdge(spot.role, spot.stack, spot.key);
-  $("#strat").innerHTML = stratRows(rows, choice === "R" && vs ? "3" : choice);
-  $("#fbChart").innerHTML = spot.pf ? pfGridHTML(spot.role, spot.stack, spot.key) + legendHTML("pf", spot.role) : gridHTML(spot.pos, spot.key, vs) + legendHTML(vs ? "vs" : "rfi", vs ? vs : !vs && limpsFrom(spot.pos) ? "limp" : "");
+  $("#strat").innerHTML = stratRows(rows, choice === "R" && (vs || spot.sqz) ? "3" : choice);
+  $("#fbChart").innerHTML = spot.sqz ? `<div class="grid" dir="ltr" role="img" aria-label="多人 Squeeze 参考图表">${ALL_KEYS.map(k => { const a = sqzAction(spot.sqz, k); const cls = a === "3" ? "v3" : a === "C" ? "vC" : a === "3C" ? "v3C" : a === "3F" ? "v3F" : a === "CF" ? "vCF" : "vF"; return `<div class="cell ${cls}${k === spot.key ? " mark" : ""}">${k}</div>`; }).join("")}</div>` + `<div class="legend"><span><i class="lg-r"></i>Squeeze</span><span><i class="lg-c"></i>call</span><span><i class="lg-f"></i>fold</span></div>` : spot.pf ? pfGridHTML(spot.role, spot.stack, spot.key) + legendHTML("pf", spot.role) : gridHTML(spot.pos, spot.key, vs) + legendHTML(vs ? "vs" : "rfi", vs ? vs : !vs && limpsFrom(spot.pos) ? "limp" : "");
   $("#fbChart").hidden = true; $("#chartToggle").textContent = "显示此场景的图表";
   $("#actionsWrap").hidden = true; $("#tip").hidden = true; $("#result").hidden = false;
   renderTop();
@@ -771,6 +852,8 @@ if (HAS_POST) {
   if (!S.postKinds.length) S.postKinds = POST_KINDS_PRESENT.slice();
   S.postSpots = (S.postSpots || []).filter(k => POST_SPOTS_PRESENT.includes(k));
   if (!S.postSpots.length) S.postSpots = POST_SPOTS_PRESENT.slice();
+  S.postStreets = (S.postStreets || ["flop", "river"]).filter(k => k === "flop" || k === "river");
+  if (!S.postStreets.length) S.postStreets = ["flop", "river"];
 }
 const postStatKey = (f, path) => `${f.spot}:${nodeKind(path)}`;
 const postStatName = key => { const [s, k] = key.split(":"), name = KIND_NAME[k];
@@ -898,9 +981,145 @@ function describeHand(hole, board, noDraws) {
   if (noDraws) return made || "";
   return [made, draws.join("和")].filter(Boolean).join("，带 ");
 }
-function postTableHTML(f, path, combo) {
-  const m = spotMeta(f), hero = f.n[path].p, hi = SEATS.indexOf(seatOf(f, hero)), c = streetCommits(path);
-  // each player's last flop action, and whether it was a check-raise
+// ===== Live-solved River spots (using app/river/worker.js + river_solver.wasm) =====
+let RIVER_WORKER = null, RIVER_WID = 0;
+function pickFlopExitLine(f) {
+  const candidates = [];
+  for (const path of Object.keys(f.n)) {
+    const nd = f.n[path], acts = pathActs(path);
+    if (nd.a.includes("CALL")) candidates.push({ path, end: "CALL" });
+    else if (acts.length >= 1 && acts[acts.length - 1] === "CHECK" && nd.a.includes("CHECK")) candidates.push({ path, end: "CHECK" });
+  }
+  if (!candidates.length) return { line: "CHECK/CHECK", pot: f.pot, stack: f.stack };
+  const pick = candidates[Math.floor(Math.random() * candidates.length)];
+  const full = pick.path ? pick.path + "/" + pick.end : pick.end;
+  const c = streetCommits(full);
+  return { line: full, pot: +(f.pot + c[0] + c[1]).toFixed(2), stack: Math.max(2, +(f.stack - Math.max(c[0], c[1])).toFixed(2)) };
+}
+function thinRangesByLine(f, line) {
+  const W = [0, 1].map(p => {
+    const nd0 = Object.values(f.n).find(n => n.p === p);
+    const out = {};
+    if (nd0) for (const c in nd0.s) out[c] = weightOf(f, p, c);
+    return out;
+  });
+  const acts = pathActs(line);
+  acts.forEach((a, i) => {
+    const pth = acts.slice(0, i).join("/");
+    const nd = f.n[pth];
+    if (!nd) return;
+    const j = nd.a.indexOf(a);
+    if (j < 0) return;
+    const nw = {}; let any = false;
+    for (const c in W[nd.p]) {
+      const x = W[nd.p][c] * (nd.s[c] ? nd.s[c][j] / 100 : 0);
+      if (x > 0) { nw[c] = x; any = true; }
+    }
+    if (any) W[nd.p] = nw;
+  });
+  return W;
+}
+function parseRiverNodes(res, riverPot) {
+  const out = [];
+  const walk = (tok, path, commits) => {
+    for (let pl = 0; pl < 2; pl++) {
+      const prof = res.players[pl].profile[tok || "root"];
+      if (!prof) continue;
+      const p = pl === 0 ? 1 : 0, toCall = Math.max(0, commits[1 - p] - commits[p]);
+      const a = prof.actions.map(t => t === "f" ? "FOLD" : t === "c" ? (toCall > 0 ? "CALL" : "CHECK")
+        : t[0] === "b" ? `BET ${+(+t.slice(1) / 100).toFixed(1)}` : `RAISE ${+(commits[1 - p] + +t.slice(1) / 100).toFixed(1)}`);
+      const s = {};
+      res.players[pl].hands.forEach((hs, i) => { s[handKey(hs)] = prof.strategy[i].map(x => Math.round(x * 100)); });
+      if (a.length > 1) out.push({ path, tok: tok || "root", node: { a, p, s, tokens: prof.actions, river: true } });
+      if (pathActs(path).length >= 2) return;
+      prof.actions.forEach((t, i) => {
+        if (t === "f" || (t === "c" && (toCall > 0 || path !== ""))) return;
+        const nc = commits.slice();
+        if (t[0] === "b") nc[p] += +t.slice(1) / 100;
+        else if (t[0] === "r") nc[p] = nc[1 - p] + +t.slice(1) / 100;
+        walk(tok ? tok + "/" + t : t, path ? path + "/" + a[i] : a[i], nc);
+      });
+      return;
+    }
+  };
+  walk("", "", [0, 0]);
+  return out;
+}
+function startRiverDrill() {
+  const pool = loadedWanted();
+  if (!pool.length) { spot = null; showPostLoading(); return; }
+  const fi = pool[Math.floor(Math.random() * pool.length)], f = POST[fi];
+  const exit = pickFlopExitLine(f);
+  const W = thinRangesByLine(f, exit.line);
+  const flopBoard = boardCards(f.b), used = new Set(flopBoard);
+  const board = flopBoard.slice();
+  while (board.length < 5) {
+    const c = Math.floor(Math.random() * 52);
+    if (!used.has(c)) { used.add(c); board.push(c); }
+  }
+  const players = [1, 0].map(p => {
+    const entries = Object.entries(W[p])
+      .filter(([c, w]) => w > 0 && !comboCards(c).some(x => used.has(x)))
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 80);
+    return { hands: entries.map(([c]) => c), weights: entries.map(([, w]) => +w.toPrecision(4)) };
+  });
+  if (players[0].hands.length < 6 || players[1].hands.length < 6) {
+    const sp = makeSpot("post"); if (sp) { sp.cards = cardsForKey(sp.key); showSpot(sp, ""); } else showPostLoading();
+    return;
+  }
+  const myId = ++RIVER_WID;
+  $("#table").innerHTML = `<div class="oval"></div>`;
+  $("#situation").textContent = "River 已发出，正在本地计算河牌 GTO 策略…";
+  $("#actionsWrap").hidden = true; $("#result").hidden = true; $("#tip").hidden = true; $("#reviewTag").hidden = true;
+  if (!RIVER_WORKER) RIVER_WORKER = new Worker("river/worker.js", { type: "module" });
+  const spr = exit.stack / Math.max(1, exit.pot);
+  const config = {
+    board: board.map(cardStr),
+    pot: Math.round(exit.pot * 100),
+    stack: Math.round(exit.stack * 100),
+    bet_sizes: [0.5, 0.75],
+    include_all_in: spr <= 2.5,
+    max_raises: 2,
+    players,
+  };
+  RIVER_WORKER.onmessage = e => {
+    if (e.data.id !== myId || S.mode !== "post") return;
+    if (e.data.error) {
+      const sp = makeSpot("post"); if (sp) { sp.cards = cardsForKey(sp.key); showSpot(sp, ""); } else showPostLoading();
+      return;
+    }
+    const allNodes = parseRiverNodes(e.data, exit.pot);
+    const nodes = allNodes.filter(x => !pathActs(x.path).some(a => (a.startsWith("BET ") || a.startsWith("RAISE ")) && amtOf(a) > exit.pot * 2.5));
+    const safeNodes = nodes.length ? nodes : allNodes;
+    const wanted = safeNodes.filter(x => S.postKinds.includes(nodeKind(x.path)));
+    const pickPool = wanted.length ? wanted : safeNodes;
+    if (!pickPool.length) {
+      const sp = makeSpot("post"); if (sp) { sp.cards = cardsForKey(sp.key); showSpot(sp, ""); }
+      return;
+    }
+    const chosen = pickPool[Math.floor(Math.random() * pickPool.length)];
+    const avail = Object.keys(chosen.node.s);
+    const hk = avail[Math.floor(Math.random() * avail.length)];
+    const combo = hk.split(",").map(x => cardStr(+x)).join("");
+    const flopSummary = `Flop ${exit.line === "CHECK/CHECK" ? "双方 check" : exit.line.split("/").map(a => a.startsWith("CHECK") ? "check" : a.startsWith("CALL") ? "call" : a.startsWith("BET") ? `bet ${amtOf(a)}bb` : `raise ${amtOf(a)}bb`).join(" → ")}`;
+    const sp = {
+      post: true, river: true, flop: fi, board, pot: exit.pot, stack: exit.stack,
+      flopLine: exit.line, flopSummary, path: chosen.path, node: chosen.node, W,
+      combo, key: comboKey(combo), pos: seatOf(f, chosen.node.p), cards: comboCards(combo),
+    };
+    showSpot(sp, "");
+  };
+  RIVER_WORKER.postMessage({ id: myId, config, iters: 120 });
+}
+
+function postTableHTML(f, path, combo, spObj) {
+  const sp = spObj || spot, isRiv = sp && sp.river;
+  const node = isRiv ? sp.node : f.n[path];
+  const m = spotMeta(f), hero = node.p, hi = SEATS.indexOf(seatOf(f, hero)), c = streetCommits(path);
+  const potVal = isRiv ? sp.pot : f.pot, stackVal = isRiv ? sp.stack : f.stack;
+  const boardList = isRiv ? sp.board : boardCards(f.b);
+  // each player's last action on this street, and whether it was a check-raise
   const last = [null, null], checked = [false, false]; let actor = 1;
   for (const a of pathActs(path)) { const w = a.split(" ")[0]; if (w === "CHECK") checked[actor] = true; last[actor] = w; actor = 1 - actor; }
   let html = `<div class="oval"></div>`;
@@ -909,20 +1128,25 @@ function postTableHTML(f, path, combo) {
     const w = active ? last[pl] : null, aggr = w === "BET" || w === "RAISE";
     const state = isHero ? "hero" : active ? (aggr ? "opener" : "") : "folded";
     const label = isHero ? "你" : !active ? "fold" : w === "CHECK" ? "check" : w === "BET" ? "bet" : w === "RAISE" ? (checked[pl] ? "check-raise" : "raise") : "";
-    html += `<div class="seat ${state}" style="left:${slot[0]}%;top:${slot[1]}%"><div class="disc"><b>${s}</b><small>${f.stack}bb</small></div><span class="st">${label}</span></div>`;
+    html += `<div class="seat ${state}" style="left:${slot[0]}%;top:${slot[1]}%"><div class="disc"><b>${s}</b><small>${stackVal}bb</small></div><span class="st">${label}</span></div>`;
     if (s === "BTN") html += dealerHTML(slot);
     if (active && c[pl] > 0) { const p = chipPos(slot); html += `<div class="bet ${aggr ? "raise" : ""}" style="left:${p[0]}%;top:${p[1]}%"><i></i>${c[pl]}</div>`; }
   });
-  html += `<div class="pot post">底池<b>${f.pot}bb</b></div>`;
-  html += `<div class="board" dir="ltr">${boardCards(f.b).map(cardHTML).join("")}</div>`;
+  html += `<div class="pot post">底池<b>${potVal}bb</b></div>`;
+  html += `<div class="board${isRiv ? " wide" : ""}" dir="ltr">${boardList.map(cardHTML).join("")}</div>`;
   html += `<div class="herocards post-hero" dir="ltr">${comboCards(combo).map(cardHTML).join("")}</div>`;
   return html;
 }
-function postTipHTML(f, path) {
-  const m = spotMeta(f), p = f.n[path].p, kind = nodeKind(path), call = toCallAt(path, p), pot = potAt(f, path);
-  let h = `<p><b>Flop 后</b>：${m.pre ? m.pre(f) : ""} ${narrate(f, path, p)}</p>`;
-  if (kind === "first") h += `<p>你先行动。你是 preflop 加注者，因此现在 bet 叫 ${T("c-bet")}；check 可以控制底池。</p>`;
-  else if (kind === "vsCheck") h += `<p>现在 bet 叫 ${T("c-bet")}。小注适合干燥牌面，大注通常配合强牌和好 ${T("draw")}。</p>`;
+function postTipHTML(f, path, spObj) {
+  const sp = spObj || spot, isRiv = sp && sp.river;
+  const fCtx = isRiv ? { pot: sp.pot, stack: sp.stack, spot: f.spot } : f;
+  const node = isRiv ? sp.node : f.n[path];
+  const m = spotMeta(f), p = node.p, kind = nodeKind(path), call = toCallAt(path, p), pot = potAt(fCtx, path);
+  let h = isRiv
+    ? `<p><b>River（${(POST_SPOTS[f.spot] || { name: f.spot }).name} · 河牌实时 GTO）</b>：${m.pre ? m.pre(f) : ""} ${sp.flopSummary} · Turn 双方 check。${narrate(fCtx, path, p)}</p><p>河牌不再有后续发牌，只需关注成牌强度、对手范围和 ${T("pot odds")}。</p>`
+    : `<p><b>Flop 后</b>：${m.pre ? m.pre(f) : ""} ${narrate(fCtx, path, p)}</p>`;
+  if (!isRiv && kind === "first") h += `<p>你先行动。你是 preflop 加注者，因此现在 bet 叫 ${T("c-bet")}；check 可以控制底池。</p>`;
+  else if (!isRiv && kind === "vsCheck") h += `<p>现在 bet 叫 ${T("c-bet")}。小注适合干燥牌面，大注通常配合强牌和好 ${T("draw")}。</p>`;
   else if (kind === "vsRaise" && pathActs(path).filter(a => a === "CHECK").length) h += `<p>${T("check-raise")} 通常代表强牌或大 ${T("draw")}。call 需要再补 ${+call.toFixed(2)}bb。</p>`;
   if (call > 0) h += `<p>${T("pot odds")}：至少需要约 ${Math.round(call / (pot + call) * 100)}% 胜率，call 才划算。</p>`;
   return h;
@@ -937,7 +1161,14 @@ function postRows(f, node, path, fr, chosen, ev) {
 // 13x13 chart: each cell split by action share, averaged over the hand's suit combos in the range
 function postGridHTML(f, node, path, markKey) {
   const per = {};
-  for (const [c, fr] of Object.entries(node.s)) if (weightOf(f, node.p, c) > 0) { const k = comboKey(c); (per[k] = per[k] || []).push(fr); }
+  if (node.river) {
+    for (const [hk, fr] of Object.entries(node.s)) {
+      const c = hk.split(",").map(x => cardStr(+x)).join("");
+      const k = comboKey(c); (per[k] = per[k] || []).push(fr);
+    }
+  } else {
+    for (const [c, fr] of Object.entries(node.s)) if (weightOf(f, node.p, c) > 0) { const k = comboKey(c); (per[k] = per[k] || []).push(fr); }
+  }
   const colors = node.a.map(a => actLabel(a, f, path, node.p)[2]);
   let h = '<div class="grid postgrid" dir="ltr" role="img" aria-label="每手起手牌的 solver 策略">';
   for (let r = 0; r < 13; r++) for (let c = 0; c < 13; c++) {
@@ -962,19 +1193,24 @@ function oppRangeAt(f, path, opp) {
 }
 // "You have top pair. You win about 72% against the hands they can have here: bet so worse hands pay you."
 function postWhyDrill(f, node, path, top) {
-  const hc = comboCards(spot.combo), board = boardCards(f.b), words = describeHand(hc, board);
-  let eq = null; try { eq = equityVsRange(hc, board, oppRangeAt(f, path, 1 - node.p), 400); } catch (e) {}
-  return whyFromEq({ words, eq, w: node.a[top].split(" ")[0], call: toCallAt(path, node.p), pot: potAt(f, path), river: false }).text;
+  const isRiv = !!spot.river;
+  const hc = comboCards(spot.combo), board = isRiv ? spot.board : boardCards(f.b);
+  const words = isRiv ? (describeHand(hc, board, true) || `${RANK_NAME[RANKS[Math.max(...hc.map(x => x >> 2))]]} 高牌`) : describeHand(hc, board);
+  const fCtx = isRiv ? { pot: spot.pot, stack: spot.stack, spot: f.spot } : f;
+  return whyFromEq({ words, eq: null, w: node.a[top].split(" ")[0], call: toCallAt(path, node.p), pot: potAt(fCtx, path), river: isRiv }).text;
 }
 function postAnswer(i) {
-  const f = POST[spot.flop], path = spot.path, node = f.n[path], fr = node.s[spot.combo];
-  const ev = node.e && node.e[spot.combo], hasEv = !!evOf(ev);
+  const rawF = POST[spot.flop], path = spot.path, isRiv = !!spot.river;
+  const f = isRiv ? { pot: spot.pot, stack: spot.stack, spot: rawF.spot, b: rawF.b, n: rawF.n } : rawF;
+  const node = isRiv ? spot.node : rawF.n[path];
+  const fr = isRiv ? node.s[handKey(spot.combo)] : node.s[spot.combo];
+  const ev = !isRiv && node.e && node.e[spot.combo], hasEv = !!evOf(ev);
   const grade = postGrade(fr, i, ev), ok = grade !== "bad";
   const label = a => actLabel(a, f, path, node.p)[0];
-  const sk = postStatKey(f, path);
+  const sk = isRiv ? `${rawF.spot}:river_${nodeKind(path)}` : postStatKey(rawF, path);
   if (!S.stats.post[sk]) S.stats.post[sk] = { n: 0, c: 0 };
   bump(S.stats.pre, ok); bump(S.stats.post[sk], ok); bump(session, ok); drillTick(ok);
-  if (!ok) {
+  if (!ok && !isRiv) {
     const mk = `POST${spot.flop}:${path}|${spot.combo}`; S.stats.miss[mk] = (S.stats.miss[mk] || 0) + 1;
     reviewQ.push({ post: true, flop: spot.flop, path, combo: spot.combo, key: spot.key, pos: spot.pos, due: handNo + 4 });
   }
@@ -988,7 +1224,7 @@ function postAnswer(i) {
     hasEv ? { big: loss < 0.005 ? "0bb" : `<span dir="ltr">−${loss.toFixed(2)}bb</span>`, label: loss < 0.005 ? "相比最佳动作的损失：无" : "相比最佳动作的 EV 损失（0 为完美）", tone: loss <= EV_OK ? "good" : loss <= EV_CLOSE ? "close" : "bad" }
       : { big: topName, label: `完美策略首选 · ${fr[top]}%` }]);
   $("#vSub").textContent = grade === "good" && fr[i] < 90 ? "完美策略在这里会混合打法。" : "";
-  $("#reason").innerHTML = postWhyDrill(f, node, path, top) + (ok ? "" : " 稍后你会再次遇到这手牌。");
+  $("#reason").innerHTML = postWhyDrill(f, node, path, top) + (ok ? "" : `<span class="retry-note">稍后你会再次遇到这手牌。</span>`);
   $("#strat").innerHTML = postRows(f, node, path, fr, i, hasEv ? ev : null);
   $("#evline").hidden = true; $("#evline").innerHTML = "";
   $("#fbChart").innerHTML = postGridHTML(f, node, path, spot.key);

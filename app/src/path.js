@@ -49,7 +49,7 @@ function pathRecord(mode, ok) {
     msg = t.passed ? `<b>跳级测试通过：${t.c} / ${t.n}。</b>阶段 ${pathNum(tg)}“${tg.name}”已解锁。<span class="sbtns"><button class="primary" data-path="${tg.id}">前往阶段 ${pathNum(tg)} ›</button><button class="ghost" data-keep>继续练习</button></span>`
       : `<b>跳级测试：${t.c} / ${t.n}。</b>需要答对 ${SKIP_PASS} / ${SKIP_TEST}。建议再练习一下本阶段，然后从路线图重新挑战。`;
   }
-  if (P.warm.left > 0 && P.warm.day === pathToday() && id === P.warm.stage) {
+  if (P.warm.left > 0 && P.warm.day === pathToday() && (P.warm.stage === "mixed" || id === P.warm.stage)) {
     P.warm.left--;
     if (!P.warm.left) { const st = currentStage(P, pathStages()); msg = `<b>弱点特训结束。</b>${st ? `接下来：阶段 ${pathNum(st)}，${st.name}。<span class="sbtns"><button class="primary" data-path="${st.id}">继续 ›</button></span>` : ""}`; }
   }
@@ -114,7 +114,7 @@ function pathHome() {
 function pathContinue() {
   const P = S.path, stages = pathStages();
   const warm = warmupPick(P, stages, pathToday(), Math.random);
-  if (warm) { save(); pathStart(warm.id); return; }
+  if (warm) { P.warm.stage = "mixed"; save(); if (location.hash !== "#train") location.hash = "#train"; startDrill("weak"); return; }
   const nx = pathMap().next;
   if (nx && nx.kind === "lesson") { location.hash = "#learn/" + nx.id; return; }
   if (nx) { pathStart(nx.stage); return; }
@@ -172,9 +172,7 @@ function renderPathCard() {
   const label = warmDue ? `弱点特训：${PATH_WARMUP} 手 ›` : nx && nx.kind === "lesson" ? "开始课程 ›" : "继续 ›";
   box.innerHTML = `<div class="ph"><b>${head}</b>${bar}<small>${sub}</small><small class="ptoday">今日：${Math.min(today, PATH_DAILY)}/${PATH_DAILY} 手${today >= PATH_DAILY ? " ✓" : ""}</small></div>`
     + `<button class="primary pgo" id="pathGo">${label}</button>`
-    + (warmDue ? `<button class="linkbtn" id="pathSkipWarm">跳过特训</button>` : "")
-    + `<div class="pmap">${mapHTML()}</div>`
-    + `<button class="linkbtn" id="pathAllDrills" aria-expanded="false">全部练习</button>`;
+    + (warmDue ? `<button class="linkbtn" id="pathSkipWarm">跳过特训</button>` : "");
 }
 document.addEventListener("click", e => {
   if (e.target.closest("#pathGo")) { pathContinue(); return; }
@@ -200,6 +198,8 @@ const pathRenderLearn = renderLearn;
 renderLearn = function () {
   pathRenderLearn();
   const id = location.hash.split("/")[1];
+  const pc = $("#pathCard");
+  if (pc) { pc.hidden = !!id; if (!id) renderPathCard(); }
   if (!id) { const ol = $("#learnBody ol.lessons"); if (ol) ol.outerHTML = mapHTML(); return; }   // the lesson list is the map
   const st = PATH.find(s => s.lessons.includes(id));
   if (!st || !$("#learnBody .lesson")) return;
