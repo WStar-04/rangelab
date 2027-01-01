@@ -359,7 +359,7 @@ const CENTER = [50, 46];
 const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 // the hero sits at the bottom with the hole cards above: put their chips and dealer button beside the cards
 // hero's chips sit beside the cards; the top seat's sit off-centre so they clear the pot label
-const chipPos = slot => slot === SLOTS[0] ? [69, 76] : slot === SLOTS[3] ? [64, 23] : lerp(slot, CENTER, 0.42);
+const chipPos = (slot, wide) => slot === SLOTS[0] ? [69, 76] : slot === SLOTS[3] ? [27, 25] : wide && (slot === SLOTS[2] || slot === SLOTS[4]) ? [slot === SLOTS[2] ? 24 : 76, 29] : lerp(slot, CENTER, 0.42);
 function dealerHTML(slot) {
   const d = slot === SLOTS[0] ? [31, 76] : lerp(slot, CENTER, 0.3), dx = slot === SLOTS[0] ? 0 : slot[0] < 50 ? 6 : -6, dy = slot === SLOTS[0] ? 0 : -5;
   return `<div class="dealer" style="left:${d[0] + dx}%;top:${d[1] + dy}%">D</div>`;
@@ -1131,7 +1131,7 @@ function postTableHTML(f, path, combo, spObj) {
     const label = isHero ? "你" : !active ? "fold" : w === "CHECK" ? "check" : w === "BET" ? "bet" : w === "RAISE" ? (checked[pl] ? "check-raise" : "raise") : "";
     html += `<div class="seat ${state}" style="left:${slot[0]}%;top:${slot[1]}%"><div class="disc"><b>${s}</b><small>${stackVal}bb</small></div><span class="st">${label}</span></div>`;
     if (s === "BTN") html += dealerHTML(slot);
-    if (active && c[pl] > 0) { const p = chipPos(slot); html += `<div class="bet ${aggr ? "raise" : ""}" style="left:${p[0]}%;top:${p[1]}%"><i></i>${c[pl]}</div>`; }
+    if (active && c[pl] > 0) { const p = chipPos(slot, isRiv); html += `<div class="bet ${aggr ? "raise" : ""}" style="left:${p[0]}%;top:${p[1]}%"><i></i>${c[pl]}</div>`; }
   });
   html += `<div class="pot post">底池<b>${potVal}bb</b></div>`;
   html += `<div class="board${isRiv ? " wide" : ""}" dir="ltr">${boardList.map(cardHTML).join("")}</div>`;

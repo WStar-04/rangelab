@@ -555,6 +555,31 @@ dialog::backdrop{background:rgba(10,14,22,.6)}
 .table .herocards .card .cr{font-size:clamp(24px,7.4vw,32px)}.table .herocards .card .cs{font-size:clamp(16px,5vw,22px)}
 .table .board .card{width:clamp(30px,9.6vw,38px);height:clamp(42px,13.4vw,54px)}
 .table .board .card .cr{font-size:clamp(18px,5.8vw,23px)}.table .board .card .cs{font-size:clamp(12px,4vw,16px)}
+@media (hover:none),(pointer:coarse){#keysHint{display:none}}
+@media (max-width:640px){
+  main{padding:6px 14px 16px}
+  .drillbar{min-height:36px}
+  .drillbar b{font-size:19px}
+  .table{max-width:min(330px,90vw);aspect-ratio:1/0.84;margin:8px auto 10px}
+  .oval{inset:16% 13% 15%;border-width:7px}
+  .disc{width:42px;height:42px}
+  .disc b{font-size:14px}
+  .disc small{font-size:9.5px}
+  .seat .st{font-size:11px;min-height:14px;margin-top:1px}
+  .pot.post{top:26%;font-size:13px}.pot.post b{font-size:16px}
+  .table .herocards .card{width:clamp(38px,11.2vw,46px);height:clamp(53px,15.6vw,64px)}
+  .table .herocards .card .cr{font-size:clamp(22px,6.5vw,28px)}.table .herocards .card .cs{font-size:clamp(15px,4.4vw,19px)}
+  .table .board .card{width:clamp(28px,8.5vw,34px);height:clamp(39px,11.8vw,48px)}
+  .table .board .card .cr{font-size:clamp(17px,5.2vw,21px)}.table .board .card .cs{font-size:clamp(11.5px,3.6vw,14px)}
+  .situation{font-size:16.5px;margin:2px 0 0}
+  .riv-sit{margin:2px 0 0}
+  .riv-hist{font-size:13.5px;line-height:1.4;margin-bottom:3px}
+  .riv-now{font-size:15.5px;line-height:1.35}
+  .actions{margin-top:8px}
+  .act{padding:11px 6px 10px;font-size:16.5px}
+  .act small{font-size:12px}
+  #actionsWrap{padding:0 14px 6px}
+}
 @media (max-width:440px){.top{gap:5px;padding:8px 10px}.top h1{font-size:21px}.pill{padding:4px 9px;font-size:13.5px}.iconbtn{width:36px;height:36px;font-size:15px}}
 @media (max-width:360px){.post-hero{top:65%}.top{gap:4px;padding:8px 8px}.top h1{font-size:20px}.pill{padding:3px 7px;font-size:13px}.iconbtn{width:34px;height:34px;font-size:14px}}
 @media (min-width:900px){
@@ -1956,7 +1981,7 @@ const CENTER = [50, 46];
 const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 // the hero sits at the bottom with the hole cards above: put their chips and dealer button beside the cards
 // hero's chips sit beside the cards; the top seat's sit off-centre so they clear the pot label
-const chipPos = slot => slot === SLOTS[0] ? [69, 76] : slot === SLOTS[3] ? [64, 23] : lerp(slot, CENTER, 0.42);
+const chipPos = (slot, wide) => slot === SLOTS[0] ? [69, 76] : slot === SLOTS[3] ? [27, 25] : wide && (slot === SLOTS[2] || slot === SLOTS[4]) ? [slot === SLOTS[2] ? 24 : 76, 29] : lerp(slot, CENTER, 0.42);
 function dealerHTML(slot) {
   const d = slot === SLOTS[0] ? [31, 76] : lerp(slot, CENTER, 0.3), dx = slot === SLOTS[0] ? 0 : slot[0] < 50 ? 6 : -6, dy = slot === SLOTS[0] ? 0 : -5;
   return `<div class="dealer" style="left:${d[0] + dx}%;top:${d[1] + dy}%">D</div>`;
@@ -2728,7 +2753,7 @@ function postTableHTML(f, path, combo, spObj) {
     const label = isHero ? "你" : !active ? "fold" : w === "CHECK" ? "check" : w === "BET" ? "bet" : w === "RAISE" ? (checked[pl] ? "check-raise" : "raise") : "";
     html += `<div class="seat ${state}" style="left:${slot[0]}%;top:${slot[1]}%"><div class="disc"><b>${s}</b><small>${stackVal}bb</small></div><span class="st">${label}</span></div>`;
     if (s === "BTN") html += dealerHTML(slot);
-    if (active && c[pl] > 0) { const p = chipPos(slot); html += `<div class="bet ${aggr ? "raise" : ""}" style="left:${p[0]}%;top:${p[1]}%"><i></i>${c[pl]}</div>`; }
+    if (active && c[pl] > 0) { const p = chipPos(slot, isRiv); html += `<div class="bet ${aggr ? "raise" : ""}" style="left:${p[0]}%;top:${p[1]}%"><i></i>${c[pl]}</div>`; }
   });
   html += `<div class="pot post">底池<b>${potVal}bb</b></div>`;
   html += `<div class="board${isRiv ? " wide" : ""}" dir="ltr">${boardList.map(cardHTML).join("")}</div>`;
