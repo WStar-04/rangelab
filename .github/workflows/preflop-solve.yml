@@ -7,6 +7,9 @@ on:
       iterations:
         description: "DCFR iterations per config"
         default: "2000"
+      target_gap:
+        description: "Stop when summed best-response gap reaches this (bb)"
+        default: "0.001"
   push:
     branches: [preflop-solver]
     paths: [".github/workflows/preflop-solve.yml"]
@@ -55,7 +58,7 @@ jobs:
           curl -s http://127.0.0.1:3737/api/preflop/capabilities | head -c 600; echo
           nproc; free -g
       - name: Solve and crawl
-        run: python3 solver/preflop/crawl.py ${{ matrix.name }} out ${{ matrix.flags }} --iterations ${{ github.event.inputs.iterations || '2000' }} --timeout-min 300
+        run: python3 solver/preflop/crawl.py ${{ matrix.name }} out ${{ matrix.flags }} --iterations ${{ github.event.inputs.iterations || '2000' }} --target-gap ${{ github.event.inputs.target_gap || '0.001' }} --walk-raises 3 --timeout-min 300
       - name: Server log (tail)
         if: always()
         run: tail -40 server.log || true
