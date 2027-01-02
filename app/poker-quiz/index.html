@@ -102,7 +102,7 @@
    "author": {
     "@id": "https://rlpoker.org/about/#raz"
    },
-   "dateModified": "2026-12-22",
+   "dateModified": "2027-01-02",
    "primaryImageOfPage": "https://rlpoker.org/og-image.jpg"
   },
   {
@@ -295,7 +295,7 @@
      ],
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "raise。solver 在 UTG 位对 A5s：raise 99%，fold 0%。"
+      "text": "raise。solver 在 UTG 位对 A5s：raise 100%，fold 0%。"
      }
     },
     {
@@ -310,7 +310,7 @@
      ],
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "raise。solver 在 BTN 位对 K8o：raise 91%，fold 9%。"
+      "text": "raise。solver 在 BTN 位对 K8o：raise 100%，fold 0%。"
      }
     },
     {
@@ -320,12 +320,12 @@
      "suggestedAnswer": [
       {
        "@type": "Answer",
-       "text": "fold"
+       "text": "raise"
       }
      ],
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "raise。solver 在 CO 位对 22：raise 100%，fold 0%。"
+      "text": "fold。solver 在 CO 位对 22：raise 0%，fold 100%。"
      }
     },
     {
@@ -335,17 +335,36 @@
      "suggestedAnswer": [
       {
        "@type": "Answer",
-       "text": "raise"
+       "text": "fold"
       }
      ],
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "fold。solver 在 HJ 位对 QJo：raise 0%，fold 100%。"
+      "text": "raise。solver 在 HJ 位对 QJo：raise 100%，fold 0%。"
      }
     },
     {
      "@type": "Question",
      "name": "BTN 玩家 open 到 2.5bb，你在 BB 持有 A2o。3-bet、call 还是 fold？",
+     "eduQuestionType": "单选题",
+     "suggestedAnswer": [
+      {
+       "@type": "Answer",
+       "text": "3-bet"
+      },
+      {
+       "@type": "Answer",
+       "text": "call"
+      }
+     ],
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "fold。solver：3-bet 0%，call 0%，fold 100%。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "BTN 玩家 open 到 2.5bb，你在 BB 持有 J4s。3-bet、call 还是 fold？",
      "eduQuestionType": "单选题",
      "suggestedAnswer": [
       {
@@ -364,25 +383,6 @@
     },
     {
      "@type": "Question",
-     "name": "BTN 玩家 open 到 2.5bb，你在 BB 持有 J4s。3-bet、call 还是 fold？",
-     "eduQuestionType": "单选题",
-     "suggestedAnswer": [
-      {
-       "@type": "Answer",
-       "text": "3-bet"
-      },
-      {
-       "@type": "Answer",
-       "text": "call"
-      }
-     ],
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "fold。solver：3-bet 0%，call 1%，fold 99%。"
-     }
-    },
-    {
-     "@type": "Question",
      "name": "CO 玩家 open 到 2.5bb，你在 BTN 持有 AQo。3-bet、call 还是 fold？",
      "eduQuestionType": "单选题",
      "suggestedAnswer": [
@@ -397,7 +397,7 @@
      ],
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "3-bet。solver：3-bet 100%，call 0%，fold 0%。"
+      "text": "3-bet。solver：3-bet 80%，call 20%，fold 0%。"
      }
     },
     {
@@ -592,13 +592,13 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 <div class="q"><h3>4. Flop 同花听牌，对手 all-in。到 river 中牌概率大约是多少？</h3><ol type="A"><li>19%</li><li>26%</li><li>35%</li><li>45%</li></ol><details><summary>显示答案</summary><p><b>35%。</b>精确值：35.0%。4-2 法则：9 × 4 = 36%。</p></details></div>
 <div class="q"><h3>5. Turn 两头顺听牌，river 中牌概率大约是多少？</h3><ol type="A"><li>9%</li><li>17%</li><li>24%</li><li>32%</li></ol><details><summary>显示答案</summary><p><b>17%。</b>精确值：8 ÷ 46 = 17.4%。4-2 法则：8 × 2 = 16%。</p></details></div>
 <div class="q"><h3>6. Flop 卡顺听牌面对 2/3 底池下注（非 all-in），纯按数学应该 call 还是 fold？</h3><ol type="A"><li>call</li><li>fold</li></ol><details><summary>显示答案</summary><p><b>fold。</b>需要 29%；卡顺下一张牌仅 4 × 2 = 8%（精确 8.5%）。</p></details></div>
-<div class="q"><h3>7. 你在 UTG，前面全 fold，有效筹码 100bb，持有 A5s。raise 还是 fold？</h3><ol type="A"><li>raise</li><li>fold</li></ol><details><summary>显示答案</summary><p><b>raise。</b>solver 在 UTG 位对 A5s：raise 99%，fold 0%。</p></details></div>
-<div class="q"><h3>8. 你在 BTN，前面全 fold，有效筹码 100bb，持有 K8o。raise 还是 fold？</h3><ol type="A"><li>raise</li><li>fold</li></ol><details><summary>显示答案</summary><p><b>raise。</b>solver 在 BTN 位对 K8o：raise 91%，fold 9%。</p></details></div>
-<div class="q"><h3>9. 你在 CO，前面全 fold，有效筹码 100bb，持有 22。raise 还是 fold？</h3><ol type="A"><li>raise</li><li>fold</li></ol><details><summary>显示答案</summary><p><b>raise。</b>solver 在 CO 位对 22：raise 100%，fold 0%。</p></details></div>
-<div class="q"><h3>10. 你在 HJ，前面全 fold，有效筹码 100bb，持有 QJo。raise 还是 fold？</h3><ol type="A"><li>raise</li><li>fold</li></ol><details><summary>显示答案</summary><p><b>fold。</b>solver 在 HJ 位对 QJo：raise 0%，fold 100%。</p></details></div>
-<div class="q"><h3>11. BTN 玩家 open 到 2.5bb，你在 BB 持有 A2o。3-bet、call 还是 fold？</h3><ol type="A"><li>3-bet</li><li>call</li><li>fold</li></ol><details><summary>显示答案</summary><p><b>call。</b>solver：3-bet 0%，call 100%，fold 0%。</p></details></div>
-<div class="q"><h3>12. BTN 玩家 open 到 2.5bb，你在 BB 持有 J4s。3-bet、call 还是 fold？</h3><ol type="A"><li>3-bet</li><li>call</li><li>fold</li></ol><details><summary>显示答案</summary><p><b>fold。</b>solver：3-bet 0%，call 1%，fold 99%。</p></details></div>
-<div class="q"><h3>13. CO 玩家 open 到 2.5bb，你在 BTN 持有 AQo。3-bet、call 还是 fold？</h3><ol type="A"><li>3-bet</li><li>call</li><li>fold</li></ol><details><summary>显示答案</summary><p><b>3-bet。</b>solver：3-bet 100%，call 0%，fold 0%。</p></details></div>
+<div class="q"><h3>7. 你在 UTG，前面全 fold，有效筹码 100bb，持有 A5s。raise 还是 fold？</h3><ol type="A"><li>raise</li><li>fold</li></ol><details><summary>显示答案</summary><p><b>raise。</b>solver 在 UTG 位对 A5s：raise 100%，fold 0%。</p></details></div>
+<div class="q"><h3>8. 你在 BTN，前面全 fold，有效筹码 100bb，持有 K8o。raise 还是 fold？</h3><ol type="A"><li>raise</li><li>fold</li></ol><details><summary>显示答案</summary><p><b>raise。</b>solver 在 BTN 位对 K8o：raise 100%，fold 0%。</p></details></div>
+<div class="q"><h3>9. 你在 CO，前面全 fold，有效筹码 100bb，持有 22。raise 还是 fold？</h3><ol type="A"><li>raise</li><li>fold</li></ol><details><summary>显示答案</summary><p><b>fold。</b>solver 在 CO 位对 22：raise 0%，fold 100%。</p></details></div>
+<div class="q"><h3>10. 你在 HJ，前面全 fold，有效筹码 100bb，持有 QJo。raise 还是 fold？</h3><ol type="A"><li>raise</li><li>fold</li></ol><details><summary>显示答案</summary><p><b>raise。</b>solver 在 HJ 位对 QJo：raise 100%，fold 0%。</p></details></div>
+<div class="q"><h3>11. BTN 玩家 open 到 2.5bb，你在 BB 持有 A2o。3-bet、call 还是 fold？</h3><ol type="A"><li>3-bet</li><li>call</li><li>fold</li></ol><details><summary>显示答案</summary><p><b>fold。</b>solver：3-bet 0%，call 0%，fold 100%。</p></details></div>
+<div class="q"><h3>12. BTN 玩家 open 到 2.5bb，你在 BB 持有 J4s。3-bet、call 还是 fold？</h3><ol type="A"><li>3-bet</li><li>call</li><li>fold</li></ol><details><summary>显示答案</summary><p><b>call。</b>solver：3-bet 0%，call 100%，fold 0%。</p></details></div>
+<div class="q"><h3>13. CO 玩家 open 到 2.5bb，你在 BTN 持有 AQo。3-bet、call 还是 fold？</h3><ol type="A"><li>3-bet</li><li>call</li><li>fold</li></ol><details><summary>显示答案</summary><p><b>3-bet。</b>solver：3-bet 80%，call 20%，fold 0%。</p></details></div>
 <div class="q"><h3>14. 你持有 10bb，在 SB 面对全 fold，手牌 K7o。all-in 还是 fold？</h3><ol type="A"><li>all-in</li><li>fold</li></ol><details><summary>显示答案</summary><p><b>all-in。</b>Nash all-in EV（相对 fold）：+0.45bb。</p></details></div>
 <div class="q"><h3>15. 有效筹码 10bb，SB all-in，你在 BB 持有 A7o。call 还是 fold？</h3><ol type="A"><li>call</li><li>fold</li></ol><details><summary>显示答案</summary><p><b>call。</b>Nash call EV（相对 fold）：+1.86bb。</p></details></div>
 <p>还想练更多？训练器提供无限题目：<a href="../#math">pot odds 与 outs</a>、<a href="../#train">preflop 与 push/fold 练习</a>。</p>
@@ -612,7 +612,7 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 <h2>在免费训练器中练习</h2>
 <p>RangeLab 是一个免费的扑克训练器：无注册、无广告，支持手机和离线使用。本页的每个数字都来自训练器判分所用的同一套数据。</p>
 <div class="cta"><a class="btn" href="../#math">打开无限测验</a><a class="btn alt" href="../#train">练习 preflop 场景</a></div>
-<p class="meta">作者：<a href="../about/">Raz Hadas</a> &middot; 更新于 <bdi dir="ltr">2026-12-22</bdi> &middot; <a href="../about/#method">数据来源与方法</a></p>
+<p class="meta">作者：<a href="../about/">Raz Hadas</a> &middot; 更新于 <bdi dir="ltr">2027-01-02</bdi> &middot; <a href="../about/#method">数据来源与方法</a></p>
 </main>
 <footer class="foot"><nav aria-label="主题"><ul><li><a href="../preflop-charts/">Preflop 图表</a></li><li><a href="../3-bet-chart/">3-bet 图表</a></li><li><a href="../pot-odds-chart/">pot odds</a></li><li><a href="../poker-outs/">outs 表</a></li><li><a href="../rule-of-2-and-4/">4-2 法则</a></li><li><a href="../hand-rankings/">牌型大小</a></li><li><a href="../poker-positions/">位置</a></li><li><a href="../texas-holdem-rules/">扑克规则</a></li><li><a href="../push-fold-chart/">push/fold</a></li><li><a href="../glossary/">术语表</a></li><li><a href="../poker-quiz/">扑克测验</a></li><li><a href="../hands/">起手牌</a></li><li><a href="../bb-defense-chart/">BB 防守图表</a></li><li><a href="../c-bet-chart/">c-bet 图表</a></li><li><a href="../poker-odds-chart/">扑克概率表</a></li><li><a href="../learn-poker/">学习扑克</a></li><li><a href="../about/">关于</a></li><li><a href="../videos/">视频课程</a></li></ul></nav>
 <p>RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器。<a href="../">打开训练器</a> &middot; <a href="https://www.youtube.com/@RangeLabPoker">YouTube</a> &middot; <a href="https://github.com/RazHadas/rangelab">GitHub</a></p></footer>

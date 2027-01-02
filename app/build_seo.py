@@ -856,12 +856,17 @@ def build_pages(D):
             ("课程完全免费吗？", f"完全免费。共 {len(lessons)} 节短课、图表、测验与互动训练，无广告、无强制注册、无真钱。"),
             ("不花真钱也能学扑克吗？", "当然。RangeLab 没有任何真钱成分，直接对照 solver 答案练习决策即可。")])
 
+    pre_desc = (
+        f"使用 GTOpen（Apache-2.0）求解：{M['players']}-max，{M['stack']}bb 筹码，open {M['open'][0]}bb，3-bet 有利位置 3 倍、不利位置 4 倍，4-bet 2.3 倍，允许 limp，{rake}。迭代 {M['iterations']} 轮，残差 {M['gap']:.4f}bb。使用频率 ≥ {D['preMix']}% 的动作视为合理混合。"
+        if M.get('gap') is not None
+        else f"来源：{E(M['source'])}（{M['players']}-max，{M['stack']}bb 筹码，open {M['open'][0]}bb / SB 3bb，3-bet 有利位置 3 倍、不利位置 5 倍，4-bet 有利位置 2 倍、不利位置 2.5 倍，{rake}）。使用频率 ≥ {D['preMix']}% 的动作视为合理混合。"
+    )
     # ---- about
     body = f"""<h2>关于 RangeLab</h2>
 <p>RangeLab 是 {E(AUTHOR_HE)} 开发的免费开源兴趣项目（MIT 协议），帮助新手通过真实的 solver 数据学习无限注德州扑克。无广告、无强制账号、无真钱。源码和数据开放于 <a href="{REPO}">GitHub</a>，视频课程位于 <a href="{CHANNEL}">RangeLab Poker YouTube 频道</a>。</p>
 <h2 id="method">数据来源与计算方法</h2>
 <h3>Preflop 图表（100bb，6-max）</h3>
-<p>使用 GTOpen（Apache-2.0）求解：{M['players']}-max，{M['stack']}bb 筹码，open {M['open'][0]}bb，3-bet 有利位置 3 倍、不利位置 4 倍，4-bet 2.3 倍，允许 limp，{rake}。迭代 {M['iterations']} 轮，残差 {M['gap']:.4f}bb。使用频率 ≥ {D['preMix']}% 的动作视为合理混合。</p>
+<p>{pre_desc}</p>
 <h3>push/fold 图表</h3>
 <p>精确单挑 Nash 均衡（SB vs BB，5/8/10/12/15/20bb，无 ante、无抽水），通过 fictitious play 迭代 3,000 轮求得。EV 距 0 不足 0.08bb 视为两动作皆可。</p>
 <h3>Flop 后</h3>

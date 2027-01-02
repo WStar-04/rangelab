@@ -16,11 +16,11 @@
 ## 指南页面
 
 - [Preflop 图表：各位置 open range（6-max，100bb）](https://rlpoker.org/preflop-charts/): Preflop 图表是一张 169 手牌网格，展示从各个位置应该用哪些牌 open raise。
-- [UTG preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/utg/): UTG 位在 6-max 100bb 中的 solver open range：约 17% 的手牌，含全部混合手牌与精确 raise/fold 频率。
-- [HJ preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/hj/): HJ 位在 6-max 100bb 中的 solver open range：约 20% 的手牌，含全部混合手牌与精确 raise/fold 频率。
-- [CO preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/co/): CO 位在 6-max 100bb 中的 solver open range：约 26% 的手牌，含全部混合手牌与精确 raise/fold 频率。
-- [BTN preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/btn/): BTN 位在 6-max 100bb 中的 solver open range：约 36% 的手牌，含全部混合手牌与精确 raise/fold 频率。
-- [SB preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/sb/): SB 位在 6-max 100bb 中的 solver open range：约 32% 的手牌，含全部混合手牌与精确 raise/fold 频率。
+- [UTG preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/utg/): UTG 位在 6-max 100bb 中的 solver open range：约 16% 的手牌，含全部混合手牌与精确 raise/fold 频率。
+- [HJ preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/hj/): HJ 位在 6-max 100bb 中的 solver open range：约 21% 的手牌，含全部混合手牌与精确 raise/fold 频率。
+- [CO preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/co/): CO 位在 6-max 100bb 中的 solver open range：约 28% 的手牌，含全部混合手牌与精确 raise/fold 频率。
+- [BTN preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/btn/): BTN 位在 6-max 100bb 中的 solver open range：约 42% 的手牌，含全部混合手牌与精确 raise/fold 频率。
+- [SB preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/sb/): SB 位在 6-max 100bb 中的 solver open range：约 43% 的手牌，含全部混合手牌与精确 raise/fold 频率。
 - [3-bet 图表：面对 open 何时 3-bet、call 或 fold](https://rlpoker.org/3-bet-chart/): 3-bet 是 preflop 有人 open 后的再加注；3-bet 图表展示各位置面对 open 的应对策略。
 - [pot odds 表：call 所需胜率速查](https://rlpoker.org/pot-odds-chart/): pot odds（底池赔率）是 call 成本与底池大小的比例，决定了盈亏平衡所需的最低胜率。
 - [扑克 outs 表：补牌数换算百分比](https://rlpoker.org/poker-outs/): outs 是牌堆里能让你的手牌反超的剩余张数；outs 表把补牌数换算成精确百分比。

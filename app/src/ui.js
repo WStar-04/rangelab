@@ -336,7 +336,7 @@ function renderTop() {
   else if (S.mode === "vs4") h += re4Ids().map(id => chip("vs4Spots", id, spotLabel(id), S.vs4Spots.includes(id))).join("");
   else if (isVs()) h += openIds().map(id => chip("vsSpots", id, spotLabel(id), S.vsSpots.includes(id))).join("");
   else h += POSITIONS.map(p => chip("positions", p, p, S.positions.includes(p))).join("");
-  if (PRE_SETS["0"] && PRE_SETS["5"] && ["rfi", "vs", "vs3"].includes(S.mode))
+  if (PRE_SETS["0"] && PRE_SETS["5"] && ["rfi", "vs", "vs3", "vs4"].includes(S.mode))
     h += `<span>抽水：</span>` + chip("rake", "5", "5% 抽水", PRE_DATA === PRE_SETS["5"]) + chip("rake", "0", "无抽水", PRE_DATA === PRE_SETS["0"]);
   $("#filter").innerHTML = h;
 }
@@ -1362,7 +1362,11 @@ $("#dNext").onclick = newDecision;
 
 // ===== Charts =====
 function renderCharts() {
-  if (PRE_SOLVED) $("#chartSource").textContent = `前两类图表来自 preflop solver（GTOpen，${PRE_DATA.meta.players}-max，${PRE_DATA.meta.stack}bb，${PRE_DATA.meta.rake_pct ? PRE_DATA.meta.rake_pct + "% 抽水" : "无抽水"}）。双色格子表示 solver 在混合使用两种动作，或两者收益差距极小。`;
+  if (PRE_SOLVED) {
+    const src = PRE_DATA.meta.source || "";
+    const srcName = src.includes("MTT_100_GTO") ? "MTT_100_GTO，含 1bb ante" : src.includes("Cash_100_GTO") ? "Cash_100_GTO" : "GTOpen";
+    $("#chartSource").textContent = `前两类图表来自 preflop solver（${srcName}，${PRE_DATA.meta.players}-max，${PRE_DATA.meta.stack}bb，${PRE_DATA.meta.rake_pct ? PRE_DATA.meta.rake_pct + "% 抽水" : "无抽水"}）。双色格子表示 solver 在混合使用两种动作，或两者收益差距极小。`;
+  }
   document.querySelectorAll("#chartSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === S.chartMode));
   if (S.chartMode === "pf") {
     const c = (g, v, l, on) => `<button class="chip ${on ? "on" : ""}" data-g="${g}" data-p="${v}" aria-pressed="${on}">${l}</button>`;
@@ -1377,13 +1381,18 @@ function renderCharts() {
   }
   const vs = S.chartMode === "vs";
   const list = vs ? VS_SPOTS.map(x => x.id) : POSITIONS, cur = vs ? S.chartVs : S.chartPos;
-  $("#chartChips").innerHTML = list.map(p => `<button class="chip ${cur === p ? "on" : ""}" data-p="${p}" aria-pressed="${cur === p}">${vs ? spotLabel(p) : p}</button>`).join("");
+  const rakeHtml = PRE_SETS["0"] && PRE_SETS["5"]
+    ? `<span>抽水：</span>` + `<button class="chip ${PRE_DATA === PRE_SETS["5"] ? "on" : ""}" data-g="rake" data-p="5" aria-pressed="${PRE_DATA === PRE_SETS["5"]}">5% 抽水</button>`
+      + `<button class="chip ${PRE_DATA === PRE_SETS["0"] ? "on" : ""}" data-g="rake" data-p="0" aria-pressed="${PRE_DATA === PRE_SETS["0"]}">无抽水</button>`
+    : "";
+  $("#chartChips").innerHTML = list.map(p => `<button class="chip ${cur === p ? "on" : ""}" data-p="${p}" aria-pressed="${cur === p}">${vs ? spotLabel(p) : p}</button>`).join("") + rakeHtml;
   $("#chartGrid").innerHTML = vs ? gridHTML(VS[cur].hero, null, cur) : gridHTML(cur);
   $("#chartLegend").outerHTML = legendHTML(vs ? "vs" : "rfi", vs ? cur : limpsFrom(cur) ? "limp" : "").replace('<div class="legend">', '<div class="legend" id="chartLegend">');
   if (vs) { const st = vsStats(cur); $("#chartInfo").textContent = isRe(cur) || isRe4(cur) ? vsReason(cur) : VS_REASON[cur] ? `${VS_REASON[cur]} 你约用 ${Math.round(st.three)}% 3-bet，约用 ${Math.round(st.call)}% call。` : vsReason(cur); }
   else { $("#chartInfo").textContent = `${cur}：${SEAT_TIP[cur]} 你约 open ${Math.round(rangeStats(cur).pct)}% 的手牌。`; }
 }
 $("#chartChips").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b) return;
+  if (b.dataset.g === "rake") { setRake(b.dataset.p); renderCharts(); return; }
   if (b.dataset.g === "chartPf") { S.chartPf = b.dataset.p; save(); renderCharts(); return; }
   if (b.dataset.g === "chartStack") { S.chartStack = +b.dataset.p; save(); renderCharts(); return; }
   if (S.chartMode === "vs") S.chartVs = b.dataset.p; else S.chartPos = b.dataset.p; save(); renderCharts(); });

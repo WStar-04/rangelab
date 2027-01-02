@@ -1,15 +1,15 @@
 {
  "3-bet-chart": {
-  "date": "2026-12-22",
-  "hash": "9c932abe270bcc7e"
+  "date": "2027-01-02",
+  "hash": "32fa44186c5635a7"
  },
  "about": {
-  "date": "2026-12-22",
-  "hash": "6473b3c6a09df51d"
+  "date": "2027-01-02",
+  "hash": "b66de8a01bc22358"
  },
  "bb-defense-chart": {
-  "date": "2026-12-22",
-  "hash": "d7a6013cd2f6b8ad"
+  "date": "2027-01-02",
+  "hash": "8cdb15a637584279"
  },
  "c-bet-chart": {
   "date": "2026-12-22",
@@ -20,88 +20,88 @@
   "hash": "42f8f44e1e57db9a"
  },
  "hand-rankings": {
-  "date": "2026-12-22",
-  "hash": "cb07da913223d277"
+  "date": "2027-01-02",
+  "hash": "3fdb94c7238c9600"
  },
  "hands": {
-  "date": "2026-12-22",
-  "hash": "dc16000f8dd8b41f"
+  "date": "2027-01-02",
+  "hash": "606368c343db5b59"
  },
  "hands/76s": {
-  "date": "2026-12-22",
-  "hash": "ebc575fdf897a2d4"
+  "date": "2027-01-02",
+  "hash": "467925d1c15c13aa"
  },
  "hands/77": {
-  "date": "2026-12-22",
-  "hash": "620d5294fd7ee618"
+  "date": "2027-01-02",
+  "hash": "fe582960c86d3876"
  },
  "hands/a5s": {
-  "date": "2026-12-22",
-  "hash": "54f4adfbee68383b"
+  "date": "2027-01-02",
+  "hash": "8cc3bc680d291b40"
  },
  "hands/aa": {
-  "date": "2026-12-22",
-  "hash": "85778016e3ae12ed"
+  "date": "2027-01-02",
+  "hash": "8354307cab736812"
  },
  "hands/ajo": {
-  "date": "2026-12-22",
-  "hash": "6813cade2a113256"
+  "date": "2027-01-02",
+  "hash": "52aa81d50d3debd0"
  },
  "hands/ako": {
-  "date": "2026-12-22",
-  "hash": "94eb1b0a4898c901"
+  "date": "2027-01-02",
+  "hash": "36858b94227a110d"
  },
  "hands/aks": {
-  "date": "2026-12-22",
-  "hash": "48135b8a5c0e79a2"
+  "date": "2027-01-02",
+  "hash": "1f81ac3215b5440e"
  },
  "hands/aqo": {
-  "date": "2026-12-22",
-  "hash": "fc33b8f1d457bf24"
+  "date": "2027-01-02",
+  "hash": "95986d82c59e55b8"
  },
  "hands/aqs": {
-  "date": "2026-12-22",
-  "hash": "1ea66c2e211781f0"
+  "date": "2027-01-02",
+  "hash": "e0714fd09a3af65d"
  },
  "hands/jj": {
-  "date": "2026-12-22",
-  "hash": "53ba99ee023d2d21"
+  "date": "2027-01-02",
+  "hash": "84c180e4f5f7b7ec"
  },
  "hands/k9o": {
-  "date": "2026-12-22",
-  "hash": "9297dad1aa854765"
+  "date": "2027-01-02",
+  "hash": "658c1ca3b602bbf3"
  },
  "hands/kjs": {
-  "date": "2026-12-22",
-  "hash": "5c23f6829e4742d8"
+  "date": "2027-01-02",
+  "hash": "550e578800fe5822"
  },
  "hands/kk": {
-  "date": "2026-12-22",
-  "hash": "cc4ff4ded4bc04be"
+  "date": "2027-01-02",
+  "hash": "8bd31ab267f1a05f"
  },
  "hands/kqo": {
-  "date": "2026-12-22",
-  "hash": "13fb9d24445e27c8"
+  "date": "2027-01-02",
+  "hash": "a7badb169342cb5f"
  },
  "hands/qjs": {
-  "date": "2026-12-22",
-  "hash": "0faca0aee3838c12"
+  "date": "2027-01-02",
+  "hash": "f6ae8ebc36abe044"
  },
  "hands/qq": {
-  "date": "2026-12-22",
-  "hash": "0c65b420760c1c0d"
+  "date": "2027-01-02",
+  "hash": "64827847c24927c0"
  },
  "hands/t9s": {
-  "date": "2026-12-22",
-  "hash": "35a7e2cc9ac7704f"
+  "date": "2027-01-02",
+  "hash": "b24a20684878a337"
  },
  "hands/tt": {
-  "date": "2026-12-22",
-  "hash": "96e210eb2ce131da"
+  "date": "2027-01-02",
+  "hash": "cefafab7149b0bb2"
  },
  "learn-poker": {
-  "date": "2026-12-22",
-  "hash": "51f1a0c8ccb8303a"
+  "date": "2027-01-02",
+  "hash": "e6429ff3d49b5cc4"
  },
  "learn/basics": {
   "date": "2026-12-22",
@@ -200,44 +200,44 @@
   "hash": "1545a2c8baa137df"
  },
  "poker-positions": {
-  "date": "2026-12-22",
-  "hash": "e37869f7b35e3ace"
+  "date": "2027-01-02",
+  "hash": "7af5495a0befe208"
  },
  "poker-quiz": {
-  "date": "2026-12-22",
-  "hash": "c611a34276b25abd"
+  "date": "2027-01-02",
+  "hash": "21b82239678a5b35"
  },
  "pot-odds-chart": {
   "date": "2026-12-22",
   "hash": "e5d528288d89d053"
  },
  "preflop-charts": {
-  "date": "2026-12-22",
-  "hash": "4c1cd8ca1ac7ddfe"
+  "date": "2027-01-02",
+  "hash": "7f7b60f7c9c7462d"
  },
  "preflop-charts/btn": {
-  "date": "2026-12-22",
-  "hash": "e936fdc96ddc7c16"
+  "date": "2027-01-02",
+  "hash": "f775ea0c3762012d"
  },
  "preflop-charts/co": {
-  "date": "2026-12-22",
-  "hash": "2d365784f4cdb789"
+  "date": "2027-01-02",
+  "hash": "24225dcf4c48c5ec"
  },
  "preflop-charts/hj": {
-  "date": "2026-12-22",
-  "hash": "b31f0000ace6804b"
+  "date": "2027-01-02",
+  "hash": "59511bfa126ba457"
  },
  "preflop-charts/rake-vs-no-rake": {
-  "date": "2026-12-22",
-  "hash": "ab7456639d646ef5"
+  "date": "2027-01-02",
+  "hash": "e737d0b735ca185e"
  },
  "preflop-charts/sb": {
-  "date": "2026-12-22",
-  "hash": "9d4bb0cd0d1d7bd4"
+  "date": "2027-01-02",
+  "hash": "8e7fda17574dc817"
  },
  "preflop-charts/utg": {
-  "date": "2026-12-22",
-  "hash": "680673be89d49af2"
+  "date": "2027-01-02",
+  "hash": "681a3278815e72a7"
  },
  "push-fold-chart": {
   "date": "2026-12-22",

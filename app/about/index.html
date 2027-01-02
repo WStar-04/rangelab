@@ -87,7 +87,7 @@
    "author": {
     "@id": "https://rlpoker.org/about/#raz"
    },
-   "dateModified": "2026-12-22",
+   "dateModified": "2027-01-02",
    "primaryImageOfPage": "https://rlpoker.org/og-image.jpg"
   },
   {
@@ -314,7 +314,7 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 <p>RangeLab 是 Raz Hadas 开发的免费开源兴趣项目（MIT 协议），帮助新手通过真实的 solver 数据学习无限注德州扑克。无广告、无强制账号、无真钱。源码和数据开放于 <a href="https://github.com/RazHadas/rangelab">GitHub</a>，视频课程位于 <a href="https://www.youtube.com/@RangeLabPoker">RangeLab Poker YouTube 频道</a>。</p>
 <h2 id="method">数据来源与计算方法</h2>
 <h3>Preflop 图表（100bb，6-max）</h3>
-<p>使用 GTOpen（Apache-2.0）求解：6-max，100bb 筹码，open 2.5bb，3-bet 有利位置 3 倍、不利位置 4 倍，4-bet 2.3 倍，允许 limp，5% 抽水，封顶 3bb。迭代 150 轮，残差 0.0098bb。使用频率 ≥ 15% 的动作视为合理混合。</p>
+<p>来源：jensbaagaard/poker-practice (Cash_100_GTO.json, 6-max 100bb mixed solver output)（6-max，100bb 筹码，open 2.5bb / SB 3bb，3-bet 有利位置 3 倍、不利位置 5 倍，4-bet 有利位置 2 倍、不利位置 2.5 倍，5% 抽水，封顶 3bb）。使用频率 ≥ 15% 的动作视为合理混合。</p>
 <h3>push/fold 图表</h3>
 <p>精确单挑 Nash 均衡（SB vs BB，5/8/10/12/15/20bb，无 ante、无抽水），通过 fictitious play 迭代 3,000 轮求得。EV 距 0 不足 0.08bb 视为两动作皆可。</p>
 <h3>Flop 后</h3>
@@ -329,7 +329,7 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 <h2>在免费训练器中练习</h2>
 <p>RangeLab 是一个免费的扑克训练器：无注册、无广告，支持手机和离线使用。本页的每个数字都来自训练器判分所用的同一套数据。</p>
 <div class="cta"><a class="btn" href="../#train">打开训练器</a><a class="btn alt" href="https://github.com/RazHadas/rangelab">GitHub 源码</a></div>
-<p class="meta">作者：<a href="../about/">Raz Hadas</a> &middot; 更新于 <bdi dir="ltr">2026-12-22</bdi> &middot; <a href="../about/#method">数据来源与方法</a></p>
+<p class="meta">作者：<a href="../about/">Raz Hadas</a> &middot; 更新于 <bdi dir="ltr">2027-01-02</bdi> &middot; <a href="../about/#method">数据来源与方法</a></p>
 </main>
 <footer class="foot"><nav aria-label="主题"><ul><li><a href="../preflop-charts/">Preflop 图表</a></li><li><a href="../3-bet-chart/">3-bet 图表</a></li><li><a href="../pot-odds-chart/">pot odds</a></li><li><a href="../poker-outs/">outs 表</a></li><li><a href="../rule-of-2-and-4/">4-2 法则</a></li><li><a href="../hand-rankings/">牌型大小</a></li><li><a href="../poker-positions/">位置</a></li><li><a href="../texas-holdem-rules/">扑克规则</a></li><li><a href="../push-fold-chart/">push/fold</a></li><li><a href="../glossary/">术语表</a></li><li><a href="../poker-quiz/">扑克测验</a></li><li><a href="../hands/">起手牌</a></li><li><a href="../bb-defense-chart/">BB 防守图表</a></li><li><a href="../c-bet-chart/">c-bet 图表</a></li><li><a href="../poker-odds-chart/">扑克概率表</a></li><li><a href="../learn-poker/">学习扑克</a></li><li><a href="../about/">关于</a></li><li><a href="../videos/">视频课程</a></li></ul></nav>
 <p>RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器。<a href="../">打开训练器</a> &middot; <a href="https://www.youtube.com/@RangeLabPoker">YouTube</a> &middot; <a href="https://github.com/RazHadas/rangelab">GitHub</a></p></footer>

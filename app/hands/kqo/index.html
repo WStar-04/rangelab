@@ -97,7 +97,7 @@
    "author": {
     "@id": "https://rlpoker.org/about/#raz"
    },
-   "dateModified": "2026-12-22",
+   "dateModified": "2027-01-02",
    "primaryImageOfPage": "https://rlpoker.org/og-image.jpg"
   },
   {
@@ -140,7 +140,7 @@
      "name": "BB 面对 BTN open 拿 KQo 应该 3-bet 还是 call？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "在 6-max 100bb 解中：3-bet 45%，call 55%，fold 0%。"
+      "text": "在 6-max 100bb 解中：3-bet 22%，call 78%，fold 0%。"
      }
     }
    ]
@@ -296,7 +296,7 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 <main>
 <p class="crumb"><a href="../../">RangeLab</a> &rsaquo; <a href="../../hands/">起手牌</a> &rsaquo; KQo</p>
 <h1>K-Q offsuit (KQo) preflop 怎么打</h1>
-<p class="answer">K-Q offsuit (KQo) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，0% 做 3-bet，1% 做 call；在 BB 面对 BTN open 时：45% 做 3-bet，55% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。</p>
+<p class="answer">K-Q offsuit (KQo) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，79% 做 3-bet，21% 做 call；在 BB 面对 BTN open 时：22% 做 3-bet，78% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。</p>
 <div class="cta"><a class="btn" href="../../#train">免费练习起手牌</a><a class="btn alt" href="../../#charts">打开互动图表</a></div>
 <h2>无人 open 时用 <bdi dir="ltr">KQo</bdi> 开池</h2>
 <div class="tw"><table class="t"><caption><bdi dir="ltr">KQo</bdi>：solver 在各位置的 open 频率（6-max，100bb）</caption><thead><tr><th scope="col">位置</th><th scope="col" class=n>raise</th><th scope="col" class=n>limp</th><th scope="col" class=n>fold</th></tr></thead><tbody>
@@ -304,25 +304,25 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 <tr><th scope="row"><bdi dir="ltr">HJ</bdi></th><td class=n>100%</td><td class=n>—</td><td class=n>0%</td></tr>
 <tr><th scope="row"><bdi dir="ltr">CO</bdi></th><td class=n>100%</td><td class=n>—</td><td class=n>0%</td></tr>
 <tr><th scope="row"><bdi dir="ltr">BTN</bdi></th><td class=n>100%</td><td class=n>—</td><td class=n>0%</td></tr>
-<tr><th scope="row"><bdi dir="ltr">SB</bdi></th><td class=n>97%</td><td class=n>3%</td><td class=n>0%</td></tr>
+<tr><th scope="row"><bdi dir="ltr">SB</bdi></th><td class=n>100%</td><td class=n>0%</td><td class=n>0%</td></tr>
 </tbody></table></div>
 <h2>面对 open：<bdi dir="ltr">KQo</bdi> 的 3-bet、call 或 fold</h2>
 <div class="tw"><table class="t"><caption><bdi dir="ltr">KQo</bdi> 面对 2.5bb open</caption><thead><tr><th scope="col">场景</th><th scope="col" class=n>3-bet</th><th scope="col" class=n>call</th><th scope="col" class=n>fold</th><th scope="col">最高频</th></tr></thead><tbody>
-<tr><th scope="row"><bdi dir="ltr">HJ</bdi> vs <bdi dir="ltr">UTG</bdi> open</th><td class=n>0%</td><td class=n>0%</td><td class=n>100%</td><td>fold</td></tr>
-<tr><th scope="row"><bdi dir="ltr">CO</bdi> vs <bdi dir="ltr">UTG</bdi> open</th><td class=n>0%</td><td class=n>0%</td><td class=n>100%</td><td>fold</td></tr>
-<tr><th scope="row"><bdi dir="ltr">CO</bdi> vs <bdi dir="ltr">HJ</bdi> open</th><td class=n>0%</td><td class=n>0%</td><td class=n>100%</td><td>fold</td></tr>
-<tr><th scope="row"><bdi dir="ltr">BTN</bdi> vs <bdi dir="ltr">UTG</bdi> open</th><td class=n>0%</td><td class=n>0%</td><td class=n>100%</td><td>fold</td></tr>
-<tr><th scope="row"><bdi dir="ltr">BTN</bdi> vs <bdi dir="ltr">HJ</bdi> open</th><td class=n>0%</td><td class=n>0%</td><td class=n>100%</td><td>fold</td></tr>
-<tr><th scope="row"><bdi dir="ltr">BTN</bdi> vs <bdi dir="ltr">CO</bdi> open</th><td class=n>0%</td><td class=n>1%</td><td class=n>99%</td><td>fold</td></tr>
-<tr><th scope="row"><bdi dir="ltr">SB</bdi> vs <bdi dir="ltr">UTG</bdi> open</th><td class=n>2%</td><td class=n>97%</td><td class=n>1%</td><td>call</td></tr>
-<tr><th scope="row"><bdi dir="ltr">SB</bdi> vs <bdi dir="ltr">HJ</bdi> open</th><td class=n>0%</td><td class=n>100%</td><td class=n>0%</td><td>call</td></tr>
-<tr><th scope="row"><bdi dir="ltr">SB</bdi> vs <bdi dir="ltr">CO</bdi> open</th><td class=n>0%</td><td class=n>100%</td><td class=n>0%</td><td>call</td></tr>
-<tr><th scope="row"><bdi dir="ltr">SB</bdi> vs <bdi dir="ltr">BTN</bdi> open</th><td class=n>0%</td><td class=n>100%</td><td class=n>0%</td><td>call</td></tr>
-<tr><th scope="row"><bdi dir="ltr">BB</bdi> vs <bdi dir="ltr">UTG</bdi> open</th><td class=n>4%</td><td class=n>96%</td><td class=n>0%</td><td>call</td></tr>
-<tr><th scope="row"><bdi dir="ltr">BB</bdi> vs <bdi dir="ltr">HJ</bdi> open</th><td class=n>1%</td><td class=n>99%</td><td class=n>0%</td><td>call</td></tr>
-<tr><th scope="row"><bdi dir="ltr">BB</bdi> vs <bdi dir="ltr">CO</bdi> open</th><td class=n>6%</td><td class=n>94%</td><td class=n>0%</td><td>call</td></tr>
-<tr><th scope="row"><bdi dir="ltr">BB</bdi> vs <bdi dir="ltr">BTN</bdi> open</th><td class=n>45%</td><td class=n>55%</td><td class=n>0%</td><td>call</td></tr>
-<tr><th scope="row"><bdi dir="ltr">BB</bdi> vs <bdi dir="ltr">SB</bdi> open</th><td class=n>100%</td><td class=n>0%</td><td class=n>0%</td><td>3-bet</td></tr>
+<tr><th scope="row"><bdi dir="ltr">HJ</bdi> vs <bdi dir="ltr">UTG</bdi> open</th><td class=n>29%</td><td class=n>0%</td><td class=n>71%</td><td>fold</td></tr>
+<tr><th scope="row"><bdi dir="ltr">CO</bdi> vs <bdi dir="ltr">UTG</bdi> open</th><td class=n>65%</td><td class=n>0%</td><td class=n>35%</td><td>3-bet</td></tr>
+<tr><th scope="row"><bdi dir="ltr">CO</bdi> vs <bdi dir="ltr">HJ</bdi> open</th><td class=n>61%</td><td class=n>0%</td><td class=n>39%</td><td>3-bet</td></tr>
+<tr><th scope="row"><bdi dir="ltr">BTN</bdi> vs <bdi dir="ltr">UTG</bdi> open</th><td class=n>67%</td><td class=n>0%</td><td class=n>33%</td><td>3-bet</td></tr>
+<tr><th scope="row"><bdi dir="ltr">BTN</bdi> vs <bdi dir="ltr">HJ</bdi> open</th><td class=n>72%</td><td class=n>28%</td><td class=n>0%</td><td>3-bet</td></tr>
+<tr><th scope="row"><bdi dir="ltr">BTN</bdi> vs <bdi dir="ltr">CO</bdi> open</th><td class=n>79%</td><td class=n>21%</td><td class=n>0%</td><td>3-bet</td></tr>
+<tr><th scope="row"><bdi dir="ltr">SB</bdi> vs <bdi dir="ltr">UTG</bdi> open</th><td class=n>0%</td><td class=n>0%</td><td class=n>100%</td><td>fold</td></tr>
+<tr><th scope="row"><bdi dir="ltr">SB</bdi> vs <bdi dir="ltr">HJ</bdi> open</th><td class=n>100%</td><td class=n>0%</td><td class=n>0%</td><td>3-bet</td></tr>
+<tr><th scope="row"><bdi dir="ltr">SB</bdi> vs <bdi dir="ltr">CO</bdi> open</th><td class=n>100%</td><td class=n>0%</td><td class=n>0%</td><td>3-bet</td></tr>
+<tr><th scope="row"><bdi dir="ltr">SB</bdi> vs <bdi dir="ltr">BTN</bdi> open</th><td class=n>100%</td><td class=n>0%</td><td class=n>0%</td><td>3-bet</td></tr>
+<tr><th scope="row"><bdi dir="ltr">BB</bdi> vs <bdi dir="ltr">UTG</bdi> open</th><td class=n>42%</td><td class=n>58%</td><td class=n>0%</td><td>call</td></tr>
+<tr><th scope="row"><bdi dir="ltr">BB</bdi> vs <bdi dir="ltr">HJ</bdi> open</th><td class=n>25%</td><td class=n>75%</td><td class=n>0%</td><td>call</td></tr>
+<tr><th scope="row"><bdi dir="ltr">BB</bdi> vs <bdi dir="ltr">CO</bdi> open</th><td class=n>51%</td><td class=n>49%</td><td class=n>0%</td><td>3-bet</td></tr>
+<tr><th scope="row"><bdi dir="ltr">BB</bdi> vs <bdi dir="ltr">BTN</bdi> open</th><td class=n>22%</td><td class=n>78%</td><td class=n>0%</td><td>call</td></tr>
+<tr><th scope="row"><bdi dir="ltr">BB</bdi> vs <bdi dir="ltr">SB</bdi> open</th><td class=n>16%</td><td class=n>84%</td><td class=n>0%</td><td>call</td></tr>
 </tbody></table></div>
 <h2><bdi dir="ltr">KQo</bdi> 短筹码策略（push/fold）</h2>
 <div class="tw"><table class="t"><caption>单挑 Nash 均衡（SB vs BB，无 ante），EV 相对 fold。</caption><thead><tr><th scope="col">筹码深度</th><th scope="col" class=n>SB all-in EV</th><th scope="col">动作</th><th scope="col" class=n>BB call EV</th><th scope="col">动作</th></tr></thead><tbody>
@@ -344,12 +344,12 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 <h3>UTG 可以用 KQo open 吗？</h3>
 <p>在 solver 解中，UTG 持有 KQo 时 100% 选择 raise，0% 选择 fold。</p>
 <h3>BB 面对 BTN open 拿 KQo 应该 3-bet 还是 call？</h3>
-<p>在 6-max 100bb 解中：3-bet 45%，call 55%，fold 0%。</p>
+<p>在 6-max 100bb 解中：3-bet 22%，call 78%，fold 0%。</p>
 </section>
 <h2>在免费训练器中练习</h2>
 <p>RangeLab 是一个免费的扑克训练器：无注册、无广告，支持手机和离线使用。本页的每个数字都来自训练器判分所用的同一套数据。</p>
 <div class="cta"><a class="btn" href="../../#train">免费练习起手牌</a><a class="btn alt" href="../../#charts">打开互动图表</a></div>
-<p class="meta">作者：<a href="../../about/">Raz Hadas</a> &middot; 更新于 <bdi dir="ltr">2026-12-22</bdi> &middot; <a href="../../about/#method">数据来源与方法</a></p>
+<p class="meta">作者：<a href="../../about/">Raz Hadas</a> &middot; 更新于 <bdi dir="ltr">2027-01-02</bdi> &middot; <a href="../../about/#method">数据来源与方法</a></p>
 </main>
 <footer class="foot"><nav aria-label="主题"><ul><li><a href="../../preflop-charts/">Preflop 图表</a></li><li><a href="../../3-bet-chart/">3-bet 图表</a></li><li><a href="../../pot-odds-chart/">pot odds</a></li><li><a href="../../poker-outs/">outs 表</a></li><li><a href="../../rule-of-2-and-4/">4-2 法则</a></li><li><a href="../../hand-rankings/">牌型大小</a></li><li><a href="../../poker-positions/">位置</a></li><li><a href="../../texas-holdem-rules/">扑克规则</a></li><li><a href="../../push-fold-chart/">push/fold</a></li><li><a href="../../glossary/">术语表</a></li><li><a href="../../poker-quiz/">扑克测验</a></li><li><a href="../../hands/">起手牌</a></li><li><a href="../../bb-defense-chart/">BB 防守图表</a></li><li><a href="../../c-bet-chart/">c-bet 图表</a></li><li><a href="../../poker-odds-chart/">扑克概率表</a></li><li><a href="../../learn-poker/">学习扑克</a></li><li><a href="../../about/">关于</a></li><li><a href="../../videos/">视频课程</a></li></ul></nav>
 <p>RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器。<a href="../../">打开训练器</a> &middot; <a href="https://www.youtube.com/@RangeLabPoker">YouTube</a> &middot; <a href="https://github.com/RazHadas/rangelab">GitHub</a></p></footer>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>德州扑克位置详解：UTG、HJ、CO、BTN、SB、BB</title>
-<meta name="description" content="6-max 德州扑克位置说明：行动顺序、各位置优势以及 solver open 频率（17% 到 36%）。">
+<meta name="description" content="6-max 德州扑克位置说明：行动顺序、各位置优势以及 solver open 频率（16% 到 42%）。">
 <link rel="canonical" href="https://rlpoker.org/poker-positions/">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <meta name="author" content="Raz Hadas">
@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="RangeLab">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:title" content="德州扑克位置详解：UTG、HJ、CO、BTN、SB、BB">
-<meta property="og:description" content="6-max 德州扑克位置说明：行动顺序、各位置优势以及 solver open 频率（17% 到 36%）。">
+<meta property="og:description" content="6-max 德州扑克位置说明：行动顺序、各位置优势以及 solver open 频率（16% 到 42%）。">
 <meta property="og:url" content="https://rlpoker.org/poker-positions/">
 <meta property="og:image" content="https://rlpoker.org/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="德州扑克位置详解：UTG、HJ、CO、BTN、SB、BB">
-<meta name="twitter:description" content="6-max 德州扑克位置说明：行动顺序、各位置优势以及 solver open 频率（17% 到 36%）。">
+<meta name="twitter:description" content="6-max 德州扑克位置说明：行动顺序、各位置优势以及 solver open 频率（16% 到 42%）。">
 <meta name="twitter:image" content="https://rlpoker.org/og-image.jpg">
 <meta name="theme-color" content="#0f4a42">
 <link rel="icon" href="../icon-192.png">
@@ -69,7 +69,7 @@
    "@id": "https://rlpoker.org/poker-positions/#page",
    "url": "https://rlpoker.org/poker-positions/",
    "name": "德州扑克位置详解：UTG、HJ、CO、BTN、SB、BB",
-   "description": "6-max 德州扑克位置说明：行动顺序、各位置优势以及 solver open 频率（17% 到 36%）。",
+   "description": "6-max 德州扑克位置说明：行动顺序、各位置优势以及 solver open 频率（16% 到 42%）。",
    "inLanguage": "zh-CN",
    "keywords": "扑克位置, UTG, HJ, CO, BTN, SB, BB, 6-max",
    "about": [
@@ -106,7 +106,7 @@
    "author": {
     "@id": "https://rlpoker.org/about/#raz"
    },
-   "dateModified": "2026-12-22",
+   "dateModified": "2027-01-02",
    "primaryImageOfPage": "https://rlpoker.org/og-image.jpg"
   },
   {
@@ -151,7 +151,7 @@
      "name": "哪个位置最好？",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "BTN。因为 flop 后全程最后行动，可以 open 最宽的 range（约 36%）。"
+      "text": "BTN。因为 flop 后全程最后行动，可以 open 最宽的 range（约 42%）。"
      }
     },
     {
@@ -331,15 +331,15 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 <main>
 <p class="crumb"><a href="../">RangeLab</a> &rsaquo; 位置</p>
 <h1>德州扑克位置详解（6-max）</h1>
-<p class="answer"><strong>位置是指你相对 BTN（庄位）的座位顺序，决定了每轮何时行动——越靠后信息越多。</strong> 6-max 按 preflop 行动顺序为：UTG、HJ、CO、BTN、SB、BB。Flop 后盲注位先行动、BTN 最后行动，因此 BTN 是最佳位置（solver open 36%，而 UTG 仅 17%）。</p>
+<p class="answer"><strong>位置是指你相对 BTN（庄位）的座位顺序，决定了每轮何时行动——越靠后信息越多。</strong> 6-max 按 preflop 行动顺序为：UTG、HJ、CO、BTN、SB、BB。Flop 后盲注位先行动、BTN 最后行动，因此 BTN 是最佳位置（solver open 42%，而 UTG 仅 16%）。</p>
 <div class="cta"><a class="btn" href="../#train">免费练习各位置 open</a><a class="btn alt" href="../#learn/position">阅读位置课程</a></div>
 <h2>6-max 牌桌的 6 个位置</h2>
 <div class="tw"><table class="t"><caption>行动顺序与 open range（6-max，100bb）</caption><thead><tr><th scope="col">位置</th><th scope="col" class=n>preflop 顺序</th><th scope="col" class=n>flop 后顺序</th><th scope="col">open 频率（solver）</th><th scope="col">说明</th></tr></thead><tbody>
-<tr><th scope="row">UTG</th><td class=n>1</td><td class=n>3</td><td>17%</td><td>翻前第一个行动。后面还有 5 名玩家，因此只玩强牌。</td></tr>
-<tr><th scope="row">HJ</th><td class=n>2</td><td class=n>4</td><td>20%</td><td>后面还有 4 名玩家，依然需要打得比较紧。</td></tr>
-<tr><th scope="row">CO</th><td class=n>3</td><td class=n>5</td><td>26%</td><td>后面还有 3 名玩家，可以 open 更多手牌。</td></tr>
-<tr><th scope="row">BTN</th><td class=n>4</td><td class=n>6</td><td>36%</td><td>庄家位。Flop 后最后一个行动，这里可以 open 最宽的 range。</td></tr>
-<tr><th scope="row">SB</th><td class=n>5</td><td class=n>1</td><td>32% + 36% limp</td><td>已投入 0.5bb。Flop 后第一个行动，处于不利位置。</td></tr>
+<tr><th scope="row">UTG</th><td class=n>1</td><td class=n>3</td><td>16%</td><td>翻前第一个行动。后面还有 5 名玩家，因此只玩强牌。</td></tr>
+<tr><th scope="row">HJ</th><td class=n>2</td><td class=n>4</td><td>21%</td><td>后面还有 4 名玩家，依然需要打得比较紧。</td></tr>
+<tr><th scope="row">CO</th><td class=n>3</td><td class=n>5</td><td>28%</td><td>后面还有 3 名玩家，可以 open 更多手牌。</td></tr>
+<tr><th scope="row">BTN</th><td class=n>4</td><td class=n>6</td><td>42%</td><td>庄家位。Flop 后最后一个行动，这里可以 open 最宽的 range。</td></tr>
+<tr><th scope="row">SB</th><td class=n>5</td><td class=n>1</td><td>43% + 0% limp</td><td>已投入 0.5bb。Flop 后第一个行动，处于不利位置。</td></tr>
 <tr><th scope="row">BB</th><td class=n>6</td><td class=n>2</td><td>—（防守位）</td><td>已投入 1bb，因此 call 价格便宜。</td></tr>
 </tbody></table></div>
 <h2>为什么位置如此重要</h2>
@@ -353,7 +353,7 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 <h3>什么是 SB 和 BB？</h3>
 <p>SB（0.5bb）和 BB（1bb）是发牌前强制投入的盲注，位于 BTN 左侧，flop 后最先行动。</p>
 <h3>哪个位置最好？</h3>
-<p>BTN。因为 flop 后全程最后行动，可以 open 最宽的 range（约 36%）。</p>
+<p>BTN。因为 flop 后全程最后行动，可以 open 最宽的 range（约 42%）。</p>
 <h3>什么是 UTG？</h3>
 <p>UTG（枪口位）是 preflop 第一个行动的位置，身后还有 5 名玩家，因此只玩最紧的 range。</p>
 <h3>HJ 和 CO 在哪里？</h3>
@@ -364,7 +364,7 @@ ul.hl{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:
 <h2>在免费训练器中练习</h2>
 <p>RangeLab 是一个免费的扑克训练器：无注册、无广告，支持手机和离线使用。本页的每个数字都来自训练器判分所用的同一套数据。</p>
 <div class="cta"><a class="btn" href="../#train">免费练习各位置 open</a><a class="btn alt" href="../#learn/position">阅读位置课程</a></div>
-<p class="meta">作者：<a href="../about/">Raz Hadas</a> &middot; 更新于 <bdi dir="ltr">2026-12-22</bdi> &middot; <a href="../about/#method">数据来源与方法</a></p>
+<p class="meta">作者：<a href="../about/">Raz Hadas</a> &middot; 更新于 <bdi dir="ltr">2027-01-02</bdi> &middot; <a href="../about/#method">数据来源与方法</a></p>
 </main>
 <footer class="foot"><nav aria-label="主题"><ul><li><a href="../preflop-charts/">Preflop 图表</a></li><li><a href="../3-bet-chart/">3-bet 图表</a></li><li><a href="../pot-odds-chart/">pot odds</a></li><li><a href="../poker-outs/">outs 表</a></li><li><a href="../rule-of-2-and-4/">4-2 法则</a></li><li><a href="../hand-rankings/">牌型大小</a></li><li><a href="../poker-positions/">位置</a></li><li><a href="../texas-holdem-rules/">扑克规则</a></li><li><a href="../push-fold-chart/">push/fold</a></li><li><a href="../glossary/">术语表</a></li><li><a href="../poker-quiz/">扑克测验</a></li><li><a href="../hands/">起手牌</a></li><li><a href="../bb-defense-chart/">BB 防守图表</a></li><li><a href="../c-bet-chart/">c-bet 图表</a></li><li><a href="../poker-odds-chart/">扑克概率表</a></li><li><a href="../learn-poker/">学习扑克</a></li><li><a href="../about/">关于</a></li><li><a href="../videos/">视频课程</a></li></ul></nav>
 <p>RangeLab 是一个免费开源的 6-max 无限制德州扑克训练器。<a href="../">打开训练器</a> &middot; <a href="https://www.youtube.com/@RangeLabPoker">YouTube</a> &middot; <a href="https://github.com/RazHadas/rangelab">GitHub</a></p></footer>

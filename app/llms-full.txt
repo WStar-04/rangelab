@@ -16,11 +16,11 @@
 ## 指南页面
 
 - [Preflop 图表：各位置 open range（6-max，100bb）](https://rlpoker.org/preflop-charts/): Preflop 图表是一张 169 手牌网格，展示从各个位置应该用哪些牌 open raise。
-- [UTG preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/utg/): UTG 位在 6-max 100bb 中的 solver open range：约 17% 的手牌，含全部混合手牌与精确 raise/fold 频率。
-- [HJ preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/hj/): HJ 位在 6-max 100bb 中的 solver open range：约 20% 的手牌，含全部混合手牌与精确 raise/fold 频率。
-- [CO preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/co/): CO 位在 6-max 100bb 中的 solver open range：约 26% 的手牌，含全部混合手牌与精确 raise/fold 频率。
-- [BTN preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/btn/): BTN 位在 6-max 100bb 中的 solver open range：约 36% 的手牌，含全部混合手牌与精确 raise/fold 频率。
-- [SB preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/sb/): SB 位在 6-max 100bb 中的 solver open range：约 32% 的手牌，含全部混合手牌与精确 raise/fold 频率。
+- [UTG preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/utg/): UTG 位在 6-max 100bb 中的 solver open range：约 16% 的手牌，含全部混合手牌与精确 raise/fold 频率。
+- [HJ preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/hj/): HJ 位在 6-max 100bb 中的 solver open range：约 21% 的手牌，含全部混合手牌与精确 raise/fold 频率。
+- [CO preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/co/): CO 位在 6-max 100bb 中的 solver open range：约 28% 的手牌，含全部混合手牌与精确 raise/fold 频率。
+- [BTN preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/btn/): BTN 位在 6-max 100bb 中的 solver open range：约 42% 的手牌，含全部混合手牌与精确 raise/fold 频率。
+- [SB preflop 图表：6-max open range](https://rlpoker.org/preflop-charts/sb/): SB 位在 6-max 100bb 中的 solver open range：约 43% 的手牌，含全部混合手牌与精确 raise/fold 频率。
 - [3-bet 图表：面对 open 何时 3-bet、call 或 fold](https://rlpoker.org/3-bet-chart/): 3-bet 是 preflop 有人 open 后的再加注；3-bet 图表展示各位置面对 open 的应对策略。
 - [pot odds 表：call 所需胜率速查](https://rlpoker.org/pot-odds-chart/): pot odds（底池赔率）是 call 成本与底池大小的比例，决定了盈亏平衡所需的最低胜率。
 - [扑克 outs 表：补牌数换算百分比](https://rlpoker.org/poker-outs/): outs 是牌堆里能让你的手牌反超的剩余张数；outs 表把补牌数换算成精确百分比。
@@ -92,19 +92,19 @@
 
 Preflop 图表是一张 169 手牌网格，展示从各个位置应该用哪些牌 open raise。
 
-在 6-max 100bb 现金局中，越靠前的位置 open 越紧。solver 在 UTG open 约 17%，HJ 约 20%，CO 约 26%，BTN 约 36%。SB 约 32% raise、36% limp，其他位置基本不 limp。
+在 6-max 100bb 现金局中，越靠前的位置 open 越紧。solver 在 UTG open 约 16%，HJ 约 21%，CO 约 28%，BTN 约 42%。SB 约 43% raise、0% limp，其他位置基本不 limp。
 
 问：什么是 preflop 图表？
 答：Preflop 图表展示某个位置在特定场景下，169 种起手牌各自应该 raise、call 还是 fold。它以 13×13 网格呈现：对子在对角线上，同花在右上，杂色在左下。
 
 问：6-max 各位置应该 open 多少手牌？
-答：根据 6-max 100bb solver 解：UTG 约 17%，HJ 约 20%，CO 约 26%，BTN 约 36%；SB 约 32% raise 加 36% limp。
+答：根据 6-max 100bb solver 解：UTG 约 16%，HJ 约 21%，CO 约 28%，BTN 约 42%；SB 约 43% raise 加 0% limp。
 
 问：这些图表是 GTO 吗？
 答：它们来自 GTOpen solver 计算（6-max，100bb，open 2.5bb，5% 抽水，封顶 3bb）。它通过翻后胜率实现率估计而非逐 flop 求解，因此边缘混合频次为近似值，但整体 range 是 solver 输出而非人工手写。
 
 问：Preflop 应该 limp 吗？
-答：仅在 SB。本解中其他位置基本不 limp；SB 因为身后只剩 BB 且已投入 0.5bb，约 36% 的手牌选择 limp。
+答：仅在 SB。本解中其他位置基本不 limp；SB 因为身后只剩 BB 且已投入 0.5bb，约 0% 的手牌选择 limp。
 
 问：如何记住 preflop 图表？
 答：建议一次专注一个位置，从 BTN 和 UTG 开始，重点练习每个 range 的边缘手牌直到形成直觉。RangeLab 的训练器会优先抽考边缘手牌。
@@ -112,24 +112,24 @@ Preflop 图表是一张 169 手牌网格，展示从各个位置应该用哪些�
 ### UTG preflop 图表：6-max open range
 链接：https://rlpoker.org/preflop-charts/utg/
 
-在 6-max 100bb 中，前面全 fold 到 UTG 时，大约 open 17% 的手牌。其中 26 类手牌总是 raise，24 类为混合策略，其余 fold。翻前第一个行动。后面还有 5 名玩家，因此只玩强牌。
+在 6-max 100bb 中，前面全 fold 到 UTG 时，大约 open 16% 的手牌。其中 33 类手牌总是 raise，10 类为混合策略，其余 fold。翻前第一个行动。后面还有 5 名玩家，因此只玩强牌。
 
 问：UTG 位应该 open 多少比例的手牌？
-答：在 6-max 100bb 解中，约 17%。
+答：在 6-max 100bb 解中，约 16%。
 
 问：UTG 位可以 limp 吗？
 答：不建议。solver 在该位置只用 raise 或 fold，limp 会让盲注便宜入池并放弃主动权。
 
 问：UTG 位拿 A5s 要 raise 吗？
-答：在 solver 解中 A5s：raise 99%，fold 0%。
+答：在 solver 解中 A5s：raise 100%，fold 0%。
 
 ### HJ preflop 图表：6-max open range
 链接：https://rlpoker.org/preflop-charts/hj/
 
-在 6-max 100bb 中，前面全 fold 到 HJ 时，大约 open 20% 的手牌。其中 38 类手牌总是 raise，12 类为混合策略，其余 fold。后面还有 4 名玩家，依然需要打得比较紧。
+在 6-max 100bb 中，前面全 fold 到 HJ 时，大约 open 21% 的手牌。其中 42 类手牌总是 raise，12 类为混合策略，其余 fold。后面还有 4 名玩家，依然需要打得比较紧。
 
 问：HJ 位应该 open 多少比例的手牌？
-答：在 6-max 100bb 解中，约 20%。
+答：在 6-max 100bb 解中，约 21%。
 
 问：HJ 位可以 limp 吗？
 答：不建议。solver 在该位置只用 raise 或 fold，limp 会让盲注便宜入池并放弃主动权。
@@ -140,10 +140,10 @@ Preflop 图表是一张 169 手牌网格，展示从各个位置应该用哪些�
 ### CO preflop 图表：6-max open range
 链接：https://rlpoker.org/preflop-charts/co/
 
-在 6-max 100bb 中，前面全 fold 到 CO 时，大约 open 26% 的手牌。其中 48 类手牌总是 raise，12 类为混合策略，其余 fold。后面还有 3 名玩家，可以 open 更多手牌。
+在 6-max 100bb 中，前面全 fold 到 CO 时，大约 open 28% 的手牌。其中 56 类手牌总是 raise，9 类为混合策略，其余 fold。后面还有 3 名玩家，可以 open 更多手牌。
 
 问：CO 位应该 open 多少比例的手牌？
-答：在 6-max 100bb 解中，约 26%。
+答：在 6-max 100bb 解中，约 28%。
 
 问：CO 位可以 limp 吗？
 答：不建议。solver 在该位置只用 raise 或 fold，limp 会让盲注便宜入池并放弃主动权。
@@ -154,10 +154,10 @@ Preflop 图表是一张 169 手牌网格，展示从各个位置应该用哪些�
 ### BTN preflop 图表：6-max open range
 链接：https://rlpoker.org/preflop-charts/btn/
 
-在 6-max 100bb 中，前面全 fold 到 BTN 时，大约 open 36% 的手牌。其中 68 类手牌总是 raise，13 类为混合策略，其余 fold。庄家位。Flop 后最后一个行动，这里可以 open 最宽的 range。
+在 6-max 100bb 中，前面全 fold 到 BTN 时，大约 open 42% 的手牌。其中 84 类手牌总是 raise，5 类为混合策略，其余 fold。庄家位。Flop 后最后一个行动，这里可以 open 最宽的 range。
 
 问：BTN 位应该 open 多少比例的手牌？
-答：在 6-max 100bb 解中，约 36%。
+答：在 6-max 100bb 解中，约 42%。
 
 问：BTN 位可以 limp 吗？
 答：不建议。solver 在该位置只用 raise 或 fold，limp 会让盲注便宜入池并放弃主动权。
@@ -168,10 +168,10 @@ Preflop 图表是一张 169 手牌网格，展示从各个位置应该用哪些�
 ### SB preflop 图表：6-max open range
 链接：https://rlpoker.org/preflop-charts/sb/
 
-在 6-max 100bb 中，前面全 fold 到 SB 时，solver 约 32% raise、约 36% limp，合计玩约 68% 的手牌。SB 是唯一会大量 limp 的位置，因为身后只剩 BB 且已投入 0.5bb。
+在 6-max 100bb 中，前面全 fold 到 SB 时，solver 约 43% raise、约 0% limp，合计玩约 43% 的手牌。SB 是唯一会大量 limp 的位置，因为身后只剩 BB 且已投入 0.5bb。
 
 问：SB 位应该 open 多少比例的手牌？
-答：在 6-max 100bb 解中，约 32%，另加约 36% limp。
+答：在 6-max 100bb 解中，约 43%，另加约 0% limp。
 
 问：SB 位可以 limp 吗？
 答：可以：SB 是 solver 唯一会大量 limp 的位置。
@@ -184,19 +184,19 @@ Preflop 图表是一张 169 手牌网格，展示从各个位置应该用哪些�
 
 3-bet 是 preflop 有人 open 后的再加注；3-bet 图表展示各位置面对 open 的应对策略。
 
-在 6-max 面对 open 时，非盲注位大多 3-bet 或 fold：BTN 对 CO open 约 11% 做 3-bet，几乎不 call。BB 则不同：已投入 1bb 且关闭行动，面对 BTN open 约 38% call，约 12% 3-bet。
+在 6-max 面对 open 时，非盲注位大多 3-bet 或 fold：BTN 对 CO open 约 14% 做 3-bet，几乎不 call。BB 则不同：已投入 1bb 且关闭行动，面对 BTN open 约 26% call，约 14% 3-bet。
 
 问：什么是 3-bet？
 答：3-bet 是 preflop 的第一次再加注：盲注算第 1 注，open 是第 2 注，再加注就是 3-bet。
 
 问：通常应该用多少手牌做 3-bet？
-答：取决于位置：在 6-max 100bb 解中，范围从约 5% 到 19%（BB vs SB 最高，面对早位 open 最低）。
+答：取决于位置：在 6-max 100bb 解中，范围从约 5% 到 20%（BB vs SB 最高，面对早位 open 最低）。
 
 问：为什么 BB 会 call 这么多？
 答：BB 已投入 1bb 且关闭行动，身后无人能再加注。面对 2.5bb 的 BTN open 只需要约 27% 胜率就能回本。
 
 问：BTN 面对 CO open 应该多 call 吗？
-答：很少。solver 在 BTN 对 CO open 只 call 约 0.0%，其余选择 3-bet（约 11%）或 fold。
+答：很少。solver 在 BTN 对 CO open 只 call 约 1.7%，其余选择 3-bet（约 14%）或 fold。
 
 ### pot odds 表：call 所需胜率速查
 链接：https://rlpoker.org/pot-odds-chart/
@@ -294,7 +294,7 @@ outs 是牌堆里能让你的手牌反超的剩余张数；outs 表把补牌数�
 
 位置是指你相对 BTN（庄位）的座位顺序，决定了每轮何时行动——越靠后信息越多。
 
-6-max 按 preflop 行动顺序为：UTG、HJ、CO、BTN、SB、BB。Flop 后盲注位先行动、BTN 最后行动，因此 BTN 是最佳位置（solver open 36%，而 UTG 仅 17%）。
+6-max 按 preflop 行动顺序为：UTG、HJ、CO、BTN、SB、BB。Flop 后盲注位先行动、BTN 最后行动，因此 BTN 是最佳位置（solver open 42%，而 UTG 仅 16%）。
 
 问：什么是 BTN？
 答：BTN（Button，庄位）每手牌顺时针移动一位，在 flop 后每条街最后行动，是全桌最佳位置。
@@ -303,7 +303,7 @@ outs 是牌堆里能让你的手牌反超的剩余张数；outs 表把补牌数�
 答：SB（0.5bb）和 BB（1bb）是发牌前强制投入的盲注，位于 BTN 左侧，flop 后最先行动。
 
 问：哪个位置最好？
-答：BTN。因为 flop 后全程最后行动，可以 open 最宽的 range（约 36%）。
+答：BTN。因为 flop 后全程最后行动，可以 open 最宽的 range（约 42%）。
 
 问：什么是 UTG？
 答：UTG（枪口位）是 preflop 第一个行动的位置，身后还有 5 名玩家，因此只玩最紧的 range。
@@ -721,7 +721,7 @@ push/fold 是约 20bb 或更少短筹码下的策略：每手牌直接 all-in �
 ### 口袋对 TT (TT) preflop 怎么打
 链接：https://rlpoker.org/hands/tt/
 
-口袋对 TT (TT) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，100% 做 3-bet，0% 做 call；在 BB 面对 BTN open 时：100% 做 3-bet，0% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
+口袋对 TT (TT) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，90% 做 3-bet，10% 做 call；在 BB 面对 BTN open 时：100% 做 3-bet，0% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
 
 问：UTG 可以用 TT open 吗？
 答：在 solver 解中，UTG 持有 TT 时 100% 选择 raise，0% 选择 fold。
@@ -732,13 +732,13 @@ push/fold 是约 20bb 或更少短筹码下的策略：每手牌直接 all-in �
 ### 口袋对 77 (77) preflop 怎么打
 链接：https://rlpoker.org/hands/77/
 
-口袋对 77 (77) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，100% 做 3-bet，0% 做 call；在 BB 面对 BTN open 时：100% 做 3-bet，0% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
+口袋对 77 (77) 在 6-max 100bb 中：solver 从 HJ 及之后位置 open。在 BTN 面对 CO open 时，68% 做 3-bet，32% 做 call；在 BB 面对 BTN open 时：18% 做 3-bet，82% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
 
 问：UTG 可以用 77 open 吗？
-答：在 solver 解中，UTG 持有 77 时 100% 选择 raise，0% 选择 fold。
+答：在 solver 解中，UTG 持有 77 时 37% 选择 raise，63% 选择 fold。
 
 问：BB 面对 BTN open 拿 77 应该 3-bet 还是 call？
-答：在 6-max 100bb 解中：3-bet 100%，call 0%，fold 0%。
+答：在 6-max 100bb 解中：3-bet 18%，call 82%，fold 0%。
 
 ### A-K suited (AKs) preflop 怎么打
 链接：https://rlpoker.org/hands/aks/
@@ -776,7 +776,7 @@ A-Q suited (AQs) 在 6-max 100bb 中：solver 从所有位置都会 open。在 B
 ### A-Q offsuit (AQo) preflop 怎么打
 链接：https://rlpoker.org/hands/aqo/
 
-A-Q offsuit (AQo) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，100% 做 3-bet，0% 做 call；在 BB 面对 BTN open 时：100% 做 3-bet，0% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
+A-Q offsuit (AQo) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，80% 做 3-bet，20% 做 call；在 BB 面对 BTN open 时：100% 做 3-bet，0% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
 
 问：UTG 可以用 AQo open 吗？
 答：在 solver 解中，UTG 持有 AQo 时 100% 选择 raise，0% 选择 fold。
@@ -787,90 +787,90 @@ A-Q offsuit (AQo) 在 6-max 100bb 中：solver 从所有位置都会 open。在 
 ### A-J offsuit (AJo) preflop 怎么打
 链接：https://rlpoker.org/hands/ajo/
 
-A-J offsuit (AJo) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，100% 做 3-bet，0% 做 call；在 BB 面对 BTN open 时：100% 做 3-bet，0% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
+A-J offsuit (AJo) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，78% 做 3-bet，22% 做 call；在 BB 面对 BTN open 时：13% 做 3-bet，87% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
 
 问：UTG 可以用 AJo open 吗？
 答：在 solver 解中，UTG 持有 AJo 时 100% 选择 raise，0% 选择 fold。
 
 问：BB 面对 BTN open 拿 AJo 应该 3-bet 还是 call？
-答：在 6-max 100bb 解中：3-bet 100%，call 0%，fold 0%。
+答：在 6-max 100bb 解中：3-bet 13%，call 87%，fold 0%。
 
 ### K-Q offsuit (KQo) preflop 怎么打
 链接：https://rlpoker.org/hands/kqo/
 
-K-Q offsuit (KQo) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，0% 做 3-bet，1% 做 call；在 BB 面对 BTN open 时：45% 做 3-bet，55% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
+K-Q offsuit (KQo) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，79% 做 3-bet，21% 做 call；在 BB 面对 BTN open 时：22% 做 3-bet，78% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
 
 问：UTG 可以用 KQo open 吗？
 答：在 solver 解中，UTG 持有 KQo 时 100% 选择 raise，0% 选择 fold。
 
 问：BB 面对 BTN open 拿 KQo 应该 3-bet 还是 call？
-答：在 6-max 100bb 解中：3-bet 45%，call 55%，fold 0%。
+答：在 6-max 100bb 解中：3-bet 22%，call 78%，fold 0%。
 
 ### A-5 suited (A5s) preflop 怎么打
 链接：https://rlpoker.org/hands/a5s/
 
-A-5 suited (A5s) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，100% 做 3-bet，0% 做 call；在 BB 面对 BTN open 时：1% 做 3-bet，99% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
+A-5 suited (A5s) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，100% 做 3-bet，0% 做 call；在 BB 面对 BTN open 时：100% 做 3-bet，0% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
 
 问：UTG 可以用 A5s open 吗？
-答：在 solver 解中，UTG 持有 A5s 时 99% 选择 raise，0% 选择 fold。
+答：在 solver 解中，UTG 持有 A5s 时 100% 选择 raise，0% 选择 fold。
 
 问：BB 面对 BTN open 拿 A5s 应该 3-bet 还是 call？
-答：在 6-max 100bb 解中：3-bet 1%，call 99%，fold 0%。
+答：在 6-max 100bb 解中：3-bet 100%，call 0%，fold 0%。
 
 ### K-J suited (KJs) preflop 怎么打
 链接：https://rlpoker.org/hands/kjs/
 
-K-J suited (KJs) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，96% 做 3-bet，4% 做 call；在 BB 面对 BTN open 时：16% 做 3-bet，84% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
+K-J suited (KJs) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，100% 做 3-bet，0% 做 call；在 BB 面对 BTN open 时：31% 做 3-bet，69% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
 
 问：UTG 可以用 KJs open 吗？
 答：在 solver 解中，UTG 持有 KJs 时 100% 选择 raise，0% 选择 fold。
 
 问：BB 面对 BTN open 拿 KJs 应该 3-bet 还是 call？
-答：在 6-max 100bb 解中：3-bet 16%，call 84%，fold 0%。
+答：在 6-max 100bb 解中：3-bet 31%，call 69%，fold 0%。
 
 ### Q-J suited (QJs) preflop 怎么打
 链接：https://rlpoker.org/hands/qjs/
 
-Q-J suited (QJs) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，100% 做 3-bet，0% 做 call；在 BB 面对 BTN open 时：97% 做 3-bet，3% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
+Q-J suited (QJs) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，100% 做 3-bet，0% 做 call；在 BB 面对 BTN open 时：41% 做 3-bet，59% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
 
 问：UTG 可以用 QJs open 吗？
 答：在 solver 解中，UTG 持有 QJs 时 100% 选择 raise，0% 选择 fold。
 
 问：BB 面对 BTN open 拿 QJs 应该 3-bet 还是 call？
-答：在 6-max 100bb 解中：3-bet 97%，call 3%，fold 0%。
+答：在 6-max 100bb 解中：3-bet 41%，call 59%，fold 0%。
 
 ### 10-9 suited (T9s) preflop 怎么打
 链接：https://rlpoker.org/hands/t9s/
 
-10-9 suited (T9s) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，0% 做 3-bet，0% 做 call；在 BB 面对 BTN open 时：2% 做 3-bet，98% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
+10-9 suited (T9s) 在 6-max 100bb 中：solver 从 HJ 及之后位置 open。在 BTN 面对 CO open 时，100% 做 3-bet，0% 做 call；在 BB 面对 BTN open 时：100% 做 3-bet，0% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
 
 问：UTG 可以用 T9s open 吗？
-答：在 solver 解中，UTG 持有 T9s 时 95% 选择 raise，5% 选择 fold。
+答：在 solver 解中，UTG 持有 T9s 时 30% 选择 raise，70% 选择 fold。
 
 问：BB 面对 BTN open 拿 T9s 应该 3-bet 还是 call？
-答：在 6-max 100bb 解中：3-bet 2%，call 98%，fold 0%。
+答：在 6-max 100bb 解中：3-bet 100%，call 0%，fold 0%。
 
 ### 7-6 suited (76s) preflop 怎么打
 链接：https://rlpoker.org/hands/76s/
 
-7-6 suited (76s) 在 6-max 100bb 中：solver 从所有位置都会 open。在 BTN 面对 CO open 时，0% 做 3-bet，0% 做 call；在 BB 面对 BTN open 时：0% 做 3-bet，100% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
+7-6 suited (76s) 在 6-max 100bb 中：solver 从 BTN 及之后位置 open。在 BTN 面对 CO open 时，100% 做 3-bet，0% 做 call；在 BB 面对 BTN open 时：78% 做 3-bet，22% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
 
 问：UTG 可以用 76s open 吗？
-答：在 solver 解中，UTG 持有 76s 时 65% 选择 raise，35% 选择 fold。
+答：在 solver 解中，UTG 持有 76s 时 13% 选择 raise，87% 选择 fold。
 
 问：BB 面对 BTN open 拿 76s 应该 3-bet 还是 call？
-答：在 6-max 100bb 解中：3-bet 0%，call 100%，fold 0%。
+答：在 6-max 100bb 解中：3-bet 78%，call 22%，fold 0%。
 
 ### K-9 offsuit (K9o) preflop 怎么打
 链接：https://rlpoker.org/hands/k9o/
 
-K-9 offsuit (K9o) 在 6-max 100bb 中：solver 从 BTN 及之后位置 open。在 BTN 面对 CO open 时，0% 做 3-bet，0% 做 call；在 BB 面对 BTN open 时：0% 做 3-bet，100% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
+K-9 offsuit (K9o) 在 6-max 100bb 中：solver 从 BTN 及之后位置 open。在 BTN 面对 CO open 时，0% 做 3-bet，0% 做 call；在 BB 面对 BTN open 时：64% 做 3-bet，36% 做 call，0% 做 fold。 在 SB 持有 20bb 或更少时应直接 all-in。
 
 问：UTG 可以用 K9o open 吗？
 答：在 solver 解中，UTG 持有 K9o 时 0% 选择 raise，100% 选择 fold。
 
 问：BB 面对 BTN open 拿 K9o 应该 3-bet 还是 call？
-答：在 6-max 100bb 解中：3-bet 0%，call 100%，fold 0%。
+答：在 6-max 100bb 解中：3-bet 64%，call 36%，fold 0%。
 
 ### 常见起手牌 preflop 打法
 链接：https://rlpoker.org/hands/
@@ -884,7 +884,7 @@ K-9 offsuit (K9o) 在 6-max 100bb 中：solver 从 BTN 及之后位置 open。�
 
 抽水（rake）是赌场或平台从底池收取的手续费，它会让建议打法变得更紧。
 
-对比 6-max 100bb 的两套解（5% 抽水封顶 3bb vs 无抽水）：BTN 在有抽水时 open 36.4%，无抽水时 open 35.8%（-0.6 个百分点）。抽水对 call 影响最大：BB 面对 BTN open 时，有抽水 call 38.0%，无抽水 call 40.5%。
+对比 6-max 100bb 的两套解（5% 抽水封顶 3bb vs 无抽水）：BTN 在有抽水时 open 42.1%，无抽水时 open 35.8%（-6.2 个百分点）。抽水对 call 影响最大：BB 面对 BTN open 时，有抽水 call 26.4%，无抽水 call 40.5%。
 
 问：抽水会改变 preflop 策略吗？
 答：会。抽水会让边缘 call 变成亏损，因此在有抽水的局里 solver 会更少 call、更多 fold，尤其是在盲注位。
@@ -897,13 +897,13 @@ K-9 offsuit (K9o) 在 6-max 100bb 中：solver 从 BTN 及之后位置 open。�
 
 BB 防守是指你已经强制投入 1bb 后，面对 open 决定用哪些手牌继续（call 或 3-bet）。
 
-对手 open 的位置越靠后，BB 防守越宽：面对 BTN open 防守约 50%（call 38%，3-bet 12%）；面对 UTG open 只防守约 35%。面对 2.5bb open 只需约 27% 胜率，因此 BB 会用大量手牌跟注。
+对手 open 的位置越靠后，BB 防守越宽：面对 BTN open 防守约 40%（call 26%，3-bet 14%）；面对 UTG open 只防守约 22%。面对 2.5bb open 只需约 27% 胜率，因此 BB 会用大量手牌跟注。
 
 问：BB 通常应该防守多少手牌？
-答：在 6-max 100bb 解中，面对 BTN open 约 50%，面对 UTG open 约 35%。
+答：在 6-max 100bb 解中，面对 BTN open 约 40%，面对 UTG open 约 22%。
 
 问：BB 防守主要是 call 还是 3-bet？
-答：主要是 call：面对 BTN open 时，约 38% 选择 call，约 12% 选择 3-bet（包括强牌和部分适合诈唬的同花牌）。
+答：主要是 call：面对 BTN open 时，约 26% 选择 call，约 14% 选择 3-bet（包括强牌和部分适合诈唬的同花牌）。
 
 ### c-bet 图表：不同 flop 应该多频繁下注
 链接：https://rlpoker.org/c-bet-chart/
