@@ -308,7 +308,18 @@ const reviewQ = [];
 const isVs = () => S.mode === "vs" || S.mode === "vs3" || S.mode === "vs4";
 const TIPK = { rfi: ["tips", "tipCount"], vs: ["vsTips", "vsTipCount"], pf: ["pfTips", "pfTipCount"], vs3: ["vsTips", "vsTipCount"], vs4: ["vsTips", "vsTipCount"], sqz: ["vsTips", "vsTipCount"], post: ["postTips", "postTipCount"], hand: ["postTips", "postTipCount"] };
 const tipsOn = () => S[TIPK[S.mode][0]];
+const chip = (group, val, label, on) => `<button class="chip ${on ? "on" : ""}" data-g="${group}" data-p="${val}" aria-pressed="${on}">${label}</button>`;
+function renderGlobalRake() {
+  const el = $("#rakeBtn"); if (!el) return;
+  if (!PRE_SETS["0"] || !PRE_SETS["5"]) { el.hidden = true; return; }
+  const noRake = PRE_DATA === PRE_SETS["0"];
+  el.hidden = false;
+  el.textContent = noRake ? "无抽水" : "5%抽水";
+  el.setAttribute("aria-pressed", String(noRake));
+  el.title = noRake ? "当前：无抽水（MTT_100_GTO，含 1bb ante），点击切到 5% 抽水" : "当前：5% 抽水（Cash_100_GTO），点击切到无抽水";
+}
 function renderTop() {
+  renderGlobalRake();
   syncDailySession();
   $("#scorePill").innerHTML = session.n ? `<b>${session.c}</b>/${session.n} 正确` : "0 手";
   $("#tipsBtn").setAttribute("aria-pressed", tipsOn());
@@ -317,7 +328,6 @@ function renderTop() {
   $("#drillName").textContent = S.drill === "pre" ? `翻前练习 · ${dName}` : S.drill === "weak" ? `弱点特训 · ${dName}` : dName;
   const pathLabel = window.PATH_READY && S.drill !== "pre" && S.drill !== "weak" ? pathDrillLabel() : "";   // path.js, later in the script
   if (pathLabel) $("#drillName").textContent = pathLabel;
-  const chip = (group, val, label, on) => `<button class="chip ${on ? "on" : ""}" data-g="${group}" data-p="${val}" aria-pressed="${on}">${label}</button>`;
   let h = `<span>练习：</span>`;
   if (S.mode === "hand") {
     // FH is set later in the script (hand.js); limped pots come with "SB vs BB", so they get no chip of their own
@@ -336,11 +346,16 @@ function renderTop() {
   else if (S.mode === "vs4") h += re4Ids().map(id => chip("vs4Spots", id, spotLabel(id), S.vs4Spots.includes(id))).join("");
   else if (isVs()) h += openIds().map(id => chip("vsSpots", id, spotLabel(id), S.vsSpots.includes(id))).join("");
   else h += POSITIONS.map(p => chip("positions", p, p, S.positions.includes(p))).join("");
-  if (PRE_SETS["0"] && PRE_SETS["5"] && ["rfi", "vs", "vs3", "vs4"].includes(S.mode))
-    h += `<span>抽水：</span>` + chip("rake", "5", "5% 抽水", PRE_DATA === PRE_SETS["5"]) + chip("rake", "0", "无抽水", PRE_DATA === PRE_SETS["0"]);
   $("#filter").innerHTML = h;
 }
-$("#filter").addEventListener("click", e => {
+  const rb = $("#rakeBtn");
+  if (rb) rb.addEventListener("click", () => {
+    setRake(PRE_DATA === PRE_SETS["0"] ? "5" : "0");
+    renderTop();
+    if (typeof renderCharts === "function") renderCharts();
+    if (typeof renderBuild === "function") renderBuild();
+  });
+  $("#filter").addEventListener("click", e => {
   const b = e.target.closest("[data-g]"); if (!b) return;
   if (b.dataset.g === "rake") { setRake(b.dataset.p); renderTop(); nextSpot(); return; }
   const key = b.dataset.g, p = key === "pfStacks" ? +b.dataset.p : b.dataset.p;
@@ -382,7 +397,7 @@ function renderTable() {
       if (bet) { pot += bet; const p = chipPos(slot); html += `<div class="bet ${isOp ? "raise" : ""}" style="left:${p[0]}%;top:${p[1]}%"><i></i>${bet}</div>`; }
       if (s === "BTN") html += dealerHTML(slot);
     });
-    html += `<div class="pot">多人底池<b>${pot}bb</b></div>`;
+    html += `<div class="pot">多人底池<b>${Math.round(pot * 100) / 100}bb</b></div>`;
     html += `<div class="herocards" dir="ltr">${spot.cards.map(cardHTML).join("")}</div>`;
     $("#table").innerHTML = html;
     return;
@@ -405,7 +420,7 @@ function renderTable() {
     }
     if (s === "BTN") { html += dealerHTML(slot); }
   });
-  html += `<div class="pot">底池<b>${pot}bb</b></div>`;
+  html += `<div class="pot">底池<b>${Math.round(pot * 100) / 100}bb</b></div>`;
   html += `<div class="herocards" dir="ltr">${spot.cards.map(cardHTML).join("")}</div>`;
   $("#table").innerHTML = html;
 }
@@ -1381,11 +1396,7 @@ function renderCharts() {
   }
   const vs = S.chartMode === "vs";
   const list = vs ? VS_SPOTS.map(x => x.id) : POSITIONS, cur = vs ? S.chartVs : S.chartPos;
-  const rakeHtml = PRE_SETS["0"] && PRE_SETS["5"]
-    ? `<span>抽水：</span>` + `<button class="chip ${PRE_DATA === PRE_SETS["5"] ? "on" : ""}" data-g="rake" data-p="5" aria-pressed="${PRE_DATA === PRE_SETS["5"]}">5% 抽水</button>`
-      + `<button class="chip ${PRE_DATA === PRE_SETS["0"] ? "on" : ""}" data-g="rake" data-p="0" aria-pressed="${PRE_DATA === PRE_SETS["0"]}">无抽水</button>`
-    : "";
-  $("#chartChips").innerHTML = list.map(p => `<button class="chip ${cur === p ? "on" : ""}" data-p="${p}" aria-pressed="${cur === p}">${vs ? spotLabel(p) : p}</button>`).join("") + rakeHtml;
+  $("#chartChips").innerHTML = list.map(p => `<button class="chip ${cur === p ? "on" : ""}" data-p="${p}" aria-pressed="${cur === p}">${vs ? spotLabel(p) : p}</button>`).join("");
   $("#chartGrid").innerHTML = vs ? gridHTML(VS[cur].hero, null, cur) : gridHTML(cur);
   $("#chartLegend").outerHTML = legendHTML(vs ? "vs" : "rfi", vs ? cur : limpsFrom(cur) ? "limp" : "").replace('<div class="legend">', '<div class="legend" id="chartLegend">');
   if (vs) { const st = vsStats(cur); $("#chartInfo").textContent = isRe(cur) || isRe4(cur) ? vsReason(cur) : VS_REASON[cur] ? `${VS_REASON[cur]} 你约用 ${Math.round(st.three)}% 3-bet，约用 ${Math.round(st.call)}% call。` : vsReason(cur); }

@@ -181,9 +181,7 @@ body.listening main{padding-bottom:84px}
 .seg{display:grid;grid-template-columns:repeat(var(--n,2),1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px}
 .seg button{border:0;background:none;border-radius:10px;padding:10px 6px;font-weight:700;font-size:16px;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
-.filter{display:flex;align-items:center;gap:6px;overflow-x:auto;margin:10px -14px 0;padding:2px 14px;scrollbar-width:none}
-.filter::-webkit-scrollbar{display:none}
-.filter{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.filter{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 0;padding:2px 0}
 .filter>span{color:var(--muted);font-size:14px;flex:none}
 .star3{text-align:center;padding:6px 0 8px}.star3 .s3{display:block;font-size:34px;letter-spacing:4px;color:var(--accent);animation:s3pop .6s ease-out}
 .star3 b{display:block;font-size:19px}.star3 small{display:block;color:var(--muted)}
@@ -580,7 +578,7 @@ dialog::backdrop{background:rgba(10,14,22,.6)}
   .act small{font-size:12px}
   #actionsWrap{padding:0 14px 6px}
 }
-@media (max-width:440px){.top{gap:5px;padding:8px 10px}.top h1{font-size:21px}.pill{padding:4px 9px;font-size:13.5px}.iconbtn{width:36px;height:36px;font-size:15px}}
+@media (max-width:440px){.top{gap:4px;padding:8px 8px}.top h1{font-size:20px}.pill{padding:4px 8px;font-size:12.5px}.iconbtn{width:34px;height:34px;font-size:15px}}
 @media (max-width:360px){.post-hero{top:65%}.top{gap:4px;padding:8px 8px}.top h1{font-size:20px}.pill{padding:3px 7px;font-size:13px}.iconbtn{width:34px;height:34px;font-size:14px}}
 @media (min-width:900px){
   main{max-width:1040px;padding:16px 24px 24px}
@@ -644,6 +642,7 @@ function gtag(){ dataLayer.push(arguments); }
 <header class="top">
   <h1>Range<span>Lab</span></h1>
   <span class="pill" id="scorePill" aria-live="polite">0 手</span>
+  <button class="pill" id="rakeBtn" type="button" style="cursor:pointer;white-space:nowrap;color:var(--ink)" aria-label="切换抽水 / 无抽水" hidden></button>
   <button class="iconbtn" id="tipsBtn" aria-pressed="true" aria-label="开启或关闭提示"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.5 1.1-2.1A6 6 0 0 0 12 3z"/></svg></button>
   <button class="iconbtn" id="helpBtn" aria-label="打开术语表">?</button>
   <button class="iconbtn" id="themeBtn" aria-label="切换深色/浅色主题"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
@@ -1930,7 +1929,18 @@ const reviewQ = [];
 const isVs = () => S.mode === "vs" || S.mode === "vs3" || S.mode === "vs4";
 const TIPK = { rfi: ["tips", "tipCount"], vs: ["vsTips", "vsTipCount"], pf: ["pfTips", "pfTipCount"], vs3: ["vsTips", "vsTipCount"], vs4: ["vsTips", "vsTipCount"], sqz: ["vsTips", "vsTipCount"], post: ["postTips", "postTipCount"], hand: ["postTips", "postTipCount"] };
 const tipsOn = () => S[TIPK[S.mode][0]];
+const chip = (group, val, label, on) => `<button class="chip ${on ? "on" : ""}" data-g="${group}" data-p="${val}" aria-pressed="${on}">${label}</button>`;
+function renderGlobalRake() {
+  const el = $("#rakeBtn"); if (!el) return;
+  if (!PRE_SETS["0"] || !PRE_SETS["5"]) { el.hidden = true; return; }
+  const noRake = PRE_DATA === PRE_SETS["0"];
+  el.hidden = false;
+  el.textContent = noRake ? "无抽水" : "5%抽水";
+  el.setAttribute("aria-pressed", String(noRake));
+  el.title = noRake ? "当前：无抽水（MTT_100_GTO，含 1bb ante），点击切到 5% 抽水" : "当前：5% 抽水（Cash_100_GTO），点击切到无抽水";
+}
 function renderTop() {
+  renderGlobalRake();
   syncDailySession();
   $("#scorePill").innerHTML = session.n ? `<b>${session.c}</b>/${session.n} 正确` : "0 手";
   $("#tipsBtn").setAttribute("aria-pressed", tipsOn());
@@ -1939,7 +1949,6 @@ function renderTop() {
   $("#drillName").textContent = S.drill === "pre" ? `翻前练习 · ${dName}` : S.drill === "weak" ? `弱点特训 · ${dName}` : dName;
   const pathLabel = window.PATH_READY && S.drill !== "pre" && S.drill !== "weak" ? pathDrillLabel() : "";   // path.js, later in the script
   if (pathLabel) $("#drillName").textContent = pathLabel;
-  const chip = (group, val, label, on) => `<button class="chip ${on ? "on" : ""}" data-g="${group}" data-p="${val}" aria-pressed="${on}">${label}</button>`;
   let h = `<span>练习：</span>`;
   if (S.mode === "hand") {
     // FH is set later in the script (hand.js); limped pots come with "SB vs BB", so they get no chip of their own
@@ -1958,11 +1967,16 @@ function renderTop() {
   else if (S.mode === "vs4") h += re4Ids().map(id => chip("vs4Spots", id, spotLabel(id), S.vs4Spots.includes(id))).join("");
   else if (isVs()) h += openIds().map(id => chip("vsSpots", id, spotLabel(id), S.vsSpots.includes(id))).join("");
   else h += POSITIONS.map(p => chip("positions", p, p, S.positions.includes(p))).join("");
-  if (PRE_SETS["0"] && PRE_SETS["5"] && ["rfi", "vs", "vs3", "vs4"].includes(S.mode))
-    h += `<span>抽水：</span>` + chip("rake", "5", "5% 抽水", PRE_DATA === PRE_SETS["5"]) + chip("rake", "0", "无抽水", PRE_DATA === PRE_SETS["0"]);
   $("#filter").innerHTML = h;
 }
-$("#filter").addEventListener("click", e => {
+  const rb = $("#rakeBtn");
+  if (rb) rb.addEventListener("click", () => {
+    setRake(PRE_DATA === PRE_SETS["0"] ? "5" : "0");
+    renderTop();
+    if (typeof renderCharts === "function") renderCharts();
+    if (typeof renderBuild === "function") renderBuild();
+  });
+  $("#filter").addEventListener("click", e => {
   const b = e.target.closest("[data-g]"); if (!b) return;
   if (b.dataset.g === "rake") { setRake(b.dataset.p); renderTop(); nextSpot(); return; }
   const key = b.dataset.g, p = key === "pfStacks" ? +b.dataset.p : b.dataset.p;
@@ -2004,7 +2018,7 @@ function renderTable() {
       if (bet) { pot += bet; const p = chipPos(slot); html += `<div class="bet ${isOp ? "raise" : ""}" style="left:${p[0]}%;top:${p[1]}%"><i></i>${bet}</div>`; }
       if (s === "BTN") html += dealerHTML(slot);
     });
-    html += `<div class="pot">多人底池<b>${pot}bb</b></div>`;
+    html += `<div class="pot">多人底池<b>${Math.round(pot * 100) / 100}bb</b></div>`;
     html += `<div class="herocards" dir="ltr">${spot.cards.map(cardHTML).join("")}</div>`;
     $("#table").innerHTML = html;
     return;
@@ -2027,7 +2041,7 @@ function renderTable() {
     }
     if (s === "BTN") { html += dealerHTML(slot); }
   });
-  html += `<div class="pot">底池<b>${pot}bb</b></div>`;
+  html += `<div class="pot">底池<b>${Math.round(pot * 100) / 100}bb</b></div>`;
   html += `<div class="herocards" dir="ltr">${spot.cards.map(cardHTML).join("")}</div>`;
   $("#table").innerHTML = html;
 }
@@ -3003,11 +3017,7 @@ function renderCharts() {
   }
   const vs = S.chartMode === "vs";
   const list = vs ? VS_SPOTS.map(x => x.id) : POSITIONS, cur = vs ? S.chartVs : S.chartPos;
-  const rakeHtml = PRE_SETS["0"] && PRE_SETS["5"]
-    ? `<span>抽水：</span>` + `<button class="chip ${PRE_DATA === PRE_SETS["5"] ? "on" : ""}" data-g="rake" data-p="5" aria-pressed="${PRE_DATA === PRE_SETS["5"]}">5% 抽水</button>`
-      + `<button class="chip ${PRE_DATA === PRE_SETS["0"] ? "on" : ""}" data-g="rake" data-p="0" aria-pressed="${PRE_DATA === PRE_SETS["0"]}">无抽水</button>`
-    : "";
-  $("#chartChips").innerHTML = list.map(p => `<button class="chip ${cur === p ? "on" : ""}" data-p="${p}" aria-pressed="${cur === p}">${vs ? spotLabel(p) : p}</button>`).join("") + rakeHtml;
+  $("#chartChips").innerHTML = list.map(p => `<button class="chip ${cur === p ? "on" : ""}" data-p="${p}" aria-pressed="${cur === p}">${vs ? spotLabel(p) : p}</button>`).join("");
   $("#chartGrid").innerHTML = vs ? gridHTML(VS[cur].hero, null, cur) : gridHTML(cur);
   $("#chartLegend").outerHTML = legendHTML(vs ? "vs" : "rfi", vs ? cur : limpsFrom(cur) ? "limp" : "").replace('<div class="legend">', '<div class="legend" id="chartLegend">');
   if (vs) { const st = vsStats(cur); $("#chartInfo").textContent = isRe(cur) || isRe4(cur) ? vsReason(cur) : VS_REASON[cur] ? `${VS_REASON[cur]} 你约用 ${Math.round(st.three)}% 3-bet，约用 ${Math.round(st.call)}% call。` : vsReason(cur); }
